@@ -1,15 +1,16 @@
-import os
 import json
-import time
 import logging
+import os
+import time
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, HTTPException
-import pandas as pd
-import lightgbm as lgb
-import joblib
 
-from .schemas import CreditScoreRequest, CreditScoreResponse
+import joblib
+import lightgbm as lgb
+import pandas as pd
+from fastapi import FastAPI, HTTPException
+
 from .monitor import DriftMonitor
+from .schemas import CreditScoreRequest, CreditScoreResponse
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -28,10 +29,10 @@ async def lifespan(app: FastAPI):
         model = lgb.Booster(model_file=os.path.join(artifacts_dir, 'model.txt'))
         app_state['model'] = model
         
-        with open(os.path.join(artifacts_dir, 'metadata.json'), 'r') as f:
+        with open(os.path.join(artifacts_dir, 'metadata.json'), 'r') as f:  # noqa: ASYNC230
             app_state['metadata'] = json.load(f)
             
-        with open(os.path.join(artifacts_dir, 'schema.json'), 'r') as f:
+        with open(os.path.join(artifacts_dir, 'schema.json'), 'r') as f:  # noqa: ASYNC230
             app_state['schema'] = json.load(f)
             
         global monitor
@@ -73,7 +74,7 @@ def score(request: CreditScoreRequest):
     try:
         # Preprocessor returns a numpy array
         X_processed = app_state['preprocessor'].transform(df)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         logger.error(f"Preprocessing error: {e}")
         raise HTTPException(status_code=400, detail="Error preprocessing input features")
         

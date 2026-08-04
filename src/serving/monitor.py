@@ -1,6 +1,6 @@
 import json
 import logging
-from typing import Dict, Any, List
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -9,15 +9,15 @@ class DriftMonitor:
         try:
             with open(reference_stats_path, 'r') as f:
                 self.reference_stats = json.load(f)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             logger.warning(f"Failed to load reference stats: {e}")
             self.reference_stats = {}
             
-        self.current_window: List[Dict[str, Any]] = []
+        self.current_window: list[dict[str, Any]] = []
         self.window_size = 100 # Calculate drift every 100 requests
-        self.feature_drift_status: Dict[str, float] = {}
+        self.feature_drift_status: dict[str, float] = {}
 
-    def log_request(self, features: Dict[str, Any]):
+    def log_request(self, features: dict[str, Any]):
         self.current_window.append(features)
         if len(self.current_window) >= self.window_size:
             self._calculate_drift()
@@ -43,5 +43,5 @@ class DriftMonitor:
             if psi > 0.2:
                 logger.warning(f"DRIFT ALERT: Feature {feature} PSI is {psi:.4f} (> 0.2)")
 
-    def get_drift_metrics(self) -> Dict[str, float]:
+    def get_drift_metrics(self) -> dict[str, float]:
         return self.feature_drift_status

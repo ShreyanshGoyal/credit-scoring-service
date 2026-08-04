@@ -1,6 +1,8 @@
 import pandas as pd
 from fastapi.testclient import TestClient
+
 from src.serving.app import app
+
 
 def generate_golden_test():
     df = pd.read_csv("data/train.csv").head(20)

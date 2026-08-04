@@ -1,5 +1,7 @@
 import os
+
 from src.serving.monitor import DriftMonitor
+
 
 def test_drift_monitor_init():
     # Use the actual reference stats generated in stage 1

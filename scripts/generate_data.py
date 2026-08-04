@@ -1,7 +1,9 @@
 import argparse
 import os
+
 import numpy as np
 import pandas as pd
+
 
 def generate_synthetic_credit_data(n_samples: int = 1000, seed: int = 42) -> pd.DataFrame:
     """Generate a synthetic dataset mimicking German Credit risk data."""

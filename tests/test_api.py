@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from src.serving.app import app
 
 # This creates a test client. Notice that it will run lifespan events.

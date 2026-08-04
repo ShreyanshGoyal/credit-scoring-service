@@ -1,16 +1,18 @@
-import os
-import json
 import hashlib
+import json
+import os
 from datetime import datetime, timezone
+
+import joblib
+import lightgbm as lgb
 import numpy as np
 import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.metrics import brier_score_loss, roc_auc_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
-from sklearn.compose import ColumnTransformer
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
-from sklearn.metrics import roc_auc_score, brier_score_loss
-import lightgbm as lgb
-import joblib
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
 
 def calculate_data_hash(df: pd.DataFrame) -> str:
     """Calculate a simple hash of the training data."""
