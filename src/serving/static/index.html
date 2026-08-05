@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Scoring Service</title>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#171a23; --panel2:#1e222d; --line:#2a2f3d;
+    --text:#e6e8ee; --muted:#9aa3b2; --accent:#5a7fd6; --accent2:#7aa2f7;
+    --low:#3fb950; --med:#d29922; --high:#f85149;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f7f9; --panel:#fff; --panel2:#f0f2f6; --line:#dfe3ea;
+           --text:#1c2028; --muted:#5b6472; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:32px 20px 64px}
+  header{margin-bottom:8px}
+  h1{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 4px}
+  .links{margin:14px 0 26px;display:flex;gap:10px;flex-wrap:wrap}
+  .links a{color:var(--accent2);text-decoration:none;font-size:13px;
+           border:1px solid var(--line);padding:5px 11px;border-radius:6px}
+  .links a:hover{border-color:var(--accent)}
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .card h2{margin:0 0 14px;font-size:13px;text-transform:uppercase;
+           letter-spacing:.08em;color:var(--muted);font-weight:600}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.row{grid-template-columns:1fr}}
+  label{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}
+  input,select{width:100%;background:var(--panel2);color:var(--text);
+    border:1px solid var(--line);border-radius:7px;padding:9px 10px;font-size:14px}
+  input:focus,select:focus{outline:none;border-color:var(--accent)}
+  .field{margin-bottom:13px}
+  button{background:var(--accent);color:#fff;border:0;border-radius:7px;
+    padding:11px 18px;font-size:14px;font-weight:600;cursor:pointer}
+  button:hover{background:var(--accent2)}
+  button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  button.ghost:hover{border-color:var(--accent);background:transparent}
+  button:disabled{opacity:.55;cursor:default}
+  .result{text-align:center;padding:12px 0 6px}
+  .prob{font-size:46px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+  .tier{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:999px;
+        font-size:12px;font-weight:700;letter-spacing:.06em}
+  .tier.LOW{background:rgba(63,185,80,.15);color:var(--low)}
+  .tier.MEDIUM{background:rgba(210,153,34,.15);color:var(--med)}
+  .tier.HIGH{background:rgba(248,81,73,.15);color:var(--high)}
+  .bar{height:7px;border-radius:99px;background:var(--panel2);margin:16px 0 6px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;border-radius:99px;
+           background:linear-gradient(90deg,var(--low),var(--med),var(--high));transition:width .45s}
+  .scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+  .meta{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);
+        font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .muted{color:var(--muted);font-size:13px;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .flag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px}
+  .flag.alert{background:rgba(248,81,73,.15);color:var(--high)}
+  .flag.ok{background:rgba(63,185,80,.15);color:var(--low)}
+  .err{color:var(--high);font-size:13px;margin-top:10px}
+  .note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
+  code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Credit Scoring Service</h1>
+    <p class="sub">FastAPI + LightGBM scoring endpoint with live PSI drift monitoring.</p>
+    <div class="links">
+      <a href="/docs">OpenAPI docs</a>
+      <a href="/health">/health</a>
+      <a href="/metrics">/metrics</a>
+      <a href="https://github.com/ShreyanshGoyal/credit-scoring-service">Source</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Applicant</h2>
+      <div class="row">
+        <div class="field"><label>Age</label><input id="age" type="number" value="35" min="18" max="120"></div>
+        <div class="field"><label>Duration (months)</label><input id="duration" type="number" value="24" min="1" max="120"></div>
+      </div>
+      <div class="field"><label>Credit amount (DM)</label><input id="credit_amount" type="number" value="3000" min="1"></div>
+      <div class="row">
+        <div class="field"><label>Checking status</label><select id="checking_status"></select></div>
+        <div class="field"><label>Credit history</label><select id="credit_history"></select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Purpose</label><select id="purpose"></select></div>
+        <div class="field"><label>Savings status</label><select id="savings_status"></select></div>
+      </div>
+      <div class="field"><label>Employment</label><select id="employment"></select></div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap">
+        <button id="score">Score applicant</button>
+        <button id="risky" class="ghost">Load high-risk profile</button>
+      </div>
+      <div id="err" class="err"></div>
+    </div>
+
+    <div class="card">
+      <h2>Prediction</h2>
+      <div class="result">
+        <div class="prob" id="prob">--</div>
+        <div>default probability</div>
+        <div><span class="tier" id="tier">awaiting input</span></div>
+      </div>
+      <div class="bar"><i id="fill"></i></div>
+      <div class="scale"><span>0.0 LOW</span><span>0.2</span><span>0.6</span><span>1.0 HIGH</span></div>
+      <div class="meta"><span id="version">model --</span><span id="latency"></span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>Drift monitoring</h2>
+    <p class="muted">
+      The service keeps a rolling window of the last 100 scored requests and compares it
+      against the training distribution using Population Stability Index. Anything above
+      <code>0.2</code> raises an alert. Press the button to push 100 requests from a
+      deliberately shifted population (older applicants, far larger loans, all unemployed)
+      and watch PSI react.
+    </p>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+      <button id="drift">Simulate demographic shift</button>
+      <span id="driftStatus" class="muted" style="margin:0"></span>
+    </div>
+    <div id="driftOut"></div>
+  </div>
+</div>
+
+<script>
+const OPTIONS = {
+  checking_status: ['<0','0<=X<200','>=200','no checking'],
+  credit_history: ['all paid','existing paid','delayed previously','critical/other existing credit'],
+  purpose: ['car (new)','car (used)','furniture/equipment','radio/tv','domestic appliances',
+            'repairs','education','vacation','retraining','business','other'],
+  savings_status: ['<100','100<=X<500','500<=X<1000','>=1000','no known savings'],
+  employment: ['unemployed','<1','1<=X<4','4<=X<7','>=7']
+};
+const DEFAULTS = {checking_status:'<0', credit_history:'existing paid', purpose:'car (new)',
+                  savings_status:'<100', employment:'1<=X<4'};
+const RISKY = {age:22, duration:60, credit_amount:15000, checking_status:'<0',
+  credit_history:'critical/other existing credit', purpose:'business',
+  savings_status:'no known savings', employment:'unemployed'};
+const SHIFTED = {age:85, duration:60, credit_amount:50000, checking_status:'<0',
+  credit_history:'critical/other existing credit', purpose:'vacation',
+  savings_status:'<100', employment:'unemployed'};
+
+for (const [id, opts] of Object.entries(OPTIONS)) {
+  const sel = document.getElementById(id);
+  sel.innerHTML = opts.map(o => `<option>${o}</option>`).join('');
+  sel.value = DEFAULTS[id];
+}
+const $ = id => document.getElementById(id);
+const payload = () => ({
+  age:+$('age').value, duration:+$('duration').value, credit_amount:+$('credit_amount').value,
+  checking_status:$('checking_status').value, credit_history:$('credit_history').value,
+  purpose:$('purpose').value, savings_status:$('savings_status').value, employment:$('employment').value
+});
+
+async function score(){
+  $('err').textContent=''; $('score').disabled=true;
+  const t0=performance.now();
+  try{
+    const r=await fetch('/score',{method:'POST',headers:{'Content-Type':'application/json'},
+                                 body:JSON.stringify(payload())});
+    const ms=(performance.now()-t0).toFixed(0);
+    const body=await r.json();
+    if(!r.ok){ $('err').textContent = r.status+': '+(body.detail?JSON.stringify(body.detail):'request failed'); return; }
+    $('prob').textContent = body.probability.toFixed(4);
+    $('tier').textContent = body.risk_tier;
+    $('tier').className = 'tier '+body.risk_tier;
+    $('fill').style.width = Math.max(2, body.probability*100)+'%';
+    $('version').textContent = 'model '+body.model_version;
+    $('latency').textContent = 'round trip '+ms+' ms';
+  }catch(e){ $('err').textContent='Request failed: '+e.message; }
+  finally{ $('score').disabled=false; }
+}
+$('score').onclick = score;
+$('risky').onclick = () => { for(const [k,v] of Object.entries(RISKY)) $(k).value=v; score(); };
+
+$('drift').onclick = async () => {
+  const btn=$('drift'); btn.disabled=true;
+  $('driftStatus').textContent='sending 100 shifted requests...';
+  $('driftOut').innerHTML='';
+  try{
+    const send = () => fetch('/score',{method:'POST',headers:{'Content-Type':'application/json'},
+                                       body:JSON.stringify(SHIFTED)});
+    for(let i=0;i<100;i+=20){
+      await Promise.all(Array.from({length:20}, send));
+      $('driftStatus').textContent=`sending... ${Math.min(i+20,100)}/100`;
+    }
+    const m = await (await fetch('/metrics')).json();
+    const d = m.feature_drift || {};
+    const keys = Object.keys(d);
+    if(!keys.length){
+      $('driftStatus').textContent='window not full yet, press again';
+    }else{
+      $('driftStatus').textContent=`${m.request_count} requests scored`;
+      keys.sort((a,b)=>d[b]-d[a]);
+      $('driftOut').innerHTML =
+        '<table><thead><tr><th>Feature</th><th class="num">PSI</th><th>Status</th></tr></thead><tbody>'
+        + keys.map(k=>`<tr><td>${k}</td><td class="num">${d[k].toFixed(4)}</td>`
+          + `<td><span class="flag ${d[k]>0.2?'alert':'ok'}">${d[k]>0.2?'DRIFT':'STABLE'}</span></td></tr>`).join('')
+        + '</tbody></table>'
+        + '<p class="note">PSI above 0.2 is the alert threshold used here. In production these '
+        + 'same values are emitted as WARNING log lines for an alerting pipeline to pick up.</p>';
+    }
+  }catch(e){ $('driftStatus').textContent='failed: '+e.message; }
+  finally{ btn.disabled=false; }
+};
+</script>
+</body>
+</html>

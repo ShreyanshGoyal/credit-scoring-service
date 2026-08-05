@@ -8,9 +8,12 @@ import joblib
 import lightgbm as lgb
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 
 from .monitor import DriftMonitor
 from .schemas import CreditScoreRequest, CreditScoreResponse
+
+STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -52,6 +55,11 @@ async def lifespan(app: FastAPI):
     app_state.clear()
 
 app = FastAPI(title="Credit Scoring Service", lifespan=lifespan)
+
+@app.get("/", include_in_schema=False)
+def demo_page():
+    """Interactive demo page. The API itself is documented at /docs."""
+    return FileResponse(os.path.join(STATIC_DIR, "index.html"))
 
 @app.get("/health")
 def health_check():

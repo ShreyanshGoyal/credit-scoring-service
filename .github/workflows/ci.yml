@@ -46,20 +46,21 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Set up Python (for artifacts)
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.11'
-        cache: 'pip'
-
-    - name: Install dependencies
-      run: pip install -r requirements-dev.txt
-
-    - name: Generate artifacts for build
-      run: |
-        python scripts/generate_data.py
-        python src/training/train.py
-
+    # The image trains its own model during the build, so nothing is needed
+    # here beyond a clean checkout.
     - name: Build Docker image
+      run: docker build -t credit-scoring-service:latest .
+
+    - name: Smoke test the container
       run: |
-        docker build -t credit-scoring-service:latest .
+        docker run -d --name scoring -p 8000:8000 credit-scoring-service:latest
+        for i in $(seq 1 30); do
+          if curl -sf http://127.0.0.1:8000/health; then break; fi
+          sleep 2
+        done
+        curl -sf http://127.0.0.1:8000/health | grep -q healthy
+        curl -sf -X POST http://127.0.0.1:8000/score \
+          -H "Content-Type: application/json" \
+          -d '{"age":35,"duration":24,"credit_amount":3000,"checking_status":"<0","credit_history":"existing paid","purpose":"car (new)","savings_status":"<100","employment":"1<=X<4"}' \
+          | grep -q risk_tier
+        docker rm -f scoring

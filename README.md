@@ -2,6 +2,33 @@
 
 Reference implementation of the serving and monitoring patterns I use in production credit-risk work.
 
+## Try it
+
+The service ships with an interactive demo page at `/`: fill in an applicant,
+get a default probability and risk tier, then press **Simulate demographic
+shift** to push 100 requests from a deliberately skewed population and watch the
+PSI drift alerts fire live.
+
+One command, no local Python or model files needed. The image trains its own
+model during the build:
+
+```bash
+docker build -t credit-scoring-service . && docker run --rm -p 8000:8000 credit-scoring-service
+```
+
+Then open <http://127.0.0.1:8000>.
+
+| Route | What it is |
+|---|---|
+| `/` | Interactive demo page |
+| `/docs` | Auto-generated OpenAPI documentation |
+| `/score` | `POST` scoring endpoint |
+| `/health` | Liveness probe, also used by the container healthcheck |
+| `/metrics` | Request count, p50/p95 latency, per-feature PSI |
+
+A hosted version can be deployed to Hugging Face Spaces in one command, see
+[deploy/huggingface](deploy/huggingface).
+
 ## Architecture
 
 ```mermaid
@@ -16,11 +43,20 @@ flowchart LR
 
 ## Quickstart
 
-Train the model, build the container, and run it:
+Build and run the container in one step:
 
 ```bash
-make docker
-docker run -p 8000:8000 credit-scoring-service:latest
+make demo
+```
+
+Or work locally without Docker:
+
+```bash
+pip install -r requirements-dev.txt
+make train     # generate synthetic data and fit the model
+make serve     # uvicorn on 127.0.0.1:8000
+make test      # pytest
+make lint      # ruff
 ```
 
 Test the prediction endpoint:
@@ -82,6 +118,7 @@ WARNING:src.serving.monitor:DRIFT ALERT: Feature credit_amount PSI is 6.9054 (> 
 - **Strict Schema Validation**: Pydantic ensures malformed or adversarial inputs are rejected at the edge before hitting the ML pipeline, preventing silent inference errors.
 - **Decoupled Training**: The training script outputs versioned artifacts (`model.txt`, `preprocessor.joblib`, `reference_stats.json`) ensuring the serving layer is entirely stateless regarding the training process.
 - **No-Root Docker**: The container runs as an unprivileged user (`appuser`) fulfilling essential security requirements for production deployment.
+- **Self-Contained Image**: The model is trained during the Docker build rather than copied in, so `data/` and `artifacts/` stay out of version control and any clean checkout produces a runnable, reproducible container.
 
 ## Limitations
 
