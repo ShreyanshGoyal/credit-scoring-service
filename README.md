@@ -2,7 +2,15 @@
 
 Reference implementation of the serving and monitoring patterns I use in production credit-risk work.
 
-## Try it
+### ▶ [Live demo](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/)
+
+Running on Cloud Run (Singapore). Score an applicant, then send normal vs.
+shifted traffic and watch the drift monitor react.
+[API docs](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/docs)
+· [/health](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/health)
+· [/metrics](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/metrics)
+
+## Try it locally
 
 The service ships with an interactive demo page at `/`: fill in an applicant and
 get a default probability and risk tier, then send 100 sampled requests from
@@ -26,10 +34,12 @@ Then open <http://127.0.0.1:8000>.
 | `/health` | Liveness probe, also used by the container healthcheck |
 | `/metrics` | Request count, p50/p95 latency, per-feature PSI |
 
-### Hosted demo
+### Hosting
 
 The container is `PORT`-aware and self-contained, so it deploys as-is to any
-platform that builds a Dockerfile from a git repo.
+platform that builds a Dockerfile from a git repo. The live demo above runs on
+**Google Cloud Run**, built from this repo by Cloud Build on every push to
+`main`, scaling to zero between requests.
 
 **Hugging Face Spaces** is also supported via
 [deploy/huggingface](deploy/huggingface), which handles both the Docker and
