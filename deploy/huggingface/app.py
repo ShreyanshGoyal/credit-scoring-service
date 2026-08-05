@@ -78,17 +78,15 @@ def score(age, duration, credit_amount, checking_status, credit_history,
     return f"{result.probability:.4f}", result.risk_tier, result.model_version
 
 
-def simulate_drift():
-    """Push 100 requests from a shifted population and report the PSI table."""
+def run_population(kind):
+    """Score 100 sampled requests from one population and report the PSI table."""
+    from scripts.traffic import normal_batch, shifted_batch
     from src.serving.app import monitor
     from src.serving.app import score as score_endpoint
-    shifted = {"age": 85, "duration": 60, "credit_amount": 50000,
-               "checking_status": "<0",
-               "credit_history": "critical/other existing credit",
-               "purpose": "vacation", "savings_status": "<100",
-               "employment": "unemployed"}
-    for _ in range(100):
-        score_endpoint(CreditScoreRequest(**shifted))
+
+    batch = (normal_batch if kind == "normal" else shifted_batch)(100)
+    for payload in batch:
+        score_endpoint(CreditScoreRequest(**payload))
 
     drift = monitor.get_drift_metrics() if monitor else {}
     if not drift:
@@ -125,14 +123,21 @@ with gr.Blocks(title="Credit Scoring Service") as demo:
 
     gr.Markdown(
         "### Drift monitoring\n"
-        "Sends 100 requests from a deliberately shifted population "
-        "(older applicants, far larger loans, all unemployed). "
-        "Population Stability Index above 0.2 raises an alert."
+        "Each button scores 100 requests **sampled** from a population and reports "
+        "the Population Stability Index against the training distribution. Normal "
+        "traffic should stay under the 0.2 threshold; the shifted population "
+        "(older, unemployed, much larger loans) should blow through it.\n\n"
+        "Sampling matters: a window of 100 *identical* requests has zero variance "
+        "and scores a large PSI even for an ordinary applicant, so repeating one "
+        "payload would prove nothing."
     )
-    drift_btn = gr.Button("Simulate demographic shift")
+    with gr.Row():
+        normal_btn = gr.Button("Send 100 normal requests")
+        drift_btn = gr.Button("Simulate demographic shift", variant="primary")
     drift_table = gr.Dataframe(headers=["Feature", "PSI", "Status"],
                                label="Population Stability Index", wrap=True)
-    drift_btn.click(simulate_drift, None, drift_table)
+    normal_btn.click(lambda: run_population("normal"), None, drift_table)
+    drift_btn.click(lambda: run_population("shifted"), None, drift_table)
 
 app = gr.mount_gradio_app(api, demo, path="/ui")
 

@@ -4,10 +4,10 @@ Reference implementation of the serving and monitoring patterns I use in product
 
 ## Try it
 
-The service ships with an interactive demo page at `/`: fill in an applicant,
-get a default probability and risk tier, then press **Simulate demographic
-shift** to push 100 requests from a deliberately skewed population and watch the
-PSI drift alerts fire live.
+The service ships with an interactive demo page at `/`: fill in an applicant and
+get a default probability and risk tier, then send 100 sampled requests from
+either a normal or a deliberately shifted population and watch the PSI drift
+monitor stay quiet for one and alert on the other.
 
 One command, no local Python or model files needed. The image trains its own
 model during the build:
@@ -28,17 +28,19 @@ Then open <http://127.0.0.1:8000>.
 
 ### Hosted demo
 
-Deploy a public Space in one command:
+The container is `PORT`-aware and self-contained, so it deploys as-is to any
+platform that builds a Dockerfile from a git repo.
+
+**Hugging Face Spaces** is also supported via
+[deploy/huggingface](deploy/huggingface), which handles both the Docker and
+Gradio SDKs in one command:
 
 ```bash
 HF_TOKEN=hf_xxx ./deploy/huggingface/deploy.sh <hf-username> credit-scoring-service gradio
 ```
 
-Two SDKs are supported. `docker` uses the Dockerfile above. `gradio` is always
-available on the free tier and runs the identical FastAPI app via
-[`deploy/huggingface/app.py`](deploy/huggingface/app.py), with a Gradio UI
-mounted at `/ui`. Either way the routes, the model and the drift monitor are
-the same. See [deploy/huggingface](deploy/huggingface).
+Note that Hugging Face now requires a PRO subscription to host Gradio or Docker
+Spaces; only Static Spaces are free, and those cannot run a Python backend.
 
 ## Architecture
 
@@ -107,20 +109,46 @@ make train
 
 ## Drift Demo
 
-The service tracks rolling feature distributions and triggers a warning if the Population Stability Index (PSI) exceeds `0.2`. 
+The service keeps a rolling window of the last 100 scored requests and compares
+it against the training distribution using Population Stability Index, alerting
+above `0.2`.
 
-To simulate a sudden shift in applicant demographics (e.g., highly skewed age and requested amounts), run:
+Both populations are **sampled** from a distribution rather than replayed from a
+single payload, which is what makes the comparison meaningful (see the note
+below). With the service running:
 
 ```bash
-python scripts/simulate_drift.py
+python scripts/simulate_drift.py --population normal    # expect no alerts
+python scripts/simulate_drift.py --population shifted   # expect alerts
 ```
 
-**Output (Server Logs):**
+100 requests each, seed 7 (the script default), so these are reproducible:
+
+| Feature | Normal traffic | Shifted population |
+|---|---|---|
+| `employment` | 0.0144 | **8.5276** |
+| `credit_amount` | 0.0093 | **6.9054** |
+| `purpose` | 0.0732 | **6.3426** |
+| `age` | 0.0988 | **6.2387** |
+| `credit_history` | 0.0327 | **5.6269** |
+| `checking_status` | 0.0755 | **5.5144** |
+| `duration` | 0.0461 | **3.5834** |
+| `savings_status` | 0.0343 | **1.2593** |
+| **Features flagged** | **0 / 8** | **8 / 8** |
+
+Server logs during the shifted run:
+
 ```text
-WARNING:src.serving.monitor:DRIFT ALERT: Feature age PSI is 7.8256 (> 0.2)
-WARNING:src.serving.monitor:DRIFT ALERT: Feature duration PSI is 6.5573 (> 0.2)
+WARNING:src.serving.monitor:DRIFT ALERT: Feature employment PSI is 8.5276 (> 0.2)
 WARNING:src.serving.monitor:DRIFT ALERT: Feature credit_amount PSI is 6.9054 (> 0.2)
+WARNING:src.serving.monitor:DRIFT ALERT: Feature age PSI is 6.2387 (> 0.2)
 ```
+
+> **Why sampled and not repeated.** PSI compares distributions, so a window of
+> 100 *identical* requests has zero variance and scores a PSI around 7 even for a
+> completely ordinary applicant. Replaying one payload would light up every
+> feature and prove nothing about drift detection. Sampling shows the real
+> behaviour: matched traffic stays quiet, shifted traffic does not.
 
 ## Design Decisions
 

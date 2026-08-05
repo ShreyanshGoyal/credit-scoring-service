@@ -124,15 +124,21 @@
     <p class="muted">
       The service keeps a rolling window of the last 100 scored requests and compares it
       against the training distribution using Population Stability Index. Anything above
-      <code>0.2</code> raises an alert. Press the button to push 100 requests from a
-      deliberately shifted population (older applicants, far larger loans, all unemployed)
-      and watch PSI react.
+      <code>0.2</code> raises an alert. Send each population and compare: normal traffic
+      should stay quiet, the shifted one should light up.
     </p>
     <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+      <button id="normal" class="ghost">Send 100 normal requests</button>
       <button id="drift">Simulate demographic shift</button>
       <span id="driftStatus" class="muted" style="margin:0"></span>
     </div>
     <div id="driftOut"></div>
+    <p class="note">
+      Each request is sampled from a distribution rather than repeating one payload.
+      That matters: a window of 100 <em>identical</em> requests has zero variance and
+      scores a large PSI even for a completely ordinary applicant, so repeating a single
+      payload would demonstrate nothing about drift.
+    </p>
   </div>
 </div>
 
@@ -150,9 +156,40 @@ const DEFAULTS = {checking_status:'<0', credit_history:'existing paid', purpose:
 const RISKY = {age:22, duration:60, credit_amount:15000, checking_status:'<0',
   credit_history:'critical/other existing credit', purpose:'business',
   savings_status:'no known savings', employment:'unemployed'};
-const SHIFTED = {age:85, duration:60, credit_amount:50000, checking_status:'<0',
-  credit_history:'critical/other existing credit', purpose:'vacation',
-  savings_status:'<100', employment:'unemployed'};
+// Samplers mirroring scripts/traffic.py. Sampling from a distribution, rather
+// than repeating one payload, is what makes the drift demo meaningful.
+const DURATIONS = [6,12,18,24,36,48,60];
+const pick = (opts, weights) => {
+  if(!weights) return opts[Math.floor(Math.random()*opts.length)];
+  let r = Math.random(), acc = 0;
+  for(let i=0;i<opts.length;i++){ acc += weights[i]; if(r <= acc) return opts[i]; }
+  return opts[opts.length-1];
+};
+// Box-Muller
+const gauss = (mu, sd) => mu + sd * Math.sqrt(-2*Math.log(Math.random()))*Math.cos(2*Math.PI*Math.random());
+const clamp = (v,lo,hi) => Math.min(hi, Math.max(lo, v));
+
+const normalApplicant = () => ({
+  age: Math.round(clamp(gauss(35,12),18,90)),
+  duration: pick(DURATIONS),
+  credit_amount: Math.max(1, Math.round(Math.exp(gauss(8,1)))),
+  checking_status: pick(OPTIONS.checking_status, [.2,.3,.1,.4]),
+  credit_history: pick(OPTIONS.credit_history, [.1,.5,.1,.3]),
+  purpose: pick(OPTIONS.purpose),
+  savings_status: pick(OPTIONS.savings_status, [.5,.1,.05,.05,.3]),
+  employment: pick(OPTIONS.employment, [.05,.15,.3,.2,.3])
+});
+
+const shiftedApplicant = () => ({
+  age: Math.round(clamp(gauss(72,9),18,120)),
+  duration: Math.round(clamp(gauss(54,8),1,120)),
+  credit_amount: Math.round(clamp(Math.exp(gauss(9.9,0.45)),1,200000)),
+  checking_status: pick(['<0','0<=X<200'], [.85,.15]),
+  credit_history: pick(['critical/other existing credit','delayed previously'], [.8,.2]),
+  purpose: pick(['vacation','business','other'], [.6,.25,.15]),
+  savings_status: pick(['<100','no known savings'], [.7,.3]),
+  employment: pick(['unemployed','<1'], [.85,.15])
+});
 
 for (const [id, opts] of Object.entries(OPTIONS)) {
   const sel = document.getElementById(id);
@@ -187,36 +224,41 @@ async function score(){
 $('score').onclick = score;
 $('risky').onclick = () => { for(const [k,v] of Object.entries(RISKY)) $(k).value=v; score(); };
 
-$('drift').onclick = async () => {
-  const btn=$('drift'); btn.disabled=true;
-  $('driftStatus').textContent='sending 100 shifted requests...';
+async function runPopulation(kind){
+  const sampler = kind === 'normal' ? normalApplicant : shiftedApplicant;
+  const label = kind === 'normal' ? 'normal' : 'shifted';
+  $('normal').disabled = $('drift').disabled = true;
+  $('driftStatus').textContent = `sending 100 ${label} requests...`;
   $('driftOut').innerHTML='';
   try{
-    const send = () => fetch('/score',{method:'POST',headers:{'Content-Type':'application/json'},
-                                       body:JSON.stringify(SHIFTED)});
     for(let i=0;i<100;i+=20){
-      await Promise.all(Array.from({length:20}, send));
-      $('driftStatus').textContent=`sending... ${Math.min(i+20,100)}/100`;
+      await Promise.all(Array.from({length:20}, () =>
+        fetch('/score',{method:'POST',headers:{'Content-Type':'application/json'},
+                        body:JSON.stringify(sampler())})));
+      $('driftStatus').textContent=`sending ${label}... ${Math.min(i+20,100)}/100`;
     }
     const m = await (await fetch('/metrics')).json();
     const d = m.feature_drift || {};
-    const keys = Object.keys(d);
+    const keys = Object.keys(d).sort((a,b)=>d[b]-d[a]);
     if(!keys.length){
       $('driftStatus').textContent='window not full yet, press again';
-    }else{
-      $('driftStatus').textContent=`${m.request_count} requests scored`;
-      keys.sort((a,b)=>d[b]-d[a]);
-      $('driftOut').innerHTML =
-        '<table><thead><tr><th>Feature</th><th class="num">PSI</th><th>Status</th></tr></thead><tbody>'
-        + keys.map(k=>`<tr><td>${k}</td><td class="num">${d[k].toFixed(4)}</td>`
-          + `<td><span class="flag ${d[k]>0.2?'alert':'ok'}">${d[k]>0.2?'DRIFT':'STABLE'}</span></td></tr>`).join('')
-        + '</tbody></table>'
-        + '<p class="note">PSI above 0.2 is the alert threshold used here. In production these '
-        + 'same values are emitted as WARNING log lines for an alerting pipeline to pick up.</p>';
+      return;
     }
+    const flagged = keys.filter(k=>d[k]>0.2).length;
+    $('driftStatus').textContent =
+      `${label} population: ${flagged}/${keys.length} features above threshold`;
+    $('driftOut').innerHTML =
+      '<table><thead><tr><th>Feature</th><th class="num">PSI</th><th>Status</th></tr></thead><tbody>'
+      + keys.map(k=>`<tr><td>${k}</td><td class="num">${d[k].toFixed(4)}</td>`
+        + `<td><span class="flag ${d[k]>0.2?'alert':'ok'}">${d[k]>0.2?'DRIFT':'STABLE'}</span></td></tr>`).join('')
+      + '</tbody></table>'
+      + '<p class="note">PSI above 0.2 is the alert threshold. In production these same '
+      + 'values are emitted as WARNING log lines for an alerting pipeline to pick up.</p>';
   }catch(e){ $('driftStatus').textContent='failed: '+e.message; }
-  finally{ btn.disabled=false; }
-};
+  finally{ $('normal').disabled = $('drift').disabled = false; }
+}
+$('normal').onclick = () => runPopulation('normal');
+$('drift').onclick  = () => runPopulation('shifted');
 </script>
 </body>
 </html>
