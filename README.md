@@ -26,8 +26,19 @@ Then open <http://127.0.0.1:8000>.
 | `/health` | Liveness probe, also used by the container healthcheck |
 | `/metrics` | Request count, p50/p95 latency, per-feature PSI |
 
-A hosted version can be deployed to Hugging Face Spaces in one command, see
-[deploy/huggingface](deploy/huggingface).
+### Hosted demo
+
+Deploy a public Space in one command:
+
+```bash
+HF_TOKEN=hf_xxx ./deploy/huggingface/deploy.sh <hf-username> credit-scoring-service gradio
+```
+
+Two SDKs are supported. `docker` uses the Dockerfile above. `gradio` is always
+available on the free tier and runs the identical FastAPI app via
+[`deploy/huggingface/app.py`](deploy/huggingface/app.py), with a Gradio UI
+mounted at `/ui`. Either way the routes, the model and the drift monitor are
+the same. See [deploy/huggingface](deploy/huggingface).
 
 ## Architecture
 

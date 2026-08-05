@@ -15,7 +15,7 @@ test:
 	PYTHONPATH=. pytest tests/
 
 lint:
-	ruff check src/ tests/ scripts/
+	ruff check src/ tests/ scripts/ deploy/
 
 # The image trains its own model at build time, so no `train` prerequisite.
 docker:

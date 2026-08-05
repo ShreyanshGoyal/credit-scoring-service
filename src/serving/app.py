@@ -22,34 +22,47 @@ logger = logging.getLogger(__name__)
 app_state = {}
 monitor = None
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    # Load artifacts on startup
-    artifacts_dir = os.getenv("ARTIFACTS_DIR", "artifacts/")
+def load_artifacts(artifacts_dir: str | None = None) -> None:
+    """
+    Populate app_state and the drift monitor from artifacts on disk.
+
+    Normally called by the lifespan handler on startup. It is exposed as a
+    plain function, and is idempotent, so an embedding host that does not run
+    FastAPI lifespans (for example a Gradio Space mounting this app) can call
+    it directly instead of serving an uninitialised model.
+    """
+    if app_state.get('model') is not None:
+        return
+
+    artifacts_dir = artifacts_dir or os.getenv("ARTIFACTS_DIR", "artifacts/")
     try:
         app_state['preprocessor'] = joblib.load(os.path.join(artifacts_dir, 'preprocessor.joblib'))
-        
+
         model = lgb.Booster(model_file=os.path.join(artifacts_dir, 'model.txt'))
         app_state['model'] = model
-        
-        with open(os.path.join(artifacts_dir, 'metadata.json'), 'r') as f:  # noqa: ASYNC230
+
+        with open(os.path.join(artifacts_dir, 'metadata.json')) as f:
             app_state['metadata'] = json.load(f)
-            
-        with open(os.path.join(artifacts_dir, 'schema.json'), 'r') as f:  # noqa: ASYNC230
+
+        with open(os.path.join(artifacts_dir, 'schema.json')) as f:
             app_state['schema'] = json.load(f)
-            
+
         global monitor
         monitor = DriftMonitor(os.path.join(artifacts_dir, 'reference_stats.json'))
-        
+
         logger.info("Successfully loaded ML artifacts.")
     except Exception as e:
         logger.error(f"Failed to load artifacts: {e}")
         raise RuntimeError("Could not initialize ML service") from e
-        
+
     # Metrics
     app_state['request_count'] = 0
     app_state['latencies'] = []
-    
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    load_artifacts()
     yield
     # Cleanup
     app_state.clear()

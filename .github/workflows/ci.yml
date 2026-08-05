@@ -25,7 +25,7 @@ jobs:
 
     - name: Lint with ruff
       run: |
-        ruff check src/ tests/ scripts/
+        ruff check src/ tests/ scripts/ deploy/
 
     - name: Generate synthetic data
       run: |
