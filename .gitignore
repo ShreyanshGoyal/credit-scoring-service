@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 artifacts/
 data/
+.DS_Store
+.ruff_cache/

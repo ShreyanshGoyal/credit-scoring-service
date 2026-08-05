@@ -1,5 +1,5 @@
 import httpx
-import time
+
 
 def simulate():
     # Base payload
