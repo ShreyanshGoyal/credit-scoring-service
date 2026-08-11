@@ -6,6 +6,9 @@ Reference implementation of the serving and monitoring patterns I use in product
 
 Running on Cloud Run (Singapore). Score an applicant, then send normal vs.
 shifted traffic and watch the drift monitor react.
+
+> The service scales to zero, so the first request after an idle period takes
+> about 10 to 15 seconds to wake. Subsequent requests are fast.
 [API docs](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/docs)
 · [/health](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/health)
 · [/metrics](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/metrics)
