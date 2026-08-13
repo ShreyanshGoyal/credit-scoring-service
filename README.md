@@ -2,15 +2,16 @@
 
 Reference implementation of the serving and monitoring patterns I use in production credit-risk work.
 
-### ▶ [Live demo](https://design-quick-quote-486149045983.asia-south2.run.app)
+### ▶ [Live demo](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/)
 
 Running on Cloud Run (Singapore). Score an applicant, then send normal vs.
 shifted traffic and watch the drift monitor react.
 
-> 
-[API docs](https://design-quick-quote-486149045983.asia-south2.run.app/docs)
-· [/health](https://design-quick-quote-486149045983.asia-south2.run.app/health)
-· [/metrics](https://design-quick-quote-486149045983.asia-south2.run.app/metrics)
+> The service scales to zero, so the first request after an idle period takes
+> about 10 to 15 seconds to wake. Subsequent requests are fast.
+[API docs](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/docs)
+· [/health](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/health)
+· [/metrics](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/metrics)
 
 ## Try it locally
 
