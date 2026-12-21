@@ -122,8 +122,8 @@ make train
 
 ## Drift Demo
 
-The service keeps a rolling window of the last 100 scored requests and compares
-it against the training distribution using Population Stability Index, alerting
+The service scores drift over a 100-request tumbling window: each batch of 100
+scored requests is compared against the training distribution using Population Stability Index, alerting
 above `0.2`.
 
 Both populations are **sampled** from a distribution rather than replayed from a
@@ -175,5 +175,5 @@ WARNING:src.serving.monitor:DRIFT ALERT: Feature age PSI is 6.2387 (> 0.2)
 ## Limitations
 
 - **Toy Dataset**: Relies on a synthetic generator mimicking the German Credit dataset to avoid licensing issues and network flakiness.
-- **Single Node State**: The drift monitor maintains its sliding window in memory. In a multi-worker production environment, this would require a shared data store like Redis.
+- **Single Node State**: The drift monitor keeps its tumbling window in memory. In a multi-worker production environment, this would require a shared data store like Redis.
 - **No Auth**: Endpoints are unprotected. A real deployment would enforce OAuth2 or API key authentication.

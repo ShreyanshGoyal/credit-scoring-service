@@ -83,6 +83,5 @@ Done. The Space is building now (first build takes a few minutes).
   Demo:    https://${USER}-${SPACE}.hf.space/
   Docs:    https://${USER}-${SPACE}.hf.space/docs
 
-Watch the build logs on the Space page. Once it is running, send the URL over
-and it can be linked from the repo and profile READMEs.
+Watch the build logs on the Space page.
 EOF
