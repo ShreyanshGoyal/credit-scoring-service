@@ -1,4 +1,5 @@
 -r requirements.txt
+-r requirements-agent.txt
 pytest>=8.0.0
 httpx>=0.27.0
 ruff~=0.17.8

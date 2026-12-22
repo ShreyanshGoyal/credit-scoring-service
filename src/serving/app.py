@@ -10,6 +10,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 
+from .agent_demo import router as agent_router
 from .monitor import DriftMonitor
 from .schemas import CreditScoreRequest, CreditScoreResponse
 
@@ -68,6 +69,7 @@ async def lifespan(app: FastAPI):
     app_state.clear()
 
 app = FastAPI(title="Credit Scoring Service", lifespan=lifespan)
+app.include_router(agent_router)
 
 @app.get("/", include_in_schema=False)
 def demo_page():

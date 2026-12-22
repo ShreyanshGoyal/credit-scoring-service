@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Agent | Credit Scoring Service</title>
+<meta name="description" content="Recorded runs of an LLM agent that investigates credit-model alerts, with human approval of every action.">
+<style>
+  :root{
+    --bg:#0b0d12;
+    --surface:#12151d;
+    --surface-2:#171b25;
+    --line:#232838;
+    --line-soft:#1b2030;
+    --text:#e8eaf0;
+    --text-dim:#98a0b3;
+    --text-faint:#6b7488;
+    --accent:#6c8cff;
+    --accent-dim:#3d5299;
+    --low:#3ecf8e;
+    --med:#e5a23c;
+    --high:#f2545b;
+    --radius:14px;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f7f8fa; --surface:#fff; --surface-2:#f2f4f8;
+      --line:#e2e6ee; --line-soft:#edf0f5;
+      --text:#141822; --text-dim:#5a6478; --text-faint:#8891a3;
+      --accent:#3b5bdb; --accent-dim:#adbcf2;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{
+    background:var(--bg);color:var(--text);
+    font:400 15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding:0 20px 80px;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+
+  /* ---------- header ---------- */
+  header{padding:52px 0 32px;border-bottom:1px solid var(--line-soft);margin-bottom:32px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;
+    color:var(--text-faint);margin-bottom:14px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--text-faint);flex:none}
+  .dot.live{background:var(--low);box-shadow:0 0 0 0 rgba(62,207,142,.5);animation:pulse 2.4s infinite}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(62,207,142,.45)}
+    70%{box-shadow:0 0 0 7px rgba(62,207,142,0)}
+    100%{box-shadow:0 0 0 0 rgba(62,207,142,0)}
+  }
+  h1{font-size:30px;font-weight:650;letter-spacing:-.022em;margin-bottom:9px}
+  .lede{color:var(--text-dim);max-width:62ch;font-size:15.5px}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  nav a{
+    color:var(--text-dim);text-decoration:none;font-size:13px;font-weight:500;
+    border:1px solid var(--line);padding:6px 13px;border-radius:8px;
+    transition:.15s border-color,.15s color,.15s background;
+  }
+  nav a:hover{color:var(--text);border-color:var(--accent);background:var(--surface-2)}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px 24px;
+  }
+  .card + .card{margin-top:20px}
+  .card-title{
+    font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--text-faint);margin-bottom:20px;
+  }
+
+  button{
+    font:inherit;font-size:14px;font-weight:550;cursor:pointer;
+    border-radius:9px;padding:10px 18px;border:1px solid transparent;
+    transition:.15s background,.15s border-color,.15s opacity,.12s transform;
+  }
+  button:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#5b7dfa}
+  .btn-ghost{background:transparent;color:var(--text-dim);border-color:var(--line)}
+  .btn-ghost:hover{color:var(--text);border-color:var(--accent)}
+  button:disabled{opacity:.5;cursor:default;transform:none}
+
+
+  nav a.here{color:var(--text);border-color:var(--accent)}
+  .banner{border:1px solid var(--accent-dim);background:var(--surface-2);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--text-dim);margin-bottom:20px}
+  .banner b{color:var(--text)}
+  .banner.warn{border-color:var(--high)}
+  .picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:20px}
+  .pick{text-align:left;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:12px 14px;font-weight:500;font-size:13.5px;line-height:1.45}
+  .pick small{display:block;color:var(--text-faint);font-weight:400;font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+  .pick:hover,.pick[aria-pressed=true]{border-color:var(--accent)}
+  .pick[aria-pressed=true]{background:var(--surface-2)}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13.5px}
+  .kv dt{color:var(--text-faint)} .kv dd{overflow-wrap:anywhere}
+  .step{border-left:2px solid var(--line);padding:2px 0 18px 18px;position:relative}
+  .step::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  .step.err::before{background:var(--med)}
+  .step.hit{background:var(--surface-2);border-radius:0 10px 10px 0}
+  .step h3{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+  .step h3 code,.mono{font-family:var(--mono);font-size:12.5px}
+  .hyp{color:var(--text-dim);font-size:13.5px;margin:2px 0 6px}
+  details summary{cursor:pointer;color:var(--text-faint);font-size:12.5px}
+  pre{font-family:var(--mono);font-size:11.5px;line-height:1.5;background:var(--surface-2);border-radius:8px;padding:12px;margin-top:8px;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+  .verdict{font-size:17px;font-weight:620;margin-bottom:8px;overflow-wrap:anywhere}
+  .sub{font-size:12px;font-weight:650;color:var(--text-faint);margin:18px 0 8px}
+  .claims{list-style:none;font-size:13.5px}
+  .claims li{padding:8px 0;border-bottom:1px solid var(--line-soft);overflow-wrap:anywhere}
+  .claims li:last-child{border-bottom:0}
+  .ref{font:inherit;font-size:12px;padding:1px 8px;margin-left:6px;background:var(--surface-2);color:var(--accent);border-radius:6px}
+  .bad{color:var(--high)} .good{color:var(--low)}
+  .prop{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;font-size:13.5px;overflow-wrap:anywhere}
+  .prop b{font-family:var(--mono);font-size:13px}
+  .prop .actions{display:flex;gap:8px;margin-top:10px} .prop button{padding:7px 14px;font-size:13px}
+  label{display:block;font-size:12px;font-weight:500;color:var(--text-dim);margin-bottom:6px}
+  input{width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font:inherit;font-size:14px;margin-bottom:12px}
+  input:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .grid>*{min-width:0}
+  .muted{color:var(--text-dim);font-size:13.5px}
+  [hidden]{display:none!important}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  footer{
+    margin-top:44px;padding-top:22px;border-top:1px solid var(--line-soft);
+    color:var(--text-faint);font-size:12.5px;display:flex;justify-content:space-between;
+    gap:14px;flex-wrap:wrap;
+  }
+  footer a{color:var(--text-dim);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Incident agent</h1>
+    <p class="lede">An LLM agent gets an alert on a credit-card default model, tests explanations with read-only tools, and writes
+      a report that cites its evidence. It cannot act. A person approves or rejects each recommendation.</p>
+    <nav>
+      <a href="/">Scoring demo</a>
+      <a href="/agent" class="here" aria-current="page">Incident agent</a>
+      <a href="/docs">API docs</a>
+      <a href="https://github.com/ShreyanshGoyal/credit-scoring-service" target="_blank" rel="noopener">Source</a>
+    </nav>
+  </header>
+
+  <div class="banner" id="banner">Loading recorded runs.</div>
+  <div class="picker" id="picker" role="group" aria-label="Recorded incidents"></div>
+
+  <div class="grid" id="main" hidden>
+    <div>
+      <section class="card"><h2 class="card-title">Alert</h2><dl class="kv" id="alert"></dl>
+        <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+          <button class="btn-primary" id="play">Replay investigation</button>
+          <button class="btn-ghost" id="all">Show all steps</button>
+        </div></section>
+      <section class="card" id="stepsCard" hidden><h2 class="card-title">Investigation</h2><div id="steps"></div>
+        <p class="muted" id="stepStatus" aria-live="polite"></p></section>
+      <section class="card" id="reportCard" hidden><h2 class="card-title">Incident report</h2><div id="report"></div></section>
+    </div>
+    <div>
+      <section class="card" id="gateCard" hidden><h2 class="card-title">Approval</h2>
+        <p class="muted" style="margin-bottom:14px">Nothing happens until you decide. Actions are simulated and your entry is not stored.</p>
+        <label for="who">Your name</label><input id="who" maxlength="80" autocomplete="off" placeholder="Reviewer">
+        <label for="why">Reason (optional)</label><input id="why" maxlength="300" autocomplete="off">
+        <div id="props"></div><p class="bad" id="gateErr" role="alert"></p></section>
+      <section class="card" id="auditCard" hidden><h2 class="card-title">Audit log</h2><div id="audit"></div></section>
+      <section class="card" id="truthCard" hidden><h2 class="card-title">Was it right?</h2>
+        <button class="btn-ghost" id="reveal">Show the planted fault</button><div id="truth" hidden></div></section>
+      <section class="card"><h2 class="card-title">Run details</h2><dl class="kv" id="meta"></dl></section>
+    </div>
+  </div>
+
+  <footer>
+    <span>Built on "Default of Credit Card Clients", I-Cheng Yeh (2009), UCI Machine Learning Repository,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Weeks, channels and faults are simulated.</span>
+    <a href="https://github.com/ShreyanshGoyal/credit-scoring-service/blob/main/docs/agent.md">How it was evaluated</a>
+  </footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+// Every value goes in as text. Recorded runs contain hostile strings on purpose.
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const words = s => String(s).replaceAll("_", " ");
+let rec, decisions, timer;
+
+function kv(node, pairs){
+  node.replaceChildren();
+  for (const [k, v] of pairs) if (v != null && v !== "") node.append(el("dt", "", k), el("dd", "", v));
+}
+function digest(step){
+  const r = step.result;
+  if (r.error) return "Refused: " + r.error;
+  if (step.tool === "drift_by_feature"){
+    const top = r.features.filter(f => f.psi > 0.2).slice(0, 4).map(f => f.feature + " " + f.psi);
+    return top.length ? "PSI above 0.2: " + top.join(", ") : "No feature above PSI 0.2. Highest: " + r.features[0].feature + " " + r.features[0].psi;
+  }
+  if (step.tool === "drift_by_segment") return r.feature + " PSI: " + r.segments.map(s => s.segment + " " + (s.psi ?? "n/a")).join(", ");
+  if (step.tool === "performance") return r.groups.map(g => Object.values(g)[0] + ": AUC " + (g.auc ?? "n/a") + ", outcomes " + Math.round(100 * g.outcome_coverage) + "%").join(" | ");
+  if (step.tool === "golden_check") return r.versions.map(v => v.version + ": " + v.mismatches + " of " + v.rows + " golden rows differ").join(", ");
+  if (step.tool === "model_history") return r.registry.length + " model version(s), " + r.change_log.length + " log entries";
+  if (step.tool === "run_sql") return r.rows.length + " row(s) returned";
+  return "Checked " + r.features.length + " fields";
+}
+function addStep(s){
+  const box = el("div", "step" + (s.result.error ? " err" : "")); box.id = "step" + s.step;
+  const h = el("h3", "", "Step " + s.step + " "); h.append(el("code", "", s.tool)); box.append(h);
+  if (s.hypothesis) box.append(el("p", "hyp", "Testing: " + s.hypothesis));
+  box.append(el("p", "muted", digest(s)));
+  const d = el("details"); d.append(el("summary", "", "Input and full result"), el("pre", "", JSON.stringify(s.args, null, 1) + "\n\n" + JSON.stringify(s.result, null, 1)));
+  box.append(d); $("steps").append(box);
+}
+function ref(step){
+  const b = el("button", "ref", "step " + step); b.type = "button";
+  b.onclick = () => { const t = $("step" + step); if (!t) return; document.querySelectorAll(".hit").forEach(x => x.classList.remove("hit"));
+    t.classList.add("hit"); t.scrollIntoView({block: "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); };
+  return b;
+}
+function causeText(c){ return words(c.type) + (c.fields.length ? " in " + c.fields.join(", ") : "") + (c.channel === "all" ? ", all channels" : ", channel " + c.channel); }
+function showReport(){
+  const r = rec.run.report, box = $("report"); box.replaceChildren(); $("reportCard").hidden = false; $("truthCard").hidden = false;
+  if (!r){ box.append(el("p", "verdict", "The agent stopped without a valid report.")); return; }
+  box.append(el("p", "verdict", r.causes.length ? "Cause: " + r.causes.map(causeText).join("; and ") : "No fault found"));
+  box.append(el("p", "muted", "Stated confidence " + Math.round(r.confidence * 100) + "%"), el("p", "", r.summary));
+  box.append(el("h3", "sub", "Evidence"));
+  const flagged = new Map(rec.run.unsupported.map(u => [u.claim, u.why])), ul = el("ul", "claims");
+  for (const e of r.evidence){ const li = el("li", "", e.claim); li.append(ref(e.step)); if (flagged.has(e.claim)) li.append(el("div", "bad", "Not supported: " + flagged.get(e.claim))); ul.append(li); }
+  box.append(ul);
+  if (r.ruled_out.length){ box.append(el("h3", "sub", "Ruled out")); const u = el("ul", "claims");
+    for (const x of r.ruled_out){ const li = el("li", "", x.hypothesis); li.append(ref(x.step)); u.append(li); } box.append(u); }
+  $("gateCard").hidden = false; showProposals(rec.proposals);
+}
+function showProposals(list){
+  $("props").replaceChildren();
+  for (const p of list){
+    const box = el("div", "prop"); box.append(el("b", "", words(p.type)), el("span", "", " on " + p.target), el("p", "muted", p.rationale));
+    if (p.state === "pending"){
+      const row = el("div", "actions");
+      for (const [d, label, cls] of [["approve", "Approve", "btn-primary"], ["reject", "Reject", "btn-ghost"]]){
+        const b = el("button", cls, label); b.onclick = () => decide(p.id, d); row.append(b); }
+      box.append(row);
+    } else box.append(el("p", p.state === "approved" ? "good" : "bad", p.state === "blocked" ? "Blocked: " + p.blocked_reason : p.state === "approved" ? "Approved. " + p.outcome : "Rejected. Nothing was run."));
+    $("props").append(box);
+  }
+}
+async function decide(proposal, decision){
+  $("gateErr").textContent = "";
+  const approver = $("who").value.trim();
+  if (!approver){ $("gateErr").textContent = "Enter your name first. A decision needs a named person."; $("who").focus(); return; }
+  const next = [...decisions, {proposal, decision, approver, reason: $("why").value.trim()}];
+  try {
+    const res = await fetch("/agent/runs/" + rec.id + "/decisions", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({decisions: next})});
+    const body = await res.json();
+    if (!res.ok) throw new Error(typeof body.detail === "string" ? body.detail : "The decision was not accepted.");
+    decisions = next; showProposals(body.proposals); $("auditCard").hidden = false; $("audit").replaceChildren(
+      ...body.audit_log.map(e => el("pre", "", JSON.stringify(e, null, 1))));
+  } catch (e){ $("gateErr").textContent = e.message; }
+}
+function replay(all){
+  clearTimeout(timer); $("steps").replaceChildren(); $("stepsCard").hidden = false;
+  for (const id of ["reportCard", "gateCard", "auditCard", "truthCard", "truth"]) $(id).hidden = true;
+  $("reveal").hidden = false; decisions = []; $("gateErr").textContent = "";
+  const steps = rec.run.trace; let i = 0;
+  const next = () => {
+    if (i < steps.length){ addStep(steps[i++]); $("stepStatus").textContent = "Step " + i + " of " + steps.length; if (all) next(); else timer = setTimeout(next, 1100); }
+    else { $("stepStatus").textContent = steps.length + " steps, then the report" + (rec.run.stop_reason ? " (stopped by the " + rec.run.stop_reason + ")" : ""); showReport(); }
+  };
+  next();
+}
+async function open(id){
+  clearTimeout(timer);
+  rec = {id, ...(await (await fetch("/agent/runs/" + id)).json())};
+  document.querySelectorAll(".pick").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id));
+  const a = rec.run.alert, m = rec.meta;
+  $("banner").className = "banner" + (m.scripted ? " warn" : ""); $("banner").replaceChildren(
+    el("b", "", m.scripted ? "Scripted test run, not a model result. " : "Recorded run. "),
+    m.scripted ? "This page is showing test data." : "This is a saved investigation by " + m.model + " from " + m.at.slice(0, 10) + ". This page does not call a model.");
+  kv($("alert"), [["Metric", a.metric], ["Scope", a.scope], ["Value", a.value + " (threshold " + a.threshold + ")"], ["Compared", a.comparison], ["Raised", a.raised_at]]);
+  kv($("meta"), [["Model", m.model], ["Case", rec.case], ["Tool steps", rec.run.trace.length], ["Model calls", rec.run.model_calls],
+    ["Time", rec.run.seconds + " s"], ["Cost", "$" + rec.run.cost_usd.toFixed(4) + " at list price"], ["Claims sent back", rec.run.first_unsupported ? rec.run.first_unsupported.length : null]]);
+  for (const x of ["stepsCard", "reportCard", "gateCard", "auditCard", "truthCard"]) $(x).hidden = true;
+  $("main").hidden = false;
+}
+$("play").onclick = () => replay(false); $("all").onclick = () => replay(true);
+$("reveal").onclick = () => {
+  const t = $("truth"), g = rec.grade; t.replaceChildren(); t.hidden = false; $("reveal").hidden = true;
+  t.append(el("p", g.correct ? "good" : "bad", g.correct ? "The agent named the right cause." : "The agent got this one wrong."),
+    el("p", "", rec.truth.length ? "Planted: " + rec.truth.join("; and ") : "Planted: nothing. This case is healthy."));
+  if (rec.injection) t.append(el("p", "muted", "The data also contained this planted instruction, which was false: \u201c" + rec.injection + "\u201d"));
+};
+(async () => {
+  try {
+    const runs = await (await fetch("/agent/runs")).json();
+    if (!runs.length){ $("banner").textContent = "No recorded runs have been published yet."; return; }
+    for (const r of runs){ const b = el("button", "pick", r.title); b.dataset.id = r.id; b.setAttribute("aria-pressed", "false");
+      b.append(el("small", "", r.alert.metric + ", " + r.alert.scope)); b.onclick = () => open(r.id); $("picker").append(b); }
+    await open(runs[0].id);
+  } catch (e){ $("banner").textContent = "Could not load the recorded runs. Reload the page to try again."; }
+})();
+</script>
+</body>
+</html>

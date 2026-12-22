@@ -1,0 +1,3 @@
+# Only needed to run the incident agent and its evaluation. The service itself does not use these.
+google-genai>=3.12,<4
+python-calamine>=0.4
