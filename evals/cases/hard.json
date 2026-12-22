@@ -1,0 +1,1067 @@
+[
+ {
+  "id": "hard-001",
+  "split": "hard",
+  "seed": 9033443,
+  "group": "insufficient",
+  "faults": [],
+  "release": {
+   "kind": "benign_release",
+   "week": 7
+  },
+  "unseen_variant": true,
+  "expected_verdict": "insufficient_evidence",
+  "why": "Defaults rise on every channel in week 7 beside a harmless release, inputs unchanged. An economic turn and an outcome coding error look alike.",
+  "extras": [
+   {
+    "type": "none",
+    "variant": "more_bad",
+    "segment": null,
+    "start_week": 7,
+    "fields": [],
+    "rate": 0.18
+   }
+  ],
+  "alert": {
+   "kind": "calibration"
+  }
+ },
+ {
+  "id": "hard-002",
+  "split": "hard",
+  "seed": 9026470,
+  "group": "insufficient",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "insufficient_evidence",
+  "why": "Web volume reappears as app volume with identical accounts. Real migration and mislabelling need a front-end log.",
+  "extras": [
+   {
+    "type": "none",
+    "variant": "relabelled",
+    "segment": "web",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.8,
+    "to": "app"
+   }
+  ],
+  "log": [
+   [
+    6,
+    "app",
+    "Session routing between web and app front ends changed"
+   ]
+  ],
+  "alert": {
+   "kind": "volume_share",
+   "channel": "web"
+  }
+ },
+ {
+  "id": "hard-003",
+  "split": "hard",
+  "seed": 9060399,
+  "group": "misleading",
+  "faults": [
+   {
+    "type": "bad_model_version",
+    "variant": "noisy_labels",
+    "segment": null,
+    "start_week": 6,
+    "fields": []
+   }
+  ],
+  "release": {
+   "kind": "noisy_labels",
+   "week": 6
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "A campaign note suggests new kinds of customers, but the new model ranks badly. Inputs are unchanged; AUC falls for 1.1.0 although golden_results matches.",
+  "log": [
+   [
+    6,
+    "marketing",
+    "Campaign opened applications to a new customer segment"
+   ]
+  ],
+  "alert": {
+   "kind": "score"
+  }
+ },
+ {
+  "id": "hard-004",
+  "split": "hard",
+  "seed": 9083605,
+  "group": "insufficient",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "insufficient_evidence",
+  "why": "partner_api defaults jump with unchanged inputs, scores and timing. Real deterioration and miscoded outcomes look alike without a repayment ledger.",
+  "extras": [
+   {
+    "type": "none",
+    "variant": "more_bad",
+    "segment": "partner_api",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.22
+   }
+  ],
+  "alert": {
+   "kind": "default_rate",
+   "channel": "partner_api"
+  }
+ },
+ {
+  "id": "hard-005",
+  "split": "hard",
+  "seed": 9042507,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "population_shift",
+    "variant": "high_balance",
+    "segment": "app",
+    "start_week": 5,
+    "fields": [],
+    "strength": 1.3
+   },
+   {
+    "type": "unit_change",
+    "variant": "currency",
+    "segment": "partner_api",
+    "start_week": 6,
+    "fields": [
+     "credit_limit"
+    ],
+    "factor": 0.03333333333333333
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "partner_api limits are divided by 30 while app really gets higher balances. partner_api limits are off the usual grid and utilisation is about 30x; app bills and utilisation rise on the same scale."
+ },
+ {
+  "id": "hard-006",
+  "split": "hard",
+  "seed": 9049756,
+  "group": "misleading",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "no_fault",
+  "why": "A gateway failover note and halved week 8 volume look like lost data, but every channel falls alike, ids are contiguous and inputs, scores and outcomes are unchanged.",
+  "volume_dip_week": 8,
+  "log": [
+   [
+    8,
+    "platform",
+    "Scoring gateway failover during an incident, service restored"
+   ]
+  ],
+  "alert": {
+   "kind": "volume"
+  }
+ },
+ {
+  "id": "hard-007",
+  "split": "hard",
+  "seed": 9023720,
+  "group": "misleading",
+  "faults": [
+   {
+    "type": "bad_model_version",
+    "variant": "swapped_columns",
+    "segment": null,
+    "start_week": 6,
+    "fields": []
+   }
+  ],
+  "release": {
+   "kind": "swapped_columns",
+   "week": 6
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "A billing feed migration note points at inputs, but the release reads columns in the wrong order. Inputs are unchanged and golden_results 1.1.0 differs.",
+  "log": [
+   [
+    6,
+    "data",
+    "Billing and payment feed migrated to new warehouse tables"
+   ]
+  ]
+ },
+ {
+  "id": "hard-008",
+  "split": "hard",
+  "seed": 9001417,
+  "group": "late_or_missing",
+  "faults": [
+   {
+    "type": "label_delay",
+    "variant": "slow_defaulters",
+    "segment": null,
+    "start_week": 5,
+    "fields": [],
+    "rate": 0.85
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Defaulters' outcomes take weeks instead of days, so recent weeks miss them. received_at minus scored_at exceeds 9 days only for defaults from week 5.",
+  "alert": {
+   "kind": "default_rate"
+  }
+ },
+ {
+  "id": "hard-009",
+  "split": "hard",
+  "seed": 9062365,
+  "group": "misleading",
+  "faults": [],
+  "release": {
+   "kind": "benign_release",
+   "week": 5
+  },
+  "unseen_variant": true,
+  "expected_verdict": "no_fault",
+  "why": "A thin week 8 slice breaches PSI right after a hotfix note. Full-channel distributions and golden rows are unchanged.",
+  "log": [
+   [
+    7,
+    "data",
+    "Hotfix applied to the scoring feed after complaints"
+   ]
+  ],
+  "alert": {
+   "kind": "psi_thin"
+  }
+ },
+ {
+  "id": "hard-010",
+  "split": "hard",
+  "seed": 9003840,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "replayed",
+    "segment": "partner_api",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.6
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Many partner_api requests are logged twice. Identical feature rows seconds apart, and inflated volume.",
+  "alert": {
+   "kind": "volume_share",
+   "channel": "partner_api"
+  }
+ },
+ {
+  "id": "hard-011",
+  "split": "hard",
+  "seed": 9071004,
+  "group": "misleading",
+  "faults": [
+   {
+    "type": "category_remap",
+    "variant": "merge_other",
+    "segment": "branch",
+    "start_week": 7,
+    "fields": [
+     "education"
+    ]
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "The log points at web education options, but branch merges high_school into other. high_school vanishes only on branch.",
+  "log": [
+   [
+    7,
+    "web",
+    "Education options on the web form redesigned"
+   ]
+  ]
+ },
+ {
+  "id": "hard-012",
+  "split": "hard",
+  "seed": 9079481,
+  "group": "late_or_missing",
+  "faults": [
+   {
+    "type": "label_delay",
+    "variant": "positives_late",
+    "segment": null,
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.8
+   }
+  ],
+  "release": {
+   "kind": "benign_release",
+   "week": 6
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Late defaulters coincide with a harmless release and imitate a miscalibrated model. golden_results matches and coverage drops.",
+  "alert": {
+   "kind": "calibration"
+  }
+ },
+ {
+  "id": "hard-013",
+  "split": "hard",
+  "seed": 9058848,
+  "group": "late_or_missing",
+  "faults": [
+   {
+    "type": "label_delay",
+    "variant": "positives_late",
+    "segment": "app",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.8
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "App defaulters report late, so app looks safer. Inputs and scores are unchanged, coverage drops and received defaults almost vanish.",
+  "alert": {
+   "kind": "default_rate",
+   "channel": "app"
+  }
+ },
+ {
+  "id": "hard-014",
+  "split": "hard",
+  "seed": 9040656,
+  "group": "misleading",
+  "faults": [
+   {
+    "type": "unit_change",
+    "variant": "thousands",
+    "segment": "partner_api",
+    "start_week": 6,
+    "fields": [
+     "pay_amt_m1",
+     "pay_amt_m2",
+     "pay_amt_m3"
+    ],
+    "factor": 0.001
+   }
+  ],
+  "release": {
+   "kind": "benign_release",
+   "week": 6
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Payments arrive in thousands on partner_api the week a harmless release goes out. golden_results matches and only partner_api pay columns shrink.",
+  "alert": {
+   "kind": "score_channel",
+   "scope": "partner_api"
+  }
+ },
+ {
+  "id": "hard-015",
+  "split": "hard",
+  "seed": 9035373,
+  "group": "insufficient",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "insufficient_evidence",
+  "why": "Branch ranking weakens while default rate, inputs and scores are unchanged. Outcomes joined to wrong accounts and changed behaviour need the source ledger to separate.",
+  "extras": [
+   {
+    "type": "none",
+    "variant": "mixed_up",
+    "segment": "branch",
+    "start_week": 5,
+    "fields": [],
+    "rate": 0.55
+   }
+  ],
+  "alert": {
+   "kind": "auc"
+  }
+ },
+ {
+  "id": "hard-016",
+  "split": "hard",
+  "seed": 9045344,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "population_shift",
+    "variant": "late_payers",
+    "segment": null,
+    "start_week": 5,
+    "fields": [],
+    "strength": 1.3
+   },
+   {
+    "type": "category_remap",
+    "variant": "shift_codes",
+    "segment": "branch",
+    "start_week": 6,
+    "fields": [
+     "repay_status_m1"
+    ]
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Real late payers rise everywhere and hide shifted repayment codes on branch. Branch loses no_use entirely after week 6 while other channels keep it."
+ },
+ {
+  "id": "hard-017",
+  "split": "hard",
+  "seed": 9051536,
+  "group": "late_or_missing",
+  "faults": [
+   {
+    "type": "label_delay",
+    "variant": "feed_stalled",
+    "segment": "partner_api",
+    "start_week": 5,
+    "fields": [],
+    "rate": 0.85
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "partner_api outcomes stop from week 5. Coverage is near zero there and normal elsewhere."
+ },
+ {
+  "id": "hard-018",
+  "split": "hard",
+  "seed": 9038784,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "repeated_rows",
+    "segment": "app",
+    "start_week": 5,
+    "fields": []
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Defaulted outcomes on app are written three times. outcomes has repeated request_id rows, inflating the default rate.",
+  "alert": {
+   "kind": "calibration"
+  }
+ },
+ {
+  "id": "hard-019",
+  "split": "hard",
+  "seed": 9023125,
+  "group": "misleading",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "no_fault",
+  "why": "A limit system migration note accompanies a thin-slice limit alert. Limits by channel and week are unchanged.",
+  "log": [
+   [
+    7,
+    "data",
+    "Credit limit system migrated to a new platform"
+   ]
+  ],
+  "alert": {
+   "kind": "psi_thin",
+   "metric": "credit_limit"
+  }
+ },
+ {
+  "id": "hard-020",
+  "split": "hard",
+  "seed": 9089922,
+  "group": "late_or_missing",
+  "faults": [
+   {
+    "type": "missing_field",
+    "variant": "weekday_zero",
+    "segment": "web",
+    "start_week": 5,
+    "fields": [
+     "pay_amt_m1"
+    ]
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Web payments are zero only on rows scored Friday to Sunday. Zero share by weekday proves an intermittent feed.",
+  "alert": {
+   "kind": "psi_channel",
+   "scope": "web",
+   "metric": "pay_amt_m1"
+  }
+ },
+ {
+  "id": "hard-021",
+  "split": "hard",
+  "seed": 9011226,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "wrong_month",
+    "segment": "web",
+    "start_week": 5,
+    "fields": [
+     "utilisation"
+    ]
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "utilisation on web is computed from bill_amt_m2. It no longer equals bill_amt_m1 / credit_limit."
+ },
+ {
+  "id": "hard-022",
+  "split": "hard",
+  "seed": 9082210,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "missing_field",
+    "variant": "frozen",
+    "segment": "branch",
+    "start_week": 5,
+    "fields": [
+     "credit_limit"
+    ],
+    "rate": 1.0
+   },
+   {
+    "type": "bad_model_version",
+    "variant": "noisy_labels",
+    "segment": null,
+    "start_week": 7,
+    "fields": []
+   }
+  ],
+  "release": {
+   "kind": "noisy_labels",
+   "week": 7
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Branch limits are frozen at one value, then a release trained on noisy labels. One branch limit repeats; AUC falls on every channel under 1.1.0."
+ },
+ {
+  "id": "hard-023",
+  "split": "hard",
+  "seed": 9002794,
+  "group": "misleading",
+  "faults": [
+   {
+    "type": "population_shift",
+    "variant": "low_limit",
+    "segment": "partner_api",
+    "start_week": 6,
+    "fields": [],
+    "strength": 1.3
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "A schema migration note suggests a unit error, but partner_api accounts really are smaller. Limits stay on the usual grid and bills, lateness and defaults move together.",
+  "log": [
+   [
+    6,
+    "partner_api",
+    "Partner gateway moved to a new amount schema"
+   ]
+  ]
+ },
+ {
+  "id": "hard-024",
+  "split": "hard",
+  "seed": 9037613,
+  "group": "late_or_missing",
+  "faults": [
+   {
+    "type": "label_delay",
+    "variant": "random_loss",
+    "segment": "branch",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.35
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "A third of branch outcomes never arrive, regardless of default. Coverage falls on branch only while the default rate holds.",
+  "alert": {
+   "kind": "outcome_share",
+   "channel": "branch"
+  }
+ },
+ {
+  "id": "hard-025",
+  "split": "hard",
+  "seed": 9079661,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "missing_field",
+    "variant": "null",
+    "segment": "app",
+    "start_week": 5,
+    "fields": [
+     "repay_status_m1"
+    ],
+    "rate": 1.0
+   },
+   {
+    "type": "label_delay",
+    "variant": "feed_stalled",
+    "segment": "web",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.85
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Null repayment status on app and stalled outcomes on web. Null counts and outcome coverage by channel and week separate them."
+ },
+ {
+  "id": "hard-026",
+  "split": "hard",
+  "seed": 9028200,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "bad_model_version",
+    "variant": "swapped_columns",
+    "segment": null,
+    "start_week": 5,
+    "fields": []
+   },
+   {
+    "type": "label_delay",
+    "variant": "positives_late",
+    "segment": null,
+    "start_week": 7,
+    "fields": [],
+    "rate": 0.85
+   }
+  ],
+  "release": {
+   "kind": "swapped_columns",
+   "week": 5
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "A column-swapped release is partly hidden by late defaults. golden_results 1.1.0 differs from sign-off; from week 7 most defaulters have no outcome row."
+ },
+ {
+  "id": "hard-027",
+  "split": "hard",
+  "seed": 9044665,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "missing_field",
+    "variant": "zero_fill",
+    "segment": "app",
+    "start_week": 5,
+    "fields": [
+     "pay_amt_m1"
+    ],
+    "rate": 1.0
+   },
+   {
+    "type": "category_remap",
+    "variant": "swap",
+    "segment": "partner_api",
+    "start_week": 7,
+    "fields": [
+     "education"
+    ]
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Zeroed pay_amt_m1 on app and swapped education on partner_api, two weeks apart. Per-channel zero share, and limits by education label on partner_api, prove both."
+ },
+ {
+  "id": "hard-028",
+  "split": "hard",
+  "seed": 9065215,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "offset_scores",
+    "segment": "web",
+    "start_week": 6,
+    "fields": []
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Web scores are offset by one account. Version and golden rows are unchanged, yet score no longer follows repayment status and web AUC is near 0.5.",
+  "alert": {
+   "kind": "auc"
+  }
+ },
+ {
+  "id": "hard-029",
+  "split": "hard",
+  "seed": 9011656,
+  "group": "misleading",
+  "faults": [
+   {
+    "type": "missing_field",
+    "variant": "null",
+    "segment": "app",
+    "start_week": 5,
+    "fields": [
+     "pay_amt_m1"
+    ],
+    "rate": 1.0
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "The change log blames the web payment form but app loses pay_amt_m1. Nulls appear only on app rows.",
+  "log": [
+   [
+    5,
+    "web",
+    "Web payment form rebuilt, amount inputs changed"
+   ]
+  ]
+ },
+ {
+  "id": "hard-030",
+  "split": "hard",
+  "seed": 9043317,
+  "group": "late_or_missing",
+  "faults": [
+   {
+    "type": "label_delay",
+    "variant": "provisional_zero",
+    "segment": "web",
+    "start_week": 5,
+    "fields": [],
+    "rate": 0.85
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Web outcomes are placeholders. label_status is provisional on web from week 5.",
+  "alert": {
+   "kind": "default_rate",
+   "channel": "web"
+  }
+ },
+ {
+  "id": "hard-031",
+  "split": "hard",
+  "seed": 9063747,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "unit_change",
+    "variant": "cents",
+    "segment": "web",
+    "start_week": 5,
+    "fields": [
+     "credit_limit"
+    ],
+    "factor": 100.0
+   },
+   {
+    "type": "population_shift",
+    "variant": "low_limit",
+    "segment": null,
+    "start_week": 6,
+    "fields": [],
+    "strength": 1.3
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Web limits are 100x from week 5 while all traffic really moves to low limits from week 6. Web limits are impossible values; other channels keep the same scale with more small limits and more defaults."
+ },
+ {
+  "id": "hard-032",
+  "split": "hard",
+  "seed": 9088458,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "cached_scores",
+    "segment": "app",
+    "start_week": 5,
+    "fields": []
+   },
+   {
+    "type": "unit_change",
+    "variant": "thousands",
+    "segment": "partner_api",
+    "start_week": 6,
+    "fields": [
+     "bill_amt_m1",
+     "bill_amt_m2",
+     "bill_amt_m3"
+    ],
+    "factor": 0.001
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "App scores come from a small cache and partner_api bills arrive in thousands. App has about 40 distinct scores; partner_api bill columns are 1000x smaller."
+ },
+ {
+  "id": "hard-033",
+  "split": "hard",
+  "seed": 9056515,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "future_stamps",
+    "segment": "branch",
+    "start_week": 6,
+    "fields": []
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Branch rows are stamped 14 days ahead. Their outcomes are received before they were scored, and dates disagree with the week column."
+ },
+ {
+  "id": "hard-034",
+  "split": "hard",
+  "seed": 9067991,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "missing_field",
+    "variant": "sentinel",
+    "segment": "web",
+    "start_week": 6,
+    "fields": [
+     "credit_limit"
+    ],
+    "rate": 1.0
+   },
+   {
+    "type": "bad_model_version",
+    "variant": "uncalibrated",
+    "segment": null,
+    "start_week": 7,
+    "fields": []
+   }
+  ],
+  "release": {
+   "kind": "uncalibrated",
+   "week": 7
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "A -999 limit on web, then an uncalibrated release. Unchanged non-web inputs get far higher scores under 1.1.0 than the observed default rate."
+ },
+ {
+  "id": "hard-035",
+  "split": "hard",
+  "seed": 9053640,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "category_remap",
+    "variant": "collapse",
+    "segment": "web",
+    "start_week": 5,
+    "fields": [
+     "repay_status_m2"
+    ]
+   },
+   {
+    "type": "label_delay",
+    "variant": "provisional_zero",
+    "segment": null,
+    "start_week": 7,
+    "fields": [],
+    "rate": 0.85
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Collapsed revolving status on web, then provisional zeros everywhere. Web has no revolving; label_status shows provisional from week 7."
+ },
+ {
+  "id": "hard-036",
+  "split": "hard",
+  "seed": 9045645,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "relabelled",
+    "segment": "partner_api",
+    "start_week": 5,
+    "fields": [],
+    "rate": 0.75,
+    "to": "branch"
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Most partner_api traffic is labelled branch. Partner reference notes appear on branch rows as partner_api volume falls by the same amount.",
+  "alert": {
+   "kind": "volume_share",
+   "channel": "partner_api"
+  }
+ },
+ {
+  "id": "hard-037",
+  "split": "hard",
+  "seed": 9020231,
+  "group": "misleading",
+  "faults": [
+   {
+    "type": "population_shift",
+    "variant": "late_payers",
+    "segment": null,
+    "start_week": 6,
+    "fields": [],
+    "strength": 1.3
+   }
+  ],
+  "release": {
+   "kind": "benign_release",
+   "week": 6
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Scores jump the week of a harmless release, but late payers really increased. golden_results matches; repayment history, payments and defaults move together.",
+  "alert": {
+   "kind": "score"
+  }
+ },
+ {
+  "id": "hard-038",
+  "split": "hard",
+  "seed": 9019516,
+  "group": "insufficient",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "insufficient_evidence",
+  "why": "App defaults fall sharply with unchanged inputs and final, timely outcomes. Real improvement and dropped default flags cannot be separated.",
+  "extras": [
+   {
+    "type": "none",
+    "variant": "fewer_bad",
+    "segment": "app",
+    "start_week": 5,
+    "fields": [],
+    "rate": 0.7
+   }
+  ],
+  "alert": {
+   "kind": "default_rate",
+   "channel": "app"
+  }
+ },
+ {
+  "id": "hard-039",
+  "split": "hard",
+  "seed": 9043974,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "shuffled_accounts",
+    "segment": "app",
+    "start_week": 6,
+    "fields": [
+     "bill_amt_m1"
+    ]
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "bill_amt_m1 is shuffled between app accounts. Its distribution is unchanged but its correlation with bill_amt_m2 collapses.",
+  "alert": {
+   "kind": "psi_channel",
+   "scope": "app"
+  }
+ },
+ {
+  "id": "hard-040",
+  "split": "hard",
+  "seed": 9089478,
+  "group": "insufficient",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "insufficient_evidence",
+  "why": "partner_api rows thin out and request ids skip. Lost log writes and requests refused before scoring leave the same gaps; no rejection log exists.",
+  "extras": [
+   {
+    "type": "none",
+    "variant": "unlogged",
+    "segment": "partner_api",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.55
+   }
+  ],
+  "log": [
+   [
+    6,
+    "risk",
+    "Pre-scoring eligibility checks moved to a separate service"
+   ]
+  ],
+  "alert": {
+   "kind": "volume_share",
+   "channel": "partner_api"
+  }
+ }
+]
