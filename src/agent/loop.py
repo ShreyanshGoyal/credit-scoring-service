@@ -25,6 +25,8 @@ Cause types.
 - population_shift: the accounts being scored really are different, so related fields move together in a way that makes sense.
 - label_delay: outcomes are late, missing or not final, so measured performance is misleading.
 - bad_model_version: a newly deployed model scores worse or differently for the same inputs.
+- other: a real fault that none of the types above describes. Say in the summary what it is.
+A change in the number of accounts scored is not a fault by itself.
 There may be no fault, one cause, or two independent causes. The alert may show only one of two causes, or only a side effect.
 
 How to work.
@@ -33,9 +35,11 @@ How to work.
 - A change that is near a deployment or a log entry in time is not proof that it caused anything.
 - Once you have one cause, check whether it explains everything you saw. If something is left over, look for a second cause.
 - If the alert is explained by chance or by ordinary variation, submit verdict no_fault with action no_action.
+- If something looks wrong but the data that would tell the possible causes apart is not there, submit verdict \
+insufficient_evidence with no causes and action escalate, and say what is missing. Use it only after you have looked.
 - If a change is limited to one channel, name that channel; otherwise use all.
-- For each cause recommend one action: fix_upstream_feed for a broken, rescaled or relabelled field; retrain_model for a real \
-population shift; wait_for_labels for late outcomes; rollback_model for a bad version. You cannot execute actions. A person \
+- Recommend exactly one action for each cause and nothing extra: fix_upstream_feed for a broken, rescaled or relabelled field; retrain_model for a real \
+population shift; wait_for_labels for late outcomes; rollback_model for a bad version; escalate for other. You cannot execute actions. A person \
 decides.
 
 Evidence. Every claim must cite the step number of the tool result that shows it and quote numbers as displayed there. Do not \
@@ -133,7 +137,9 @@ def investigate(alert: dict, tools: Toolbox, model, limits: Limits | None = None
             if call["name"] == "submit_report":
                 fix = _review(run, call["arguments"])
                 done = fix is None or run.submissions >= limits.max_submissions
-                history.append(_result(call, {"accepted": True} if fix is None else {"error": fix}, fix is not None))
+                left = max(0, limits.max_submissions - run.submissions)
+                history.append(_result(call, {"accepted": True} if fix is None else {
+                    "error": fix, "submissions_left": left, "note": "submissions do not count as tool calls"}, fix is not None))
                 continue
             if len(run.trace) >= limits.max_tool_calls:
                 history.append(_result(call, {"error": "tool call limit reached, submit the report"}, True))

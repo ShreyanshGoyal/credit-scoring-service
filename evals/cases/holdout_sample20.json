@@ -1,0 +1,25 @@
+{
+ "note": "Random 20 of the 82 clean holdout cases for a side comparison with a larger model. Drawn with random.Random(20261223) before any model saw a holdout case.",
+ "ids": [
+  "holdout-004",
+  "holdout-006",
+  "holdout-009",
+  "holdout-010",
+  "holdout-013",
+  "holdout-014",
+  "holdout-016",
+  "holdout-022",
+  "holdout-036",
+  "holdout-039",
+  "holdout-044",
+  "holdout-061",
+  "holdout-063",
+  "holdout-065",
+  "holdout-066",
+  "holdout-069",
+  "holdout-071",
+  "holdout-072",
+  "holdout-079",
+  "holdout-082"
+ ]
+}

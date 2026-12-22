@@ -17,6 +17,7 @@ PRICES = {
     "gemini-3.5-flash-lite": (0.30, 0.03, 2.50),
     "gemini-helium": (1.50, 0.075, 7.50),
     "scripted": (0.0, 0.0, 0.0),
+    "claude-code-subagent": (0.0, 0.0, 0.0),   # runs on a Claude plan, which has no per-call price
 }
 
 

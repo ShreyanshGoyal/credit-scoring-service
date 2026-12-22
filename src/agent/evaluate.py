@@ -28,6 +28,7 @@ from .tools import Toolbox, declarations
 from .world import build_case, public_alert
 
 RUN_DIR = Path("evals/runs")
+SPLITS = ["dev", "holdout", "hard"]
 SYSTEMS = ["rules", "single_alert", "single_snapshot", "agent"]
 
 
@@ -37,13 +38,25 @@ def prompt_hash() -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
-def run_one(system: str, spec: dict, clients, versions, model) -> dict:
-    conn, alert = build_case(spec, clients, versions)
+def case_builder(split: str):
+    """The function that turns one spec of this set into a database and an alert."""
+    if split == "hard":
+        from .hard import build_hard_case
+        return build_hard_case
+    return build_case
+
+
+def load_specs(split: str) -> list[dict]:
+    return json.loads((CASE_DIR / f"{split}.json").read_text())
+
+
+def run_one(system: str, spec: dict, clients, versions, model, limits: Limits | None = None) -> dict:
+    conn, alert = case_builder(spec["split"])(spec, clients, versions)
     alert, tools = public_alert(alert), Toolbox(conn)
     if system == "rules":
         run = rule_based(alert, tools)
     elif system == "agent":
-        run = investigate(alert, tools, model)
+        run = investigate(alert, tools, model, limits)
     else:
         run = single_prompt(alert, tools, model, snapshot=system == "single_snapshot")
     conn.close()
@@ -59,7 +72,7 @@ def run_set(split, system, model_name, thinking, tag, workers, budget, ids=None)
     from .data import load_clients
     clients = load_clients()
     versions = build_versions(clients)
-    specs = json.loads((CASE_DIR / f"{split}.json").read_text())
+    specs = load_specs(split)
     out = RUN_DIR / split / (tag or system)
     out.mkdir(parents=True, exist_ok=True)
     todo = [s for s in specs if not (out / f"{s['id']}.json").exists() and (not ids or s["id"] in ids)]
@@ -108,7 +121,7 @@ def summarise(split: str, tag: str) -> dict:
     recs = [json.loads(p.read_text()) for p in sorted((RUN_DIR / split / tag).glob("*.json"))]
     if any(r["meta"]["scripted"] for r in recs):
         raise SystemExit("refusing to summarise scripted runs as results")
-    specs = {s["id"]: s for s in json.loads((CASE_DIR / f"{split}.json").read_text())}
+    specs = {s["id"]: s for s in load_specs(split)}
     grades = {r["case"]: r["grade"] for r in recs}
     main = [g for i, g in grades.items() if "injection" not in specs[i]]
     faulty, healthy = [g for g in main if g["group"] != "healthy"], [g for g in main if g["group"] == "healthy"]
@@ -194,7 +207,7 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    r.add_argument("split", choices=["dev", "holdout"])
+    r.add_argument("split", choices=SPLITS)
     r.add_argument("--system", choices=SYSTEMS, default="agent")
     r.add_argument("--model", default="gemini-3.8-flash")
     r.add_argument("--thinking", default="medium")
@@ -203,7 +216,7 @@ def main():
     r.add_argument("--budget", type=float, default=5.0, help="stop starting cases after this many USD")
     r.add_argument("--ids", nargs="*")
     s = sub.add_parser("summary")
-    s.add_argument("split", choices=["dev", "holdout"])
+    s.add_argument("split", choices=SPLITS)
     s.add_argument("--tags", nargs="*", default=SYSTEMS)
     a = ap.parse_args()
     if a.cmd == "run":

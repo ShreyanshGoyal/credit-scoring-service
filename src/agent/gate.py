@@ -13,6 +13,7 @@ SIMULATED = {"rollback_model": "SIMULATED: traffic would return to version {vers
              "retrain_model": "SIMULATED: a retraining job would be queued for review",
              "fix_upstream_feed": "SIMULATED: a ticket would be opened with the owner of the feed ({target})",
              "wait_for_labels": "SIMULATED: performance alerts would be paused until outcomes arrive",
+             "escalate": "SIMULATED: the case would be passed to a person with the report ({target})",
              "no_action": "SIMULATED: the alert would be closed"}
 
 

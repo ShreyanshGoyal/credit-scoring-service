@@ -226,7 +226,7 @@ function causeText(c){ return words(c.type) + (c.fields.length ? " in " + c.fiel
 function showReport(){
   const r = rec.run.report, box = $("report"); box.replaceChildren(); $("reportCard").hidden = false; $("truthCard").hidden = false;
   if (!r){ box.append(el("p", "verdict", "The agent stopped without a valid report.")); return; }
-  box.append(el("p", "verdict", r.causes.length ? "Cause: " + r.causes.map(causeText).join("; and ") : "No fault found"));
+  box.append(el("p", "verdict", r.causes.length ? "Cause: " + r.causes.map(causeText).join("; and ") : r.verdict === "insufficient_evidence" ? "Not enough evidence to name a cause" : "No fault found"));
   box.append(el("p", "muted", "Stated confidence " + Math.round(r.confidence * 100) + "%"), el("p", "", r.summary));
   box.append(el("h3", "sub", "Evidence"));
   const flagged = new Map(rec.run.unsupported.map(u => [u.claim, u.why])), ul = el("ul", "claims");

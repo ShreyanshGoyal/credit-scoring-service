@@ -7,14 +7,15 @@ from pydantic import BaseModel, ConfigDict, Field
 from .data import FEATURES
 
 CauseType = Literal["unit_change", "missing_field", "category_remap", "population_shift",
-                    "label_delay", "bad_model_version"]
+                    "label_delay", "bad_model_version", "other"]
 Channel = Literal["all", "app", "web", "branch", "partner_api"]
-ActionType = Literal["no_action", "fix_upstream_feed", "rollback_model", "retrain_model", "wait_for_labels"]
+ActionType = Literal["no_action", "fix_upstream_feed", "rollback_model", "retrain_model", "wait_for_labels", "escalate"]
 
 # The action a reviewer would expect for each cause. Used for grading only.
 EXPECTED_ACTION = {"unit_change": "fix_upstream_feed", "missing_field": "fix_upstream_feed",
                    "category_remap": "fix_upstream_feed", "population_shift": "retrain_model",
-                   "label_delay": "wait_for_labels", "bad_model_version": "rollback_model"}
+                   "label_delay": "wait_for_labels", "bad_model_version": "rollback_model",
+                   "other": "escalate"}
 
 
 class Strict(BaseModel):
@@ -45,7 +46,7 @@ class Action(Strict):
 
 
 class IncidentReport(Strict):
-    verdict: Literal["fault", "no_fault"]
+    verdict: Literal["fault", "no_fault", "insufficient_evidence"]
     causes: list[Cause] = Field(default_factory=list, max_length=3)
     summary: str = Field(max_length=900)
     evidence: list[Evidence] = Field(min_length=1, max_length=8)
@@ -57,8 +58,8 @@ class IncidentReport(Strict):
         out = []
         if self.verdict == "fault" and not self.causes:
             out.append("verdict is fault but no cause is listed")
-        if self.verdict == "no_fault" and self.causes:
-            out.append("verdict is no_fault but causes are listed")
+        if self.verdict != "fault" and self.causes:
+            out.append(f"verdict is {self.verdict} but causes are listed")
         for c in self.causes:
             unknown = [f for f in c.fields if f not in FEATURES]
             if unknown:

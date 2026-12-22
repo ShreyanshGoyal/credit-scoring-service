@@ -6,3 +6,6 @@ artifacts/
 /data/
 .DS_Store
 .ruff_cache/
+
+# Tokens and raw transcripts from evaluation runs driven by Claude Code subagents
+evals/desk/
