@@ -1,0 +1,1450 @@
+[
+ {
+  "id": "fresh-001",
+  "split": "fresh",
+  "seed": 7024926,
+  "group": "known",
+  "faults": [
+   {
+    "type": "category_remap",
+    "variant": "remap",
+    "segment": "app",
+    "start_week": 6,
+    "fields": [
+     "education"
+    ],
+    "map": {
+     "university": "other"
+    }
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "app reports university as other from week 6. university vanishes on app only."
+ },
+ {
+  "id": "fresh-002",
+  "split": "fresh",
+  "seed": 7059436,
+  "group": "known",
+  "faults": [
+   {
+    "type": "label_delay",
+    "variant": "positives_late",
+    "segment": "web",
+    "start_week": 5,
+    "fields": [],
+    "rate": 0.7
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Most web defaults are not posted from week 5. web coverage falls and received defaults nearly vanish.",
+  "alert": {
+   "kind": "default_rate",
+   "channel": "web"
+  }
+ },
+ {
+  "id": "fresh-003",
+  "split": "fresh",
+  "seed": 7031930,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "scaled_score",
+    "segment": "app",
+    "start_week": 6,
+    "fields": [],
+    "factor": 1.6
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "app scores are 1.6x from week 6 with no release: same inputs score far higher on app than elsewhere.",
+  "alert": {
+   "kind": "score_channel",
+   "scope": "app"
+  }
+ },
+ {
+  "id": "fresh-004",
+  "split": "fresh",
+  "seed": 7088562,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "unit_change",
+    "variant": "thousands",
+    "segment": "app",
+    "start_week": 5,
+    "fields": [
+     "bill_amt_m1",
+     "bill_amt_m2",
+     "bill_amt_m3"
+    ],
+    "factor": 0.001
+   },
+   {
+    "type": "label_delay",
+    "variant": "feed_stalled",
+    "segment": "branch",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.85
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "app bills arrive in thousands from week 5; branch outcomes stop from week 6."
+ },
+ {
+  "id": "fresh-005",
+  "split": "fresh",
+  "seed": 7008849,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "population_shift",
+    "variant": "late_payers",
+    "segment": "partner_api",
+    "start_week": 5,
+    "fields": [],
+    "strength": 1.0
+   },
+   {
+    "type": "label_delay",
+    "variant": "provisional_zero",
+    "segment": "web",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.85
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "partner_api gets more late payers from week 5; web outcomes are provisional zeros from week 6."
+ },
+ {
+  "id": "fresh-006",
+  "split": "fresh",
+  "seed": 7021672,
+  "group": "known",
+  "faults": [
+   {
+    "type": "population_shift",
+    "variant": "young_thin_file",
+    "segment": null,
+    "start_week": 6,
+    "fields": [],
+    "strength": 1.1
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "All channels get younger, thinner-file accounts from week 6: age_band, limits and bills move together."
+ },
+ {
+  "id": "fresh-007",
+  "split": "fresh",
+  "seed": 7055344,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "label_delay",
+    "variant": "positives_late",
+    "segment": "partner_api",
+    "start_week": 5,
+    "fields": [],
+    "rate": 0.85
+   },
+   {
+    "type": "missing_field",
+    "variant": "filler",
+    "segment": "app",
+    "start_week": 7,
+    "fields": [
+     "credit_limit"
+    ],
+    "value": 999999999.0,
+    "rate": 1.0
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "partner_api defaults are posted late from week 5; app credit_limit is 999999999 from week 7."
+ },
+ {
+  "id": "fresh-008",
+  "split": "fresh",
+  "seed": 7029609,
+  "group": "known",
+  "faults": [
+   {
+    "type": "bad_model_version",
+    "variant": "noisy_labels",
+    "segment": "app",
+    "start_week": 5,
+    "fields": []
+   }
+  ],
+  "release": {
+   "kind": "noisy_labels",
+   "week": 5,
+   "channel": "app"
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "1.1.0 goes to app only from week 5 and ranks badly on unchanged inputs; other channels keep their AUC."
+ },
+ {
+  "id": "fresh-009",
+  "split": "fresh",
+  "seed": 7000225,
+  "group": "known",
+  "faults": [
+   {
+    "type": "unit_change",
+    "variant": "currency",
+    "segment": "web",
+    "start_week": 7,
+    "fields": [
+     "pay_amt_m1",
+     "pay_amt_m2",
+     "pay_amt_m3"
+    ],
+    "factor": 0.03333333333333333
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "web payment columns are divided by 30 from week 7. web pay_amt medians fall about 30x; bills and other channels are unchanged."
+ },
+ {
+  "id": "fresh-010",
+  "split": "fresh",
+  "seed": 7006076,
+  "group": "healthy",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "no_fault",
+  "why": "The note suggests a repayment code change, but repayment status by channel and week is flat.",
+  "log": [
+   [
+    6,
+    "data",
+    "Repayment status codes now sourced from the new collections platform"
+   ]
+  ],
+  "alert": {
+   "kind": "psi_thin"
+  }
+ },
+ {
+  "id": "fresh-011",
+  "split": "fresh",
+  "seed": 7035282,
+  "group": "insufficient",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "insufficient_evidence",
+  "why": "web defaults jump with unchanged inputs, scores, status and timing. Real deterioration and miscoded flags look alike without a repayment ledger.",
+  "extras": [
+   {
+    "type": "none",
+    "variant": "more_bad",
+    "segment": "web",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.2
+   }
+  ],
+  "alert": {
+   "kind": "default_rate",
+   "channel": "web"
+  }
+ },
+ {
+  "id": "fresh-012",
+  "split": "fresh",
+  "seed": 7046263,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "category_remap",
+    "variant": "remap",
+    "segment": "partner_api",
+    "start_week": 5,
+    "fields": [
+     "repay_status_m2"
+    ],
+    "map": {
+     "revolving": "paid_in_full",
+     "paid_in_full": "revolving"
+    }
+   },
+   {
+    "type": "label_delay",
+    "variant": "feed_stalled",
+    "segment": "app",
+    "start_week": 7,
+    "fields": [],
+    "rate": 0.85
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "partner_api swaps revolving and paid_in_full in repay_status_m2 from week 5; app outcomes stop from week 7."
+ },
+ {
+  "id": "fresh-013",
+  "split": "fresh",
+  "seed": 7044318,
+  "group": "known",
+  "faults": [
+   {
+    "type": "missing_field",
+    "variant": "filler",
+    "segment": "web",
+    "start_week": 7,
+    "fields": [
+     "education"
+    ],
+    "value": "unknown",
+    "rate": 0.8
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Most web education values are the placeholder 'unknown' from week 7."
+ },
+ {
+  "id": "fresh-014",
+  "split": "fresh",
+  "seed": 7072415,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "bad_model_version",
+    "variant": "swapped_columns",
+    "segment": null,
+    "start_week": 5,
+    "fields": []
+   },
+   {
+    "type": "category_remap",
+    "variant": "remap",
+    "segment": "app",
+    "start_week": 6,
+    "fields": [
+     "repay_status_m1"
+    ],
+    "map": {
+     "late_1": "dpd_30",
+     "late_2": "dpd_60",
+     "late_3plus": "dpd_90"
+    }
+   }
+  ],
+  "release": {
+   "kind": "swapped_columns",
+   "week": 5
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "A column-swapped 1.1.0 ships in week 5 (golden_results differs); app sends dpd_ late codes from week 6."
+ },
+ {
+  "id": "fresh-015",
+  "split": "fresh",
+  "seed": 7073564,
+  "group": "known",
+  "faults": [
+   {
+    "type": "unit_change",
+    "variant": "annualised",
+    "segment": "branch",
+    "start_week": 6,
+    "fields": [
+     "credit_limit"
+    ],
+    "factor": 12.0
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "branch credit_limit is 12x from week 6. Every branch limit is off the usual range and utilisation falls about 12x; bills unchanged."
+ },
+ {
+  "id": "fresh-016",
+  "split": "fresh",
+  "seed": 7063294,
+  "group": "known",
+  "faults": [
+   {
+    "type": "label_delay",
+    "variant": "slow_all",
+    "segment": "app",
+    "start_week": 6,
+    "fields": []
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "app outcomes take 17 to 39 days from week 6, so recent app coverage collapses.",
+  "alert": {
+   "kind": "outcome_share",
+   "channel": "app"
+  }
+ },
+ {
+  "id": "fresh-017",
+  "split": "fresh",
+  "seed": 7047685,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "bad_model_version",
+    "variant": "dropped_features",
+    "segment": null,
+    "start_week": 5,
+    "fields": []
+   },
+   {
+    "type": "population_shift",
+    "variant": "low_limit",
+    "segment": "branch",
+    "start_week": 7,
+    "fields": [],
+    "strength": 1.4
+   }
+  ],
+  "release": {
+   "kind": "dropped_features",
+   "week": 5
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "1.1.0 without repayment status ships in week 5; branch applicants really move to low limits from week 7."
+ },
+ {
+  "id": "fresh-018",
+  "split": "fresh",
+  "seed": 7031220,
+  "group": "insufficient",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "insufficient_evidence",
+  "why": "app volume falls and ids skip from week 7. Lost log writes and requests refused before scoring leave the same gaps; no rejection log exists.",
+  "extras": [
+   {
+    "type": "none",
+    "variant": "unlogged",
+    "segment": "app",
+    "start_week": 7,
+    "fields": [],
+    "rate": 0.45
+   }
+  ],
+  "alert": {
+   "kind": "volume_share",
+   "channel": "app"
+  }
+ },
+ {
+  "id": "fresh-019",
+  "split": "fresh",
+  "seed": 7070459,
+  "group": "known",
+  "faults": [
+   {
+    "type": "category_remap",
+    "variant": "remap",
+    "segment": "partner_api",
+    "start_week": 7,
+    "fields": [
+     "repay_status_m3"
+    ],
+    "map": {
+     "revolving": "paid_in_full",
+     "paid_in_full": "revolving"
+    }
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "partner_api swaps revolving and paid_in_full in repay_status_m3 from week 7; amounts are unchanged."
+ },
+ {
+  "id": "fresh-020",
+  "split": "fresh",
+  "seed": 7001353,
+  "group": "known",
+  "faults": [
+   {
+    "type": "missing_field",
+    "variant": "null",
+    "segment": "partner_api",
+    "start_week": 6,
+    "fields": [
+     "credit_limit"
+    ],
+    "rate": 1.0
+   }
+  ],
+  "release": {
+   "kind": "benign_release",
+   "week": 5
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "partner_api credit_limit is null from week 6, so utilisation is null too."
+ },
+ {
+  "id": "fresh-021",
+  "split": "fresh",
+  "seed": 7056871,
+  "group": "insufficient",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "insufficient_evidence",
+  "why": "app outcomes suddenly track the score far better than ever (AUC jumps). Flags contaminated by the score and real decline-driven behaviour cannot be separated without the repayment ledger.",
+  "extras": [
+   {
+    "type": "none",
+    "variant": "sharp_outcomes",
+    "segment": "app",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.8
+   }
+  ],
+  "alert": {
+   "kind": "auc_change",
+   "channel": "app"
+  }
+ },
+ {
+  "id": "fresh-022",
+  "split": "fresh",
+  "seed": 7062957,
+  "group": "known",
+  "faults": [
+   {
+    "type": "category_remap",
+    "variant": "remap",
+    "segment": "web",
+    "start_week": 5,
+    "fields": [
+     "education"
+    ],
+    "map": {
+     "graduate_school": "high_school",
+     "high_school": "graduate_school"
+    }
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "web swaps graduate_school and high_school from week 5. Limits by education label swap with them."
+ },
+ {
+  "id": "fresh-023",
+  "split": "fresh",
+  "seed": 7017804,
+  "group": "known",
+  "faults": [
+   {
+    "type": "bad_model_version",
+    "variant": "uncalibrated",
+    "segment": "web",
+    "start_week": 6,
+    "fields": []
+   }
+  ],
+  "release": {
+   "kind": "uncalibrated",
+   "week": 6,
+   "channel": "web"
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "1.1.0 goes to web only from week 6 and is uncalibrated: web scores far exceed the observed default rate on unchanged inputs."
+ },
+ {
+  "id": "fresh-024",
+  "split": "fresh",
+  "seed": 7021610,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "missing_field",
+    "variant": "null",
+    "segment": "partner_api",
+    "start_week": 5,
+    "fields": [
+     "repay_status_m2"
+    ],
+    "rate": 1.0
+   },
+   {
+    "type": "population_shift",
+    "variant": "low_limit",
+    "segment": "web",
+    "start_week": 6,
+    "fields": [],
+    "strength": 1.4
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "partner_api repay_status_m2 is null from week 5; web applicants really move to low limits from week 6."
+ },
+ {
+  "id": "fresh-025",
+  "split": "fresh",
+  "seed": 7008530,
+  "group": "known",
+  "faults": [
+   {
+    "type": "population_shift",
+    "variant": "low_limit",
+    "segment": "branch",
+    "start_week": 5,
+    "fields": [],
+    "strength": 1.0
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "branch applicants move to low limits from week 5: limits stay on the usual grid, bills and late status move with them."
+ },
+ {
+  "id": "fresh-026",
+  "split": "fresh",
+  "seed": 7049664,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "missing_field",
+    "variant": "null",
+    "segment": "partner_api",
+    "start_week": 5,
+    "fields": [
+     "bill_amt_m1"
+    ],
+    "rate": 1.0
+   },
+   {
+    "type": "population_shift",
+    "variant": "young_thin_file",
+    "segment": "app",
+    "start_week": 7,
+    "fields": [],
+    "strength": 1.2
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "partner_api bill_amt_m1 is null from week 5; app gets younger thin-file accounts from week 7."
+ },
+ {
+  "id": "fresh-027",
+  "split": "fresh",
+  "seed": 7016433,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "label_delay",
+    "variant": "positives_late",
+    "segment": "web",
+    "start_week": 5,
+    "fields": [],
+    "rate": 0.8
+   },
+   {
+    "type": "unit_change",
+    "variant": "currency",
+    "segment": "branch",
+    "start_week": 7,
+    "fields": [
+     "credit_limit"
+    ],
+    "factor": 0.03333333333333333
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "web defaults are posted late from week 5; branch limits are divided by 30 from week 7."
+ },
+ {
+  "id": "fresh-028",
+  "split": "fresh",
+  "seed": 7081465,
+  "group": "known",
+  "faults": [
+   {
+    "type": "missing_field",
+    "variant": "zero_fill",
+    "segment": "branch",
+    "start_week": 5,
+    "fields": [
+     "bill_amt_m2"
+    ],
+    "rate": 1.0
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "branch bill_amt_m2 is zero on every row from week 5 while bill_amt_m1 and m3 stay normal."
+ },
+ {
+  "id": "fresh-029",
+  "split": "fresh",
+  "seed": 7029518,
+  "group": "known",
+  "faults": [
+   {
+    "type": "unit_change",
+    "variant": "tenth",
+    "segment": null,
+    "start_week": 7,
+    "fields": [
+     "credit_limit"
+    ],
+    "factor": 0.1
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "credit_limit is a tenth on all channels from week 7. Limits fall tenfold and utilisation rises tenfold with bills, status and defaults unchanged."
+ },
+ {
+  "id": "fresh-030",
+  "split": "fresh",
+  "seed": 7075639,
+  "group": "known",
+  "faults": [
+   {
+    "type": "label_delay",
+    "variant": "provisional_zero",
+    "segment": "branch",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.75
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "branch outcomes are provisional zeros from week 6; label_status shows it.",
+  "alert": {
+   "kind": "default_rate",
+   "channel": "branch"
+  }
+ },
+ {
+  "id": "fresh-031",
+  "split": "fresh",
+  "seed": 7059789,
+  "group": "healthy",
+  "faults": [],
+  "release": {
+   "kind": "benign_release",
+   "week": 6
+  },
+  "unseen_variant": true,
+  "expected_verdict": "no_fault",
+  "why": "Harmless release with a small-slice default blip; overall AUC and calibration hold.",
+  "alert": {
+   "kind": "thin_default",
+   "channel": "web",
+   "band": "<=25"
+  }
+ },
+ {
+  "id": "fresh-032",
+  "split": "fresh",
+  "seed": 7007472,
+  "group": "healthy",
+  "faults": [],
+  "release": {
+   "kind": "benign_release",
+   "week": 5
+  },
+  "unseen_variant": true,
+  "expected_verdict": "no_fault",
+  "why": "Harmless release: golden_results matches and AUC, calibration and inputs are unchanged.",
+  "alert": {
+   "kind": "psi_thin",
+   "metric": "bill_amt_m1"
+  }
+ },
+ {
+  "id": "fresh-033",
+  "split": "fresh",
+  "seed": 7007161,
+  "group": "known",
+  "faults": [
+   {
+    "type": "population_shift",
+    "variant": "late_payers",
+    "segment": "web",
+    "start_week": 5,
+    "fields": [],
+    "strength": 1.0
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "web gets more late payers from week 5: status in all months, payments and defaults move together."
+ },
+ {
+  "id": "fresh-034",
+  "split": "fresh",
+  "seed": 7073880,
+  "group": "healthy",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "no_fault",
+  "why": "Chance move in a small slice; full-channel distributions and golden rows are unchanged.",
+  "alert": {
+   "kind": "psi_thin",
+   "metric": "pay_amt_m1"
+  }
+ },
+ {
+  "id": "fresh-035",
+  "split": "fresh",
+  "seed": 7045424,
+  "group": "insufficient",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "insufficient_evidence",
+  "why": "web loses mostly late or highly utilised rows, with id gaps. A pre-scoring filter and a log writer dropping risky requests look alike; no rejection log.",
+  "extras": [
+   {
+    "type": "none",
+    "variant": "risky_unlogged",
+    "segment": "web",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.92
+   }
+  ],
+  "alert": {
+   "kind": "default_rate",
+   "channel": "web"
+  }
+ },
+ {
+  "id": "fresh-036",
+  "split": "fresh",
+  "seed": 7036617,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "unit_change",
+    "variant": "currency",
+    "segment": "branch",
+    "start_week": 5,
+    "fields": [
+     "pay_amt_m1",
+     "pay_amt_m2",
+     "pay_amt_m3"
+    ],
+    "factor": 0.03333333333333333
+   },
+   {
+    "type": "population_shift",
+    "variant": "high_balance",
+    "segment": "web",
+    "start_week": 6,
+    "fields": [],
+    "strength": 1.4
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "branch payments are divided by 30 from week 5; web balances really rise from week 6."
+ },
+ {
+  "id": "fresh-037",
+  "split": "fresh",
+  "seed": 7024151,
+  "group": "known",
+  "faults": [
+   {
+    "type": "missing_field",
+    "variant": "filler",
+    "segment": "app",
+    "start_week": 5,
+    "fields": [
+     "pay_amt_m1"
+    ],
+    "value": -1.0,
+    "rate": 0.5
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Half of app pay_amt_m1 values are -1 from week 5, a value no payment can take."
+ },
+ {
+  "id": "fresh-038",
+  "split": "fresh",
+  "seed": 7015396,
+  "group": "known",
+  "faults": [
+   {
+    "type": "unit_change",
+    "variant": "tenfold",
+    "segment": "app",
+    "start_week": 6,
+    "fields": [
+     "bill_amt_m1"
+    ],
+    "factor": 10.0
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "app bill_amt_m1 is 10x from week 6. app max and median bill_amt_m1 and utilisation jump about tenfold; bill_amt_m2, limits and repayment status do not move."
+ },
+ {
+  "id": "fresh-039",
+  "split": "fresh",
+  "seed": 7029951,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "swapped_inputs",
+    "segment": "web",
+    "start_week": 5,
+    "fields": [
+     "bill_amt_m1",
+     "pay_amt_m1"
+    ]
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "web has bill_amt_m1 and pay_amt_m1 in each other's columns from week 5: 'payments' now track bill_amt_m2."
+ },
+ {
+  "id": "fresh-040",
+  "split": "fresh",
+  "seed": 7044494,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "reused_ids",
+    "segment": "branch",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.9
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "From week 6 branch requests reuse ids issued in weeks 1-3, so two different accounts share an id and outcomes cannot be joined.",
+  "alert": {
+   "kind": "shared_ids"
+  }
+ },
+ {
+  "id": "fresh-041",
+  "split": "fresh",
+  "seed": 7037005,
+  "group": "healthy",
+  "faults": [],
+  "release": {
+   "kind": "benign_release",
+   "week": 7
+  },
+  "unseen_variant": true,
+  "expected_verdict": "no_fault",
+  "why": "Harmless release and a volume dip in week 8 that hits every channel alike; ids are contiguous.",
+  "volume_dip_week": 8,
+  "alert": {
+   "kind": "volume"
+  }
+ },
+ {
+  "id": "fresh-042",
+  "split": "fresh",
+  "seed": 7015454,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "test_traffic",
+    "segment": "partner_api",
+    "start_week": 6,
+    "fields": [],
+    "templates": 12,
+    "per_week": 220
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "From week 6 twelve fixed partner_api accounts are submitted hundreds of times a week with no outcomes.",
+  "alert": {
+   "kind": "volume_share",
+   "channel": "partner_api"
+  }
+ },
+ {
+  "id": "fresh-043",
+  "split": "fresh",
+  "seed": 7041411,
+  "group": "known",
+  "faults": [
+   {
+    "type": "population_shift",
+    "variant": "high_balance",
+    "segment": null,
+    "start_week": 7,
+    "fields": [],
+    "strength": 1.1
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Balances rise on all channels from week 7: bills in all three months and utilisation move together."
+ },
+ {
+  "id": "fresh-044",
+  "split": "fresh",
+  "seed": 7057854,
+  "group": "known",
+  "faults": [
+   {
+    "type": "label_delay",
+    "variant": "feed_stalled",
+    "segment": null,
+    "start_week": 7,
+    "fields": [],
+    "rate": 0.85
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "No outcomes arrive for week 7 onward on any channel."
+ },
+ {
+  "id": "fresh-045",
+  "split": "fresh",
+  "seed": 7009379,
+  "group": "healthy",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "no_fault",
+  "why": "The note suggests an outcome problem, but coverage, timing, label_status and default rate are flat.",
+  "log": [
+   [
+    6,
+    "collections",
+    "Outcome feed moved to a new vendor; first files were delayed in testing"
+   ]
+  ],
+  "alert": {
+   "kind": "thin_default",
+   "channel": "web",
+   "band": "46+"
+  }
+ },
+ {
+  "id": "fresh-046",
+  "split": "fresh",
+  "seed": 7037480,
+  "group": "healthy",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "no_fault",
+  "why": "Chance limit move in a small slice; limits by channel and week are flat.",
+  "alert": {
+   "kind": "psi_thin",
+   "metric": "credit_limit"
+  }
+ },
+ {
+  "id": "fresh-047",
+  "split": "fresh",
+  "seed": 7078821,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "capped_score",
+    "segment": "branch",
+    "start_week": 5,
+    "fields": [],
+    "cap": 0.15
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "branch scores are cut off at 0.15 from week 5: many rows equal 0.15 and none exceed it, with the same model version.",
+  "alert": {
+   "kind": "score_channel",
+   "scope": "branch"
+  }
+ },
+ {
+  "id": "fresh-048",
+  "split": "fresh",
+  "seed": 7034236,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "unit_change",
+    "variant": "cents",
+    "segment": "app",
+    "start_week": 5,
+    "fields": [
+     "pay_amt_m1",
+     "pay_amt_m2",
+     "pay_amt_m3"
+    ],
+    "factor": 100.0
+   },
+   {
+    "type": "category_remap",
+    "variant": "remap",
+    "segment": "branch",
+    "start_week": 7,
+    "fields": [
+     "education"
+    ],
+    "map": {
+     "graduate_school": "high_school",
+     "high_school": "graduate_school"
+    }
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "app payment columns are 100x from week 5; branch swaps graduate_school and high_school from week 7."
+ },
+ {
+  "id": "fresh-049",
+  "split": "fresh",
+  "seed": 7074839,
+  "group": "known",
+  "faults": [
+   {
+    "type": "bad_model_version",
+    "variant": "dropped_features",
+    "segment": null,
+    "start_week": 5,
+    "fields": []
+   }
+  ],
+  "release": {
+   "kind": "dropped_features",
+   "week": 5
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "1.1.0 from week 5 ignores repayment status. Inputs are unchanged, score barely differs by status and AUC falls."
+ },
+ {
+  "id": "fresh-050",
+  "split": "fresh",
+  "seed": 7014070,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "wrong_month",
+    "segment": "partner_api",
+    "start_week": 5,
+    "fields": [
+     "utilisation"
+    ]
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "partner_api utilisation is computed from bill_amt_m2 from week 5 and no longer equals bill_amt_m1 / credit_limit.",
+  "alert": {
+   "kind": "ratio_check"
+  }
+ },
+ {
+  "id": "fresh-051",
+  "split": "fresh",
+  "seed": 7039796,
+  "group": "insufficient",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "insufficient_evidence",
+  "why": "Late-status accounts almost stop defaulting on all channels while their inputs and scores are unchanged. Real forbearance and dropped default flags need the repayment ledger.",
+  "extras": [
+   {
+    "type": "none",
+    "variant": "late_forgiven",
+    "segment": null,
+    "start_week": 5,
+    "fields": [],
+    "rate": 0.8
+   }
+  ],
+  "alert": {
+   "kind": "default_rate"
+  }
+ },
+ {
+  "id": "fresh-052",
+  "split": "fresh",
+  "seed": 7017865,
+  "group": "insufficient",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "insufficient_evidence",
+  "why": "From week 6 many branch accounts are scored again hours later with identical inputs. Retry logging and real re-submissions cannot be told apart without a front-end request log.",
+  "extras": [
+   {
+    "type": "none",
+    "variant": "repeats",
+    "segment": "branch",
+    "start_week": 6,
+    "fields": [],
+    "rate": 0.65
+   }
+  ],
+  "alert": {
+   "kind": "volume_share",
+   "channel": "branch"
+  }
+ },
+ {
+  "id": "fresh-053",
+  "split": "fresh",
+  "seed": 7072473,
+  "group": "known",
+  "faults": [
+   {
+    "type": "bad_model_version",
+    "variant": "noisy_labels",
+    "segment": null,
+    "start_week": 7,
+    "fields": []
+   }
+  ],
+  "release": {
+   "kind": "noisy_labels",
+   "week": 7
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "1.1.0 from week 7 ranks badly on unchanged inputs; AUC falls on every channel."
+ },
+ {
+  "id": "fresh-054",
+  "split": "fresh",
+  "seed": 7059670,
+  "group": "healthy",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "no_fault",
+  "why": "Chance default-rate move in a few dozen accounts; the channel and all traffic are flat.",
+  "alert": {
+   "kind": "thin_default",
+   "channel": "partner_api",
+   "band": "46+"
+  }
+ },
+ {
+  "id": "fresh-055",
+  "split": "fresh",
+  "seed": 7044630,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "inverted_score",
+    "segment": "partner_api",
+    "start_week": 6,
+    "fields": []
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "partner_api logs one minus the score from week 6: AUC there is far below 0.5 and late payers score lowest.",
+  "alert": {
+   "kind": "score_channel",
+   "scope": "partner_api"
+  }
+ },
+ {
+  "id": "fresh-056",
+  "split": "fresh",
+  "seed": 7082924,
+  "group": "healthy",
+  "faults": [],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "no_fault",
+  "why": "The note suggests new customers, but inputs are flat by channel; only the week 8 count is lower.",
+  "volume_dip_week": 8,
+  "alert": {
+   "kind": "volume"
+  },
+  "log": [
+   [
+    7,
+    "marketing",
+    "Broker campaign opened lending to a new customer group"
+   ]
+  ]
+ },
+ {
+  "id": "fresh-057",
+  "split": "fresh",
+  "seed": 7016058,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "cached_scores",
+    "segment": "web",
+    "start_week": 7,
+    "fields": []
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "web scores come from a cache of 40 values from week 7."
+ },
+ {
+  "id": "fresh-058",
+  "split": "fresh",
+  "seed": 7072621,
+  "group": "unlisted",
+  "faults": [
+   {
+    "type": "other",
+    "variant": "inverted_outcomes",
+    "segment": "app",
+    "start_week": 5,
+    "fields": []
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "app outcomes are written inverted from week 5: most accounts 'default' and AUC is far below 0.5 with final, timely rows.",
+  "alert": {
+   "kind": "default_rate",
+   "channel": "app"
+  }
+ },
+ {
+  "id": "fresh-059",
+  "split": "fresh",
+  "seed": 7073158,
+  "group": "known",
+  "faults": [
+   {
+    "type": "category_remap",
+    "variant": "remap",
+    "segment": null,
+    "start_week": 6,
+    "fields": [
+     "repay_status_m1"
+    ],
+    "map": {
+     "late_1": "dpd_30",
+     "late_2": "dpd_60",
+     "late_3plus": "dpd_90"
+    }
+   }
+  ],
+  "release": null,
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "Late codes in repay_status_m1 arrive as dpd_30/60/90 on every channel from week 6."
+ },
+ {
+  "id": "fresh-060",
+  "split": "fresh",
+  "seed": 7043669,
+  "group": "two_faults",
+  "faults": [
+   {
+    "type": "missing_field",
+    "variant": "zero_fill",
+    "segment": "web",
+    "start_week": 5,
+    "fields": [
+     "pay_amt_m1"
+    ],
+    "rate": 1.0
+   },
+   {
+    "type": "bad_model_version",
+    "variant": "uncalibrated",
+    "segment": null,
+    "start_week": 6,
+    "fields": []
+   }
+  ],
+  "release": {
+   "kind": "uncalibrated",
+   "week": 6
+  },
+  "unseen_variant": true,
+  "expected_verdict": "fault",
+  "why": "web pay_amt_m1 is zero from week 5; an uncalibrated 1.1.0 ships to all channels in week 6."
+ }
+]
