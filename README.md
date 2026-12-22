@@ -1,6 +1,7 @@
 # Credit Scoring Service
 
 Reference implementation of the serving and monitoring patterns I use in production credit-risk work.
+The model is trained on **synthetic data**, so its scores show the pipeline working, not real lending performance.
 
 ### ▶ [Live demo](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/)
 
@@ -9,6 +10,7 @@ shifted traffic and watch the drift monitor react.
 
 > The service scales to zero, so the first request after an idle period takes
 > about 10 to 15 seconds to wake. Subsequent requests are fast.
+
 [API docs](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/docs)
 · [/health](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/health)
 · [/metrics](https://credit-scoring-service-1042616833497.asia-southeast1.run.app/metrics)
@@ -107,7 +109,7 @@ curl -s -X POST http://127.0.0.1:8000/score -H "Content-Type: application/json" 
 
 ## Evaluation
 
-The model is a LightGBM classifier trained on synthetic data mimicking the German Credit risk distribution. 
+The model is a LightGBM classifier trained on 1,000 synthetic rows that mimic the German Credit dataset. Metrics are on a 200-row held-out split, which is also used for early stopping, so treat them as slightly optimistic.
 
 | Metric | Value |
 |--------|-------|
@@ -166,7 +168,7 @@ WARNING:src.serving.monitor:DRIFT ALERT: Feature age PSI is 6.2387 (> 0.2)
 ## Design Decisions
 
 - **PSI for Drift**: Population Stability Index is symmetric and highly interpretable for categorical and binned numerical features, making it the industry standard in credit risk.
-- **Golden-row Regression Tests**: Pinning predictions on 20 historical rows catches unintended behavioral changes during refactors that aggregate metrics (like AUC) might mask.
+- **Golden-row Regression Tests**: Pinning predictions on 20 fixed synthetic rows catches unintended behavioral changes during refactors that aggregate metrics (like AUC) might mask.
 - **Strict Schema Validation**: Pydantic ensures malformed or adversarial inputs are rejected at the edge before hitting the ML pipeline, preventing silent inference errors.
 - **Decoupled Training**: The training script outputs versioned artifacts (`model.txt`, `preprocessor.joblib`, `reference_stats.json`) ensuring the serving layer is entirely stateless regarding the training process.
 - **No-Root Docker**: The container runs as an unprivileged user (`appuser`) fulfilling essential security requirements for production deployment.
