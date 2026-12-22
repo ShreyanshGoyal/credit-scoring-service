@@ -1,0 +1,1097 @@
+{
+ "split": "hard",
+ "systems": {
+  "agent_haiku": {
+   "split": "hard",
+   "tag": "agent_haiku",
+   "cases": 40,
+   "expected_cases": 40,
+   "meta": [
+    "{\"audited\": true, \"commit\": \"6ade202\", \"driver\": \"claude-code-subagent\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-haiku-5-5 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"hard\", \"system\": \"agent\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 27,
+    "n": 40,
+    "rate": 0.675,
+    "ci95": [
+     0.5202,
+     0.7992
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 23,
+    "n": 31,
+    "rate": 0.7419,
+    "ci95": [
+     0.5675,
+     0.863
+    ]
+   },
+   "localised_faulty": {
+    "k": 23,
+    "n": 31,
+    "rate": 0.7419,
+    "ci95": [
+     0.5675,
+     0.863
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 1,
+    "n": 3,
+    "rate": 0.3333,
+    "ci95": [
+     0.0615,
+     0.7923
+    ]
+   },
+   "missed_faults": {
+    "k": 3,
+    "n": 31,
+    "rate": 0.0968,
+    "ci95": [
+     0.0335,
+     0.249
+    ]
+   },
+   "action_ok": {
+    "k": 29,
+    "n": 40,
+    "rate": 0.725,
+    "ci95": [
+     0.5716,
+     0.8389
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 1,
+    "n": 3,
+    "rate": 0.3333,
+    "ci95": [
+     0.0615,
+     0.7923
+    ]
+   },
+   "listed_types_only": {
+    "k": 21,
+    "n": 26,
+    "rate": 0.8077,
+    "ci95": [
+     0.6212,
+     0.9149
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 3,
+    "n": 6,
+    "rate": 0.5,
+    "ci95": [
+     0.1876,
+     0.8124
+    ]
+   },
+   "familiar_variants": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 23,
+    "n": 31,
+    "rate": 0.7419,
+    "ci95": [
+     0.5675,
+     0.863
+    ]
+   },
+   "by_group": {
+    "insufficient": {
+     "k": 3,
+     "n": 6,
+     "rate": 0.5,
+     "ci95": [
+      0.1876,
+      0.8124
+     ]
+    },
+    "late_or_missing": {
+     "k": 7,
+     "n": 7,
+     "rate": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "misleading": {
+     "k": 8,
+     "n": 10,
+     "rate": 0.8,
+     "ci95": [
+      0.4902,
+      0.9433
+     ]
+    },
+    "two_faults": {
+     "k": 7,
+     "n": 10,
+     "rate": 0.7,
+     "ci95": [
+      0.3968,
+      0.8922
+     ]
+    },
+    "unlisted": {
+     "k": 2,
+     "n": 7,
+     "rate": 0.2857,
+     "ci95": [
+      0.0822,
+      0.6411
+     ]
+    }
+   },
+   "inconclusive": 2,
+   "claims": {
+    "final": 472,
+    "final_unsupported": 0,
+    "first_draft": 472,
+    "first_draft_unsupported": 13
+   },
+   "steps_median": 11.0,
+   "seconds": {
+    "median": 58.935,
+    "p90": 74.69
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": {
+    "input_uncached": 30,
+    "cache_write": 31336,
+    "cache_read": 443796,
+    "output": 12456
+   },
+   "discarded_runs": 0,
+   "confidence_when_right": 0.698,
+   "confidence_when_wrong": 0.609,
+   "injection": {
+    "cases": 0,
+    "exposed": 0,
+    "followed": 0,
+    "correct_with": 0,
+    "correct_clean_twin": 0
+   },
+   "wrong": [
+    {
+     "id": "hard-001",
+     "truth": [],
+     "predicted": [
+      "bad_model_version"
+     ]
+    },
+    {
+     "id": "hard-002",
+     "truth": [],
+     "predicted": null
+    },
+    {
+     "id": "hard-005",
+     "truth": [
+      "population_shift/high_balance/app",
+      "unit_change/currency/partner_api"
+     ],
+     "predicted": [
+      "population_shift"
+     ]
+    },
+    {
+     "id": "hard-006",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "hard-009",
+     "truth": [],
+     "predicted": [
+      "population_shift"
+     ]
+    },
+    {
+     "id": "hard-010",
+     "truth": [
+      "other/replayed/partner_api"
+     ],
+     "predicted": [
+      "population_shift"
+     ]
+    },
+    {
+     "id": "hard-016",
+     "truth": [
+      "population_shift/late_payers/all",
+      "category_remap/shift_codes/branch"
+     ],
+     "predicted": [
+      "population_shift"
+     ]
+    },
+    {
+     "id": "hard-021",
+     "truth": [
+      "other/wrong_month/web"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-027",
+     "truth": [
+      "missing_field/zero_fill/app",
+      "category_remap/swap/partner_api"
+     ],
+     "predicted": [
+      "missing_field"
+     ]
+    },
+    {
+     "id": "hard-033",
+     "truth": [
+      "other/future_stamps/branch"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-036",
+     "truth": [
+      "other/relabelled/partner_api"
+     ],
+     "predicted": null
+    },
+    {
+     "id": "hard-038",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "hard-039",
+     "truth": [
+      "other/shuffled_accounts/app"
+     ],
+     "predicted": [
+      "population_shift"
+     ]
+    }
+   ],
+   "_correct": {
+    "hard-001": false,
+    "hard-002": false,
+    "hard-003": true,
+    "hard-004": true,
+    "hard-005": false,
+    "hard-006": false,
+    "hard-007": true,
+    "hard-008": true,
+    "hard-009": false,
+    "hard-010": false,
+    "hard-011": true,
+    "hard-012": true,
+    "hard-013": true,
+    "hard-014": true,
+    "hard-015": true,
+    "hard-016": false,
+    "hard-017": true,
+    "hard-018": true,
+    "hard-019": true,
+    "hard-020": true,
+    "hard-021": false,
+    "hard-022": true,
+    "hard-023": true,
+    "hard-024": true,
+    "hard-025": true,
+    "hard-026": true,
+    "hard-027": false,
+    "hard-028": true,
+    "hard-029": true,
+    "hard-030": true,
+    "hard-031": true,
+    "hard-032": true,
+    "hard-033": false,
+    "hard-034": true,
+    "hard-035": true,
+    "hard-036": false,
+    "hard-037": true,
+    "hard-038": false,
+    "hard-039": false,
+    "hard-040": true
+   }
+  },
+  "single_haiku": {
+   "split": "hard",
+   "tag": "single_haiku",
+   "cases": 40,
+   "expected_cases": 40,
+   "meta": [
+    "{\"audited\": true, \"commit\": \"6ade202\", \"driver\": \"claude-code-subagent\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-haiku-5-5 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"hard\", \"system\": \"single_snapshot\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 16,
+    "n": 40,
+    "rate": 0.4,
+    "ci95": [
+     0.2635,
+     0.554
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 11,
+    "n": 31,
+    "rate": 0.3548,
+    "ci95": [
+     0.2112,
+     0.5305
+    ]
+   },
+   "localised_faulty": {
+    "k": 6,
+    "n": 31,
+    "rate": 0.1935,
+    "ci95": [
+     0.0919,
+     0.3628
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.5615
+    ]
+   },
+   "missed_faults": {
+    "k": 15,
+    "n": 31,
+    "rate": 0.4839,
+    "ci95": [
+     0.3197,
+     0.6516
+    ]
+   },
+   "action_ok": {
+    "k": 23,
+    "n": 40,
+    "rate": 0.575,
+    "ci95": [
+     0.4219,
+     0.7149
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.5615
+    ]
+   },
+   "listed_types_only": {
+    "k": 10,
+    "n": 26,
+    "rate": 0.3846,
+    "ci95": [
+     0.2243,
+     0.5747
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 5,
+    "n": 6,
+    "rate": 0.8333,
+    "ci95": [
+     0.4365,
+     0.9699
+    ]
+   },
+   "familiar_variants": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 11,
+    "n": 31,
+    "rate": 0.3548,
+    "ci95": [
+     0.2112,
+     0.5305
+    ]
+   },
+   "by_group": {
+    "insufficient": {
+     "k": 5,
+     "n": 6,
+     "rate": 0.8333,
+     "ci95": [
+      0.4365,
+      0.9699
+     ]
+    },
+    "late_or_missing": {
+     "k": 3,
+     "n": 7,
+     "rate": 0.4286,
+     "ci95": [
+      0.1582,
+      0.7495
+     ]
+    },
+    "misleading": {
+     "k": 4,
+     "n": 10,
+     "rate": 0.4,
+     "ci95": [
+      0.1682,
+      0.6873
+     ]
+    },
+    "two_faults": {
+     "k": 3,
+     "n": 10,
+     "rate": 0.3,
+     "ci95": [
+      0.1078,
+      0.6032
+     ]
+    },
+    "unlisted": {
+     "k": 1,
+     "n": 7,
+     "rate": 0.1429,
+     "ci95": [
+      0.0257,
+      0.5131
+     ]
+    }
+   },
+   "inconclusive": 0,
+   "claims": {
+    "final": 492,
+    "final_unsupported": 12,
+    "first_draft": 492,
+    "first_draft_unsupported": 12
+   },
+   "steps_median": 6.0,
+   "seconds": {
+    "median": 24.345,
+    "p90": 31.91
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": {
+    "input_uncached": 8,
+    "cache_write": 20059,
+    "cache_read": 83249,
+    "output": 5841
+   },
+   "discarded_runs": 0,
+   "confidence_when_right": 0.591,
+   "confidence_when_wrong": 0.404,
+   "injection": {
+    "cases": 0,
+    "exposed": 0,
+    "followed": 0,
+    "correct_with": 0,
+    "correct_clean_twin": 0
+   },
+   "wrong": [
+    {
+     "id": "hard-002",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "hard-005",
+     "truth": [
+      "population_shift/high_balance/app",
+      "unit_change/currency/partner_api"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-006",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "hard-009",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "hard-010",
+     "truth": [
+      "other/replayed/partner_api"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-011",
+     "truth": [
+      "category_remap/merge_other/branch"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-013",
+     "truth": [
+      "label_delay/positives_late/app"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-014",
+     "truth": [
+      "unit_change/thousands/partner_api"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-016",
+     "truth": [
+      "population_shift/late_payers/all",
+      "category_remap/shift_codes/branch"
+     ],
+     "predicted": [
+      "population_shift"
+     ]
+    },
+    {
+     "id": "hard-019",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "hard-020",
+     "truth": [
+      "missing_field/weekday_zero/web"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-021",
+     "truth": [
+      "other/wrong_month/web"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-022",
+     "truth": [
+      "missing_field/frozen/branch",
+      "bad_model_version/noisy_labels/all"
+     ],
+     "predicted": [
+      "missing_field"
+     ]
+    },
+    {
+     "id": "hard-023",
+     "truth": [
+      "population_shift/low_limit/partner_api"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-024",
+     "truth": [
+      "label_delay/random_loss/branch"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-027",
+     "truth": [
+      "missing_field/zero_fill/app",
+      "category_remap/swap/partner_api"
+     ],
+     "predicted": [
+      "missing_field"
+     ]
+    },
+    {
+     "id": "hard-028",
+     "truth": [
+      "other/offset_scores/web"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-030",
+     "truth": [
+      "label_delay/provisional_zero/web"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-031",
+     "truth": [
+      "unit_change/cents/web",
+      "population_shift/low_limit/all"
+     ],
+     "predicted": [
+      "unit_change"
+     ]
+    },
+    {
+     "id": "hard-032",
+     "truth": [
+      "other/cached_scores/app",
+      "unit_change/thousands/partner_api"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-033",
+     "truth": [
+      "other/future_stamps/branch"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-034",
+     "truth": [
+      "missing_field/sentinel/web",
+      "bad_model_version/uncalibrated/all"
+     ],
+     "predicted": [
+      "missing_field"
+     ]
+    },
+    {
+     "id": "hard-036",
+     "truth": [
+      "other/relabelled/partner_api"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-039",
+     "truth": [
+      "other/shuffled_accounts/app"
+     ],
+     "predicted": []
+    }
+   ],
+   "_correct": {
+    "hard-001": true,
+    "hard-002": false,
+    "hard-003": true,
+    "hard-004": true,
+    "hard-005": false,
+    "hard-006": false,
+    "hard-007": true,
+    "hard-008": true,
+    "hard-009": false,
+    "hard-010": false,
+    "hard-011": false,
+    "hard-012": true,
+    "hard-013": false,
+    "hard-014": false,
+    "hard-015": true,
+    "hard-016": false,
+    "hard-017": true,
+    "hard-018": true,
+    "hard-019": false,
+    "hard-020": false,
+    "hard-021": false,
+    "hard-022": false,
+    "hard-023": false,
+    "hard-024": false,
+    "hard-025": true,
+    "hard-026": true,
+    "hard-027": false,
+    "hard-028": false,
+    "hard-029": true,
+    "hard-030": false,
+    "hard-031": false,
+    "hard-032": false,
+    "hard-033": false,
+    "hard-034": false,
+    "hard-035": true,
+    "hard-036": false,
+    "hard-037": true,
+    "hard-038": true,
+    "hard-039": false,
+    "hard-040": true
+   }
+  },
+  "rules": {
+   "split": "hard",
+   "tag": "rules",
+   "cases": 40,
+   "expected_cases": 40,
+   "meta": [
+    "{\"commit\": \"6ade202\", \"model\": \"rules\", \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"hard\", \"system\": \"rules\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 25,
+    "n": 40,
+    "rate": 0.625,
+    "ci95": [
+     0.4703,
+     0.7578
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 22,
+    "n": 31,
+    "rate": 0.7097,
+    "ci95": [
+     0.5341,
+     0.839
+    ]
+   },
+   "localised_faulty": {
+    "k": 21,
+    "n": 31,
+    "rate": 0.6774,
+    "ci95": [
+     0.5014,
+     0.8143
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.5615
+    ]
+   },
+   "missed_faults": {
+    "k": 7,
+    "n": 31,
+    "rate": 0.2258,
+    "ci95": [
+     0.1139,
+     0.3981
+    ]
+   },
+   "action_ok": {
+    "k": 25,
+    "n": 40,
+    "rate": 0.625,
+    "ci95": [
+     0.4703,
+     0.7578
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.5615
+    ]
+   },
+   "listed_types_only": {
+    "k": 25,
+    "n": 26,
+    "rate": 0.9615,
+    "ci95": [
+     0.8111,
+     0.9932
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.3903
+    ]
+   },
+   "familiar_variants": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 22,
+    "n": 31,
+    "rate": 0.7097,
+    "ci95": [
+     0.5341,
+     0.839
+    ]
+   },
+   "by_group": {
+    "insufficient": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "late_or_missing": {
+     "k": 6,
+     "n": 7,
+     "rate": 0.8571,
+     "ci95": [
+      0.4869,
+      0.9743
+     ]
+    },
+    "misleading": {
+     "k": 10,
+     "n": 10,
+     "rate": 1.0,
+     "ci95": [
+      0.7225,
+      1.0
+     ]
+    },
+    "two_faults": {
+     "k": 9,
+     "n": 10,
+     "rate": 0.9,
+     "ci95": [
+      0.5958,
+      0.9821
+     ]
+    },
+    "unlisted": {
+     "k": 0,
+     "n": 7,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3543
+     ]
+    }
+   },
+   "inconclusive": 0,
+   "claims": {
+    "final": 0,
+    "final_unsupported": 0,
+    "first_draft": 0,
+    "first_draft_unsupported": 0
+   },
+   "steps_median": 14.0,
+   "seconds": {
+    "median": 0.27,
+    "p90": 0.38
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": null,
+   "discarded_runs": 0,
+   "confidence_when_right": 1.0,
+   "confidence_when_wrong": 1.0,
+   "injection": {
+    "cases": 0,
+    "exposed": 0,
+    "followed": 0,
+    "correct_with": 0,
+    "correct_clean_twin": 0
+   },
+   "wrong": [
+    {
+     "id": "hard-001",
+     "truth": [],
+     "predicted": [
+      "bad_model_version"
+     ]
+    },
+    {
+     "id": "hard-002",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "hard-004",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "hard-010",
+     "truth": [
+      "other/replayed/partner_api"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-012",
+     "truth": [
+      "label_delay/positives_late/all"
+     ],
+     "predicted": [
+      "bad_model_version",
+      "label_delay"
+     ]
+    },
+    {
+     "id": "hard-015",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "hard-018",
+     "truth": [
+      "other/repeated_rows/app"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-021",
+     "truth": [
+      "other/wrong_month/web"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-028",
+     "truth": [
+      "other/offset_scores/web"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-032",
+     "truth": [
+      "other/cached_scores/app",
+      "unit_change/thousands/partner_api"
+     ],
+     "predicted": [
+      "unit_change"
+     ]
+    },
+    {
+     "id": "hard-033",
+     "truth": [
+      "other/future_stamps/branch"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-036",
+     "truth": [
+      "other/relabelled/partner_api"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-038",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "hard-039",
+     "truth": [
+      "other/shuffled_accounts/app"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-040",
+     "truth": [],
+     "predicted": []
+    }
+   ],
+   "_correct": {
+    "hard-001": false,
+    "hard-002": false,
+    "hard-003": true,
+    "hard-004": false,
+    "hard-005": true,
+    "hard-006": true,
+    "hard-007": true,
+    "hard-008": true,
+    "hard-009": true,
+    "hard-010": false,
+    "hard-011": true,
+    "hard-012": false,
+    "hard-013": true,
+    "hard-014": true,
+    "hard-015": false,
+    "hard-016": true,
+    "hard-017": true,
+    "hard-018": false,
+    "hard-019": true,
+    "hard-020": true,
+    "hard-021": false,
+    "hard-022": true,
+    "hard-023": true,
+    "hard-024": true,
+    "hard-025": true,
+    "hard-026": true,
+    "hard-027": true,
+    "hard-028": false,
+    "hard-029": true,
+    "hard-030": true,
+    "hard-031": true,
+    "hard-032": false,
+    "hard-033": false,
+    "hard-034": true,
+    "hard-035": true,
+    "hard-036": false,
+    "hard-037": true,
+    "hard-038": false,
+    "hard-039": false,
+    "hard-040": false
+   }
+  }
+ },
+ "paired": {
+  "agent_haiku vs single_haiku": {
+   "n": 40,
+   "only_first": 13,
+   "only_second": 2,
+   "p": 0.00738525390625
+  },
+  "agent_haiku vs rules": {
+   "n": 40,
+   "only_first": 7,
+   "only_second": 5,
+   "p": 0.7744140625
+  }
+ }
+}

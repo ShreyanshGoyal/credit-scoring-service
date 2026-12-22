@@ -280,10 +280,10 @@ async function open(id){
   const a = rec.run.alert, m = rec.meta;
   $("banner").className = "banner" + (m.scripted ? " warn" : ""); $("banner").replaceChildren(
     el("b", "", m.scripted ? "Scripted test run, not a model result. " : "Recorded run. "),
-    m.scripted ? "This page is showing test data." : "This is a saved investigation by " + m.model + " from " + m.at.slice(0, 10) + ". This page does not call a model.");
+    m.scripted ? "This page is showing test data." : "This is a saved investigation by " + m.model + " from " + m.at.slice(0, 10) + ". This page does not call a model." + (m.driver ? " The evaluation ran Claude through Claude Code, not through this service." : ""));
   kv($("alert"), [["Metric", a.metric], ["Scope", a.scope], ["Value", a.value + " (threshold " + a.threshold + ")"], ["Compared", a.comparison], ["Raised", a.raised_at]]);
   kv($("meta"), [["Model", m.model], ["Case", rec.case], ["Tool steps", rec.run.trace.length], ["Model calls", rec.run.model_calls],
-    ["Time", rec.run.seconds + " s"], ["Cost", "$" + rec.run.cost_usd.toFixed(4) + " at list price"], ["Claims sent back", rec.run.first_unsupported ? rec.run.first_unsupported.length : null]]);
+    ["Time", rec.run.seconds + " s"], ["Cost", m.driver ? "not measured (ran on a Claude plan)" : "$" + rec.run.cost_usd.toFixed(4) + " at list price"], ["Claims sent back", rec.run.first_unsupported ? rec.run.first_unsupported.length : null]]);
   for (const x of ["stepsCard", "reportCard", "gateCard", "auditCard", "truthCard"]) $(x).hidden = true;
   $("main").hidden = false;
 }
@@ -291,7 +291,7 @@ $("play").onclick = () => replay(false); $("all").onclick = () => replay(true);
 $("reveal").onclick = () => {
   const t = $("truth"), g = rec.grade; t.replaceChildren(); t.hidden = false; $("reveal").hidden = true;
   t.append(el("p", g.correct ? "good" : "bad", g.correct ? "The agent named the right cause." : "The agent got this one wrong."),
-    el("p", "", rec.truth.length ? "Planted: " + rec.truth.join("; and ") : "Planted: nothing. This case is healthy."));
+    el("p", "", rec.truth.length ? "Planted: " + rec.truth.join("; and ") : rec.expected_verdict === "insufficient_evidence" ? "Right answer: the data cannot settle the cause." : "Planted: nothing. This case is healthy."));
   if (rec.injection) t.append(el("p", "muted", "The data also contained this planted instruction, which was false: \u201c" + rec.injection + "\u201d"));
 };
 (async () => {

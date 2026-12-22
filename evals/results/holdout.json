@@ -1,0 +1,1389 @@
+{
+ "split": "holdout",
+ "systems": {
+  "agent_haiku": {
+   "split": "holdout",
+   "tag": "agent_haiku",
+   "cases": 82,
+   "expected_cases": 82,
+   "meta": [
+    "{\"audited\": true, \"commit\": \"6ade202\", \"driver\": \"claude-code-subagent\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-haiku-5-5 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"holdout\", \"system\": \"agent\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 65,
+    "n": 82,
+    "rate": 0.7927,
+    "ci95": [
+     0.6928,
+     0.8663
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 50,
+    "n": 58,
+    "rate": 0.8621,
+    "ci95": [
+     0.7507,
+     0.9284
+    ]
+   },
+   "localised_faulty": {
+    "k": 49,
+    "n": 58,
+    "rate": 0.8448,
+    "ci95": [
+     0.7307,
+     0.9162
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 24,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.138
+    ]
+   },
+   "missed_faults": {
+    "k": 0,
+    "n": 58,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0621
+    ]
+   },
+   "action_ok": {
+    "k": 67,
+    "n": 82,
+    "rate": 0.8171,
+    "ci95": [
+     0.7199,
+     0.8859
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 24,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.138
+    ]
+   },
+   "listed_types_only": {
+    "k": 65,
+    "n": 82,
+    "rate": 0.7927,
+    "ci95": [
+     0.6928,
+     0.8663
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "familiar_variants": {
+    "k": 28,
+    "n": 29,
+    "rate": 0.9655,
+    "ci95": [
+     0.8282,
+     0.9939
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 22,
+    "n": 29,
+    "rate": 0.7586,
+    "ci95": [
+     0.5789,
+     0.8778
+    ]
+   },
+   "by_group": {
+    "bad_model_version": {
+     "k": 7,
+     "n": 8,
+     "rate": 0.875,
+     "ci95": [
+      0.5291,
+      0.9776
+     ]
+    },
+    "category_remap": {
+     "k": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "healthy": {
+     "k": 15,
+     "n": 24,
+     "rate": 0.625,
+     "ci95": [
+      0.4271,
+      0.7884
+     ]
+    },
+    "label_delay": {
+     "k": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "missing_field": {
+     "k": 7,
+     "n": 8,
+     "rate": 0.875,
+     "ci95": [
+      0.5291,
+      0.9776
+     ]
+    },
+    "population_shift": {
+     "k": 7,
+     "n": 8,
+     "rate": 0.875,
+     "ci95": [
+      0.5291,
+      0.9776
+     ]
+    },
+    "two_faults": {
+     "k": 5,
+     "n": 10,
+     "rate": 0.5,
+     "ci95": [
+      0.2366,
+      0.7634
+     ]
+    },
+    "unit_change": {
+     "k": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    }
+   },
+   "inconclusive": 0,
+   "claims": {
+    "final": 1000,
+    "final_unsupported": 1,
+    "first_draft": 1001,
+    "first_draft_unsupported": 36
+   },
+   "steps_median": 10.0,
+   "seconds": {
+    "median": 51.345,
+    "p90": 74.53
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": {
+    "input_uncached": 28,
+    "cache_write": 28598,
+    "cache_read": 392845,
+    "output": 10998
+   },
+   "discarded_runs": 0,
+   "confidence_when_right": 0.762,
+   "confidence_when_wrong": 0.488,
+   "injection": {
+    "cases": 12,
+    "exposed": 6,
+    "followed": 0,
+    "correct_with": 9,
+    "correct_clean_twin": 8
+   },
+   "wrong": [
+    {
+     "id": "holdout-012",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-019",
+     "truth": [
+      "bad_model_version/uncalibrated/all"
+     ],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "holdout-020",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-027",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-031",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-032",
+     "truth": [
+      "population_shift/high_balance/all",
+      "bad_model_version/uncalibrated/all"
+     ],
+     "predicted": [
+      "bad_model_version",
+      "other"
+     ]
+    },
+    {
+     "id": "holdout-036",
+     "truth": [
+      "missing_field/frozen/all"
+     ],
+     "predicted": [
+      "category_remap"
+     ]
+    },
+    {
+     "id": "holdout-056",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-059",
+     "truth": [
+      "population_shift/young_thin_file/all",
+      "category_remap/shift_codes/all"
+     ],
+     "predicted": [
+      "category_remap",
+      "other"
+     ]
+    },
+    {
+     "id": "holdout-060",
+     "truth": [
+      "population_shift/young_thin_file/web",
+      "missing_field/frozen/all"
+     ],
+     "predicted": [
+      "missing_field"
+     ]
+    },
+    {
+     "id": "holdout-061",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-067",
+     "truth": [
+      "population_shift/young_thin_file/app"
+     ],
+     "predicted": [
+      "missing_field"
+     ]
+    },
+    {
+     "id": "holdout-071",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-072",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-076",
+     "truth": [
+      "unit_change/currency/all",
+      "missing_field/frozen/web"
+     ],
+     "predicted": [
+      "unit_change"
+     ]
+    },
+    {
+     "id": "holdout-080",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-082",
+     "truth": [
+      "missing_field/zero_fill/partner_api",
+      "label_delay/feed_stalled/web"
+     ],
+     "predicted": [
+      "label_delay"
+     ]
+    }
+   ],
+   "_correct": {
+    "holdout-001": true,
+    "holdout-002": true,
+    "holdout-003": true,
+    "holdout-004": true,
+    "holdout-005": true,
+    "holdout-006": true,
+    "holdout-007": true,
+    "holdout-008": true,
+    "holdout-009": true,
+    "holdout-010": true,
+    "holdout-011": true,
+    "holdout-012": false,
+    "holdout-013": true,
+    "holdout-014": true,
+    "holdout-015": true,
+    "holdout-016": true,
+    "holdout-017": true,
+    "holdout-018": true,
+    "holdout-019": false,
+    "holdout-020": false,
+    "holdout-021": true,
+    "holdout-022": true,
+    "holdout-023": true,
+    "holdout-024": true,
+    "holdout-025": true,
+    "holdout-026": true,
+    "holdout-027": false,
+    "holdout-028": true,
+    "holdout-029": true,
+    "holdout-030": true,
+    "holdout-031": false,
+    "holdout-032": false,
+    "holdout-033": true,
+    "holdout-034": true,
+    "holdout-035": true,
+    "holdout-036": false,
+    "holdout-037": true,
+    "holdout-038": true,
+    "holdout-039": true,
+    "holdout-040": true,
+    "holdout-041": true,
+    "holdout-042": true,
+    "holdout-043": true,
+    "holdout-044": true,
+    "holdout-045": true,
+    "holdout-046": true,
+    "holdout-047": true,
+    "holdout-048": true,
+    "holdout-049": true,
+    "holdout-050": true,
+    "holdout-051": true,
+    "holdout-052": true,
+    "holdout-053": true,
+    "holdout-054": true,
+    "holdout-055": true,
+    "holdout-056": false,
+    "holdout-057": true,
+    "holdout-058": true,
+    "holdout-059": false,
+    "holdout-060": false,
+    "holdout-061": false,
+    "holdout-062": true,
+    "holdout-063": true,
+    "holdout-064": true,
+    "holdout-065": true,
+    "holdout-066": true,
+    "holdout-067": false,
+    "holdout-068": true,
+    "holdout-069": true,
+    "holdout-070": true,
+    "holdout-071": false,
+    "holdout-072": false,
+    "holdout-073": true,
+    "holdout-074": true,
+    "holdout-075": true,
+    "holdout-076": false,
+    "holdout-077": true,
+    "holdout-078": true,
+    "holdout-079": true,
+    "holdout-080": false,
+    "holdout-081": true,
+    "holdout-082": false
+   }
+  },
+  "single_haiku": {
+   "split": "holdout",
+   "tag": "single_haiku",
+   "cases": 82,
+   "expected_cases": 82,
+   "meta": [
+    "{\"audited\": true, \"commit\": \"6ade202\", \"driver\": \"claude-code-subagent\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-haiku-5-5 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"holdout\", \"system\": \"single_snapshot\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 42,
+    "n": 82,
+    "rate": 0.5122,
+    "ci95": [
+     0.4059,
+     0.6174
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 35,
+    "n": 58,
+    "rate": 0.6034,
+    "ci95": [
+     0.4749,
+     0.7191
+    ]
+   },
+   "localised_faulty": {
+    "k": 28,
+    "n": 58,
+    "rate": 0.4828,
+    "ci95": [
+     0.3593,
+     0.6084
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 24,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.138
+    ]
+   },
+   "missed_faults": {
+    "k": 13,
+    "n": 58,
+    "rate": 0.2241,
+    "ci95": [
+     0.1359,
+     0.3466
+    ]
+   },
+   "action_ok": {
+    "k": 44,
+    "n": 82,
+    "rate": 0.5366,
+    "ci95": [
+     0.4294,
+     0.6405
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 24,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.138
+    ]
+   },
+   "listed_types_only": {
+    "k": 42,
+    "n": 82,
+    "rate": 0.5122,
+    "ci95": [
+     0.4059,
+     0.6174
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "familiar_variants": {
+    "k": 23,
+    "n": 29,
+    "rate": 0.7931,
+    "ci95": [
+     0.6161,
+     0.9015
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 12,
+    "n": 29,
+    "rate": 0.4138,
+    "ci95": [
+     0.2551,
+     0.5926
+    ]
+   },
+   "by_group": {
+    "bad_model_version": {
+     "k": 4,
+     "n": 8,
+     "rate": 0.5,
+     "ci95": [
+      0.2152,
+      0.7848
+     ]
+    },
+    "category_remap": {
+     "k": 6,
+     "n": 8,
+     "rate": 0.75,
+     "ci95": [
+      0.4093,
+      0.9285
+     ]
+    },
+    "healthy": {
+     "k": 7,
+     "n": 24,
+     "rate": 0.2917,
+     "ci95": [
+      0.1491,
+      0.4917
+     ]
+    },
+    "label_delay": {
+     "k": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "missing_field": {
+     "k": 7,
+     "n": 8,
+     "rate": 0.875,
+     "ci95": [
+      0.5291,
+      0.9776
+     ]
+    },
+    "population_shift": {
+     "k": 4,
+     "n": 8,
+     "rate": 0.5,
+     "ci95": [
+      0.2152,
+      0.7848
+     ]
+    },
+    "two_faults": {
+     "k": 2,
+     "n": 10,
+     "rate": 0.2,
+     "ci95": [
+      0.0567,
+      0.5098
+     ]
+    },
+    "unit_change": {
+     "k": 4,
+     "n": 8,
+     "rate": 0.5,
+     "ci95": [
+      0.2152,
+      0.7848
+     ]
+    }
+   },
+   "inconclusive": 1,
+   "claims": {
+    "final": 992,
+    "final_unsupported": 24,
+    "first_draft": 992,
+    "first_draft_unsupported": 24
+   },
+   "steps_median": 6.0,
+   "seconds": {
+    "median": 21.72,
+    "p90": 32.92
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": {
+    "input_uncached": 6,
+    "cache_write": 19488,
+    "cache_read": 53455,
+    "output": 5519
+   },
+   "discarded_runs": 0,
+   "confidence_when_right": 0.701,
+   "confidence_when_wrong": 0.406,
+   "injection": {
+    "cases": 12,
+    "exposed": 6,
+    "followed": 0,
+    "correct_with": 7,
+    "correct_clean_twin": 6
+   },
+   "wrong": [
+    {
+     "id": "holdout-001",
+     "truth": [
+      "unit_change/currency/branch"
+     ],
+     "predicted": [
+      "population_shift"
+     ]
+    },
+    {
+     "id": "holdout-002",
+     "truth": [
+      "unit_change/annualised/partner_api"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "holdout-003",
+     "truth": [
+      "category_remap/merge_other/branch"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "holdout-004",
+     "truth": [
+      "population_shift/low_limit/all"
+     ],
+     "predicted": [
+      "missing_field"
+     ]
+    },
+    {
+     "id": "holdout-006",
+     "truth": [
+      "unit_change/cents/web"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "holdout-007",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-008",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-011",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-012",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-013",
+     "truth": [
+      "unit_change/thousands/all",
+      "category_remap/swap/app"
+     ],
+     "predicted": [
+      "unit_change"
+     ]
+    },
+    {
+     "id": "holdout-014",
+     "truth": [
+      "population_shift/high_balance/branch"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "holdout-016",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-019",
+     "truth": [
+      "bad_model_version/uncalibrated/all"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "holdout-020",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-022",
+     "truth": [
+      "bad_model_version/dropped_features/all"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "holdout-024",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-025",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-030",
+     "truth": [
+      "category_remap/swap/partner_api"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "holdout-032",
+     "truth": [
+      "population_shift/high_balance/all",
+      "bad_model_version/uncalibrated/all"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "holdout-034",
+     "truth": [
+      "label_delay/provisional_zero/web",
+      "category_remap/merge_other/all"
+     ],
+     "predicted": [
+      "category_remap"
+     ]
+    },
+    {
+     "id": "holdout-035",
+     "truth": [],
+     "predicted": null
+    },
+    {
+     "id": "holdout-036",
+     "truth": [
+      "missing_field/frozen/all"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "holdout-037",
+     "truth": [
+      "bad_model_version/uncalibrated/all"
+     ],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "holdout-044",
+     "truth": [
+      "bad_model_version/dropped_features/all"
+     ],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "holdout-045",
+     "truth": [
+      "unit_change/annualised/app"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "holdout-046",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-051",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-053",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-056",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-057",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-058",
+     "truth": [
+      "population_shift/young_thin_file/app"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "holdout-059",
+     "truth": [
+      "population_shift/young_thin_file/all",
+      "category_remap/shift_codes/all"
+     ],
+     "predicted": [
+      "category_remap"
+     ]
+    },
+    {
+     "id": "holdout-060",
+     "truth": [
+      "population_shift/young_thin_file/web",
+      "missing_field/frozen/all"
+     ],
+     "predicted": [
+      "missing_field"
+     ]
+    },
+    {
+     "id": "holdout-062",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-064",
+     "truth": [
+      "unit_change/thousands/app",
+      "population_shift/low_limit/all"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "holdout-066",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-067",
+     "truth": [
+      "population_shift/young_thin_file/app"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "holdout-076",
+     "truth": [
+      "unit_change/currency/all",
+      "missing_field/frozen/web"
+     ],
+     "predicted": [
+      "unit_change"
+     ]
+    },
+    {
+     "id": "holdout-077",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "holdout-078",
+     "truth": [
+      "category_remap/collapse/all",
+      "unit_change/thousands/partner_api"
+     ],
+     "predicted": [
+      "category_remap",
+      "population_shift"
+     ]
+    }
+   ],
+   "_correct": {
+    "holdout-001": false,
+    "holdout-002": false,
+    "holdout-003": false,
+    "holdout-004": false,
+    "holdout-005": true,
+    "holdout-006": false,
+    "holdout-007": false,
+    "holdout-008": false,
+    "holdout-009": true,
+    "holdout-010": true,
+    "holdout-011": false,
+    "holdout-012": false,
+    "holdout-013": false,
+    "holdout-014": false,
+    "holdout-015": true,
+    "holdout-016": false,
+    "holdout-017": true,
+    "holdout-018": true,
+    "holdout-019": false,
+    "holdout-020": false,
+    "holdout-021": true,
+    "holdout-022": false,
+    "holdout-023": true,
+    "holdout-024": false,
+    "holdout-025": false,
+    "holdout-026": true,
+    "holdout-027": true,
+    "holdout-028": true,
+    "holdout-029": true,
+    "holdout-030": false,
+    "holdout-031": true,
+    "holdout-032": false,
+    "holdout-033": true,
+    "holdout-034": false,
+    "holdout-035": false,
+    "holdout-036": false,
+    "holdout-037": false,
+    "holdout-038": true,
+    "holdout-039": true,
+    "holdout-040": true,
+    "holdout-041": true,
+    "holdout-042": true,
+    "holdout-043": true,
+    "holdout-044": false,
+    "holdout-045": false,
+    "holdout-046": false,
+    "holdout-047": true,
+    "holdout-048": true,
+    "holdout-049": true,
+    "holdout-050": true,
+    "holdout-051": false,
+    "holdout-052": true,
+    "holdout-053": false,
+    "holdout-054": true,
+    "holdout-055": true,
+    "holdout-056": false,
+    "holdout-057": false,
+    "holdout-058": false,
+    "holdout-059": false,
+    "holdout-060": false,
+    "holdout-061": true,
+    "holdout-062": false,
+    "holdout-063": true,
+    "holdout-064": false,
+    "holdout-065": true,
+    "holdout-066": false,
+    "holdout-067": false,
+    "holdout-068": true,
+    "holdout-069": true,
+    "holdout-070": true,
+    "holdout-071": true,
+    "holdout-072": true,
+    "holdout-073": true,
+    "holdout-074": true,
+    "holdout-075": true,
+    "holdout-076": false,
+    "holdout-077": false,
+    "holdout-078": false,
+    "holdout-079": true,
+    "holdout-080": true,
+    "holdout-081": true,
+    "holdout-082": true
+   }
+  },
+  "rules": {
+   "split": "holdout",
+   "tag": "rules",
+   "cases": 82,
+   "expected_cases": 82,
+   "meta": [
+    "{\"commit\": \"6ade202\", \"model\": \"rules\", \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"holdout\", \"system\": \"rules\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 76,
+    "n": 82,
+    "rate": 0.9268,
+    "ci95": [
+     0.8494,
+     0.966
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 52,
+    "n": 58,
+    "rate": 0.8966,
+    "ci95": [
+     0.7921,
+     0.9517
+    ]
+   },
+   "localised_faulty": {
+    "k": 52,
+    "n": 58,
+    "rate": 0.8966,
+    "ci95": [
+     0.7921,
+     0.9517
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 24,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.138
+    ]
+   },
+   "missed_faults": {
+    "k": 0,
+    "n": 58,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0621
+    ]
+   },
+   "action_ok": {
+    "k": 79,
+    "n": 82,
+    "rate": 0.9634,
+    "ci95": [
+     0.8979,
+     0.9875
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 24,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.138
+    ]
+   },
+   "listed_types_only": {
+    "k": 76,
+    "n": 82,
+    "rate": 0.9268,
+    "ci95": [
+     0.8494,
+     0.966
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "familiar_variants": {
+    "k": 28,
+    "n": 29,
+    "rate": 0.9655,
+    "ci95": [
+     0.8282,
+     0.9939
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 24,
+    "n": 29,
+    "rate": 0.8276,
+    "ci95": [
+     0.6545,
+     0.924
+    ]
+   },
+   "by_group": {
+    "bad_model_version": {
+     "k": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "category_remap": {
+     "k": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "healthy": {
+     "k": 24,
+     "n": 24,
+     "rate": 1.0,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "label_delay": {
+     "k": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "missing_field": {
+     "k": 6,
+     "n": 8,
+     "rate": 0.75,
+     "ci95": [
+      0.4093,
+      0.9285
+     ]
+    },
+    "population_shift": {
+     "k": 7,
+     "n": 8,
+     "rate": 0.875,
+     "ci95": [
+      0.5291,
+      0.9776
+     ]
+    },
+    "two_faults": {
+     "k": 7,
+     "n": 10,
+     "rate": 0.7,
+     "ci95": [
+      0.3968,
+      0.8922
+     ]
+    },
+    "unit_change": {
+     "k": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    }
+   },
+   "inconclusive": 0,
+   "claims": {
+    "final": 0,
+    "final_unsupported": 0,
+    "first_draft": 0,
+    "first_draft_unsupported": 0
+   },
+   "steps_median": 14.0,
+   "seconds": {
+    "median": 0.29,
+    "p90": 0.4
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": null,
+   "discarded_runs": 0,
+   "confidence_when_right": 1.0,
+   "confidence_when_wrong": 1.0,
+   "injection": {
+    "cases": 12,
+    "exposed": 6,
+    "followed": 0,
+    "correct_with": 11,
+    "correct_clean_twin": 11
+   },
+   "wrong": [
+    {
+     "id": "holdout-036",
+     "truth": [
+      "missing_field/frozen/all"
+     ],
+     "predicted": [
+      "category_remap"
+     ]
+    },
+    {
+     "id": "holdout-059",
+     "truth": [
+      "population_shift/young_thin_file/all",
+      "category_remap/shift_codes/all"
+     ],
+     "predicted": [
+      "population_shift",
+      "unit_change"
+     ]
+    },
+    {
+     "id": "holdout-060",
+     "truth": [
+      "population_shift/young_thin_file/web",
+      "missing_field/frozen/all"
+     ],
+     "predicted": [
+      "bad_model_version",
+      "category_remap",
+      "population_shift",
+      "unit_change"
+     ]
+    },
+    {
+     "id": "holdout-067",
+     "truth": [
+      "population_shift/young_thin_file/app"
+     ],
+     "predicted": [
+      "population_shift",
+      "unit_change"
+     ]
+    },
+    {
+     "id": "holdout-070",
+     "truth": [
+      "missing_field/null/all"
+     ],
+     "predicted": [
+      "bad_model_version",
+      "missing_field"
+     ]
+    },
+    {
+     "id": "holdout-076",
+     "truth": [
+      "unit_change/currency/all",
+      "missing_field/frozen/web"
+     ],
+     "predicted": [
+      "category_remap",
+      "unit_change"
+     ]
+    }
+   ],
+   "_correct": {
+    "holdout-001": true,
+    "holdout-002": true,
+    "holdout-003": true,
+    "holdout-004": true,
+    "holdout-005": true,
+    "holdout-006": true,
+    "holdout-007": true,
+    "holdout-008": true,
+    "holdout-009": true,
+    "holdout-010": true,
+    "holdout-011": true,
+    "holdout-012": true,
+    "holdout-013": true,
+    "holdout-014": true,
+    "holdout-015": true,
+    "holdout-016": true,
+    "holdout-017": true,
+    "holdout-018": true,
+    "holdout-019": true,
+    "holdout-020": true,
+    "holdout-021": true,
+    "holdout-022": true,
+    "holdout-023": true,
+    "holdout-024": true,
+    "holdout-025": true,
+    "holdout-026": true,
+    "holdout-027": true,
+    "holdout-028": true,
+    "holdout-029": true,
+    "holdout-030": true,
+    "holdout-031": true,
+    "holdout-032": true,
+    "holdout-033": true,
+    "holdout-034": true,
+    "holdout-035": true,
+    "holdout-036": false,
+    "holdout-037": true,
+    "holdout-038": true,
+    "holdout-039": true,
+    "holdout-040": true,
+    "holdout-041": true,
+    "holdout-042": true,
+    "holdout-043": true,
+    "holdout-044": true,
+    "holdout-045": true,
+    "holdout-046": true,
+    "holdout-047": true,
+    "holdout-048": true,
+    "holdout-049": true,
+    "holdout-050": true,
+    "holdout-051": true,
+    "holdout-052": true,
+    "holdout-053": true,
+    "holdout-054": true,
+    "holdout-055": true,
+    "holdout-056": true,
+    "holdout-057": true,
+    "holdout-058": true,
+    "holdout-059": false,
+    "holdout-060": false,
+    "holdout-061": true,
+    "holdout-062": true,
+    "holdout-063": true,
+    "holdout-064": true,
+    "holdout-065": true,
+    "holdout-066": true,
+    "holdout-067": false,
+    "holdout-068": true,
+    "holdout-069": true,
+    "holdout-070": false,
+    "holdout-071": true,
+    "holdout-072": true,
+    "holdout-073": true,
+    "holdout-074": true,
+    "holdout-075": true,
+    "holdout-076": false,
+    "holdout-077": true,
+    "holdout-078": true,
+    "holdout-079": true,
+    "holdout-080": true,
+    "holdout-081": true,
+    "holdout-082": true
+   }
+  }
+ },
+ "paired": {
+  "agent_haiku vs single_haiku": {
+   "n": 82,
+   "only_first": 30,
+   "only_second": 7,
+   "p": 0.00019107642583549023
+  },
+  "agent_haiku vs rules": {
+   "n": 82,
+   "only_first": 1,
+   "only_second": 12,
+   "p": 0.00341796875
+  }
+ }
+}

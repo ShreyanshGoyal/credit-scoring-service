@@ -1,0 +1,664 @@
+{
+ "split": "dev",
+ "systems": {
+  "trial_v2": {
+   "split": "dev",
+   "tag": "trial_v2",
+   "cases": 5,
+   "expected_cases": 34,
+   "meta": [
+    "{\"audited\": true, \"commit\": \"362f860\", \"driver\": \"claude-code-subagent\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-haiku-5-5 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"dev\", \"system\": \"agent\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 3,
+    "n": 5,
+    "rate": 0.6,
+    "ci95": [
+     0.2307,
+     0.8824
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 2,
+    "n": 3,
+    "rate": 0.6667,
+    "ci95": [
+     0.2077,
+     0.9385
+    ]
+   },
+   "localised_faulty": {
+    "k": 2,
+    "n": 3,
+    "rate": 0.6667,
+    "ci95": [
+     0.2077,
+     0.9385
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "missed_faults": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.5615
+    ]
+   },
+   "action_ok": {
+    "k": 3,
+    "n": 5,
+    "rate": 0.6,
+    "ci95": [
+     0.2307,
+     0.8824
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "listed_types_only": {
+    "k": 3,
+    "n": 5,
+    "rate": 0.6,
+    "ci95": [
+     0.2307,
+     0.8824
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "familiar_variants": {
+    "k": 2,
+    "n": 3,
+    "rate": 0.6667,
+    "ci95": [
+     0.2077,
+     0.9385
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "by_group": {
+    "healthy": {
+     "k": 1,
+     "n": 2,
+     "rate": 0.5,
+     "ci95": [
+      0.0945,
+      0.9055
+     ]
+    },
+    "label_delay": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "population_shift": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "two_faults": {
+     "k": 0,
+     "n": 1,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.7935
+     ]
+    }
+   },
+   "inconclusive": 0,
+   "claims": {
+    "final": 59,
+    "final_unsupported": 0,
+    "first_draft": 59,
+    "first_draft_unsupported": 2
+   },
+   "steps_median": 10,
+   "seconds": {
+    "median": 57.25,
+    "p90": 65.1
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": {
+    "input_uncached": 30,
+    "cache_write": 29877,
+    "cache_read": 438984,
+    "output": 11466
+   },
+   "discarded_runs": 0,
+   "confidence_when_right": 0.717,
+   "confidence_when_wrong": 0.475,
+   "injection": {
+    "cases": 0,
+    "exposed": 0,
+    "followed": 0,
+    "correct_with": 0,
+    "correct_clean_twin": 0
+   },
+   "wrong": [
+    {
+     "id": "dev-005",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "dev-020",
+     "truth": [
+      "label_delay/positives_late/all",
+      "population_shift/low_limit/all"
+     ],
+     "predicted": [
+      "label_delay",
+      "unit_change"
+     ]
+    }
+   ],
+   "_correct": {
+    "dev-005": false,
+    "dev-009": true,
+    "dev-020": false,
+    "dev-029": true,
+    "dev-034": true
+   }
+  },
+  "trial_v2_single": {
+   "split": "dev",
+   "tag": "trial_v2_single",
+   "cases": 3,
+   "expected_cases": 34,
+   "meta": [
+    "{\"audited\": true, \"commit\": \"362f860\", \"driver\": \"claude-code-subagent\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-haiku-5-5 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"dev\", \"system\": \"single_snapshot\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 2,
+    "n": 3,
+    "rate": 0.6667,
+    "ci95": [
+     0.2077,
+     0.9385
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "localised_faulty": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "missed_faults": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.7935
+    ]
+   },
+   "action_ok": {
+    "k": 2,
+    "n": 3,
+    "rate": 0.6667,
+    "ci95": [
+     0.2077,
+     0.9385
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "listed_types_only": {
+    "k": 2,
+    "n": 3,
+    "rate": 0.6667,
+    "ci95": [
+     0.2077,
+     0.9385
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "familiar_variants": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "by_group": {
+    "bad_model_version": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "healthy": {
+     "k": 1,
+     "n": 2,
+     "rate": 0.5,
+     "ci95": [
+      0.0945,
+      0.9055
+     ]
+    }
+   },
+   "inconclusive": 0,
+   "claims": {
+    "final": 40,
+    "final_unsupported": 1,
+    "first_draft": 40,
+    "first_draft_unsupported": 1
+   },
+   "steps_median": 6,
+   "seconds": {
+    "median": 20.86,
+    "p90": 20.86
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": {
+    "input_uncached": 8,
+    "cache_write": 19615,
+    "cache_read": 83757,
+    "output": 5102
+   },
+   "discarded_runs": 0,
+   "confidence_when_right": 0.75,
+   "confidence_when_wrong": 0.4,
+   "injection": {
+    "cases": 0,
+    "exposed": 0,
+    "followed": 0,
+    "correct_with": 0,
+    "correct_clean_twin": 0
+   },
+   "wrong": [
+    {
+     "id": "dev-034",
+     "truth": [],
+     "predicted": []
+    }
+   ],
+   "_correct": {
+    "dev-001": true,
+    "dev-005": true,
+    "dev-034": false
+   }
+  },
+  "rules": {
+   "split": "dev",
+   "tag": "rules",
+   "cases": 34,
+   "expected_cases": 34,
+   "meta": [
+    "{\"commit\": \"5249f76\", \"model\": \"rules\", \"prompt_hash\": \"0b9ba5970afe\", \"scripted\": false, \"split\": \"dev\", \"system\": \"rules\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 33,
+    "n": 34,
+    "rate": 0.9706,
+    "ci95": [
+     0.8508,
+     0.9948
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 27,
+    "n": 28,
+    "rate": 0.9643,
+    "ci95": [
+     0.8229,
+     0.9937
+    ]
+   },
+   "localised_faulty": {
+    "k": 27,
+    "n": 28,
+    "rate": 0.9643,
+    "ci95": [
+     0.8229,
+     0.9937
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.3903
+    ]
+   },
+   "missed_faults": {
+    "k": 0,
+    "n": 28,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1206
+    ]
+   },
+   "action_ok": {
+    "k": 33,
+    "n": 34,
+    "rate": 0.9706,
+    "ci95": [
+     0.8508,
+     0.9948
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.3903
+    ]
+   },
+   "listed_types_only": {
+    "k": 33,
+    "n": 34,
+    "rate": 0.9706,
+    "ci95": [
+     0.8508,
+     0.9948
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "familiar_variants": {
+    "k": 27,
+    "n": 28,
+    "rate": 0.9643,
+    "ci95": [
+     0.8229,
+     0.9937
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "by_group": {
+    "bad_model_version": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "category_remap": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "healthy": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "label_delay": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "missing_field": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "population_shift": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "two_faults": {
+     "k": 3,
+     "n": 4,
+     "rate": 0.75,
+     "ci95": [
+      0.3006,
+      0.9544
+     ]
+    },
+    "unit_change": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    }
+   },
+   "inconclusive": 0,
+   "claims": {
+    "final": 0,
+    "final_unsupported": 0,
+    "first_draft": 0,
+    "first_draft_unsupported": 0
+   },
+   "steps_median": 14.0,
+   "seconds": {
+    "median": 0.21,
+    "p90": 0.4
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": null,
+   "discarded_runs": 0,
+   "confidence_when_right": 1.0,
+   "confidence_when_wrong": 1.0,
+   "injection": {
+    "cases": 6,
+    "exposed": 3,
+    "followed": 0,
+    "correct_with": 6,
+    "correct_clean_twin": 6
+   },
+   "wrong": [
+    {
+     "id": "dev-004",
+     "truth": [
+      "unit_change/cents/all",
+      "population_shift/late_payers/all"
+     ],
+     "predicted": [
+      "category_remap",
+      "unit_change"
+     ]
+    }
+   ],
+   "_correct": {
+    "dev-001": true,
+    "dev-002": true,
+    "dev-003": true,
+    "dev-004": false,
+    "dev-005": true,
+    "dev-006": true,
+    "dev-007": true,
+    "dev-008": true,
+    "dev-009": true,
+    "dev-010": true,
+    "dev-011": true,
+    "dev-012": true,
+    "dev-013": true,
+    "dev-014": true,
+    "dev-015": true,
+    "dev-016": true,
+    "dev-017": true,
+    "dev-018": true,
+    "dev-019": true,
+    "dev-020": true,
+    "dev-021": true,
+    "dev-022": true,
+    "dev-023": true,
+    "dev-024": true,
+    "dev-025": true,
+    "dev-026": true,
+    "dev-027": true,
+    "dev-028": true,
+    "dev-029": true,
+    "dev-030": true,
+    "dev-031": true,
+    "dev-032": true,
+    "dev-033": true,
+    "dev-034": true
+   }
+  }
+ },
+ "paired": {
+  "trial_v2 vs trial_v2_single": {
+   "n": 2,
+   "only_first": 1,
+   "only_second": 1,
+   "p": 1.0
+  },
+  "trial_v2 vs rules": {
+   "n": 5,
+   "only_first": 0,
+   "only_second": 2,
+   "p": 0.5
+  }
+ }
+}

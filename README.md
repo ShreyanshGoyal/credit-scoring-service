@@ -34,6 +34,7 @@ Then open <http://127.0.0.1:8000>.
 | Route | What it is |
 |---|---|
 | `/` | Interactive demo page |
+| `/agent` | Recorded investigations by the incident agent, with the approval step |
 | `/docs` | Auto-generated OpenAPI documentation |
 | `/score` | `POST` scoring endpoint |
 | `/health` | Liveness probe, also used by the container healthcheck |
@@ -164,6 +165,26 @@ WARNING:src.serving.monitor:DRIFT ALERT: Feature age PSI is 6.2387 (> 0.2)
 > completely ordinary applicant. Replaying one payload would light up every
 > feature and prove nothing about drift detection. Sampling shows the real
 > behaviour: matched traffic stays quiet, shifted traffic does not.
+
+## Incident agent
+
+An LLM agent that investigates why a credit model is misbehaving. It gets an alert, tests explanations with seven read-only tools
+(SQL, drift, data quality, performance, golden rows, model history), and writes a short report. Code checks that every number it
+quotes is in the tool output it cites. It cannot act: a person approves each recommendation, and actions are simulated and logged.
+
+It works on a separate model trained on the public UCI credit-card default data. Tests use planted faults with known answers.
+
+| Root cause exactly right, 95% interval | Agent | Single prompt, no tools | Hand-written rules |
+|---|---|---|---|
+| Holdout, 82 cases | 79% [69, 87] | 51% [41, 62] | **93%** [85, 97] |
+| Harder set, 40 cases | **68%** [52, 80] | 40% [26, 55] | 62% [47, 76] |
+
+The rules win when the fault is one they know. On the harder set the agent and the rules cannot be told apart, but only the agent and
+the single prompt could answer the 14 cases with an unlisted fault or no provable cause (6 right each).
+
+These runs used Claude Haiku 5.5 through Claude Code, not this deployed service. The `/agent` page replays saved runs, including wrong
+ones, and never calls a model. Claude also helped write the faults, so this is not an independent test.
+[Method, failures and limits](docs/agent.md).
 
 ## Design Decisions
 

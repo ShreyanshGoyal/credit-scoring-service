@@ -9,3 +9,4 @@ artifacts/
 
 # Tokens and raw transcripts from evaluation runs driven by Claude Code subagents
 evals/desk/
+evals/runs/

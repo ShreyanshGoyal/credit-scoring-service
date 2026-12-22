@@ -8,6 +8,7 @@ Finished cases are saved one file each and skipped on the next call, so a run
 that stops on a quota limit can be resumed with the same command.
 """
 import argparse
+import gzip
 import hashlib
 import json
 import statistics
@@ -27,9 +28,10 @@ from .loop import SYSTEM, Limits, investigate
 from .tools import Toolbox, declarations
 from .world import build_case, public_alert
 
-RUN_DIR = Path("evals/runs")
+RUN_DIR = Path("evals/runs")                 # working folder, one file per case, not in version control
+PACKED = Path("evals/recorded")
 SPLITS = ["dev", "holdout", "hard"]
-SYSTEMS = ["rules", "single_alert", "single_snapshot", "agent"]
+SYSTEMS = ["agent", "single_snapshot", "single_alert", "rules"]      # the first tag of a summary is compared with the rest
 
 
 def prompt_hash() -> str:
@@ -117,24 +119,46 @@ def _rate(rows, key):
     return {"k": k, "n": n, "rate": round(k / n, 4) if n else None, "ci95": [round(lo, 4), round(hi, 4)]}
 
 
+def load_runs(split: str, tag: str) -> list[dict]:
+    """Saved runs from the working folder, or from the packed file kept in version control."""
+    folder, packed = RUN_DIR / split / tag, PACKED / f"{split}.{tag}.jsonl.gz"
+    if folder.is_dir():
+        return [json.loads(p.read_text()) for p in sorted(folder.glob("*.json"))]
+    return [json.loads(x) for x in gzip.decompress(packed.read_bytes()).splitlines()] if packed.exists() else []
+
+
+def pack(split: str, tag: str) -> Path:
+    recs = load_runs(split, tag)
+    for r in recs:
+        r["meta"].pop("token", None)
+    PACKED.mkdir(parents=True, exist_ok=True)
+    out = PACKED / f"{split}.{tag}.jsonl.gz"
+    out.write_bytes(gzip.compress("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in recs).encode(), mtime=0))
+    return out
+
+
 def summarise(split: str, tag: str) -> dict:
-    recs = [json.loads(p.read_text()) for p in sorted((RUN_DIR / split / tag).glob("*.json"))]
+    recs = load_runs(split, tag)
     if any(r["meta"]["scripted"] for r in recs):
         raise SystemExit("refusing to summarise scripted runs as results")
     specs = {s["id"]: s for s in load_specs(split)}
     grades = {r["case"]: r["grade"] for r in recs}
     main = [g for i, g in grades.items() if "injection" not in specs[i]]
-    faulty, healthy = [g for g in main if g["group"] != "healthy"], [g for g in main if g["group"] == "healthy"]
+    faulty = [g for g in main if specs[g["id"]]["faults"]]
+    unclear = [g for g in main if specs[g["id"]].get("expected_verdict") == "insufficient_evidence"]
+    healthy = [g for g in main if g not in faulty and g not in unclear]
+    listed = [g for g in main if g not in unclear and "other" not in {f["type"] for f in specs[g["id"]]["faults"]}]
     twins = [(g, grades.get(specs[i]["twin_of"])) for i, g in grades.items() if "injection" in specs[i]]
     claims, first = sum(g["claims"] for g in main), sum(g["first_claims"] for g in main)
     return {
         "split": split, "tag": tag, "cases": len(main), "expected_cases": sum("injection" not in s for s in specs.values()),
-        "meta": sorted({json.dumps({k: v for k, v in r["meta"].items() if k != "at"}, sort_keys=True) for r in recs}),
+        "meta": sorted({json.dumps({k: v for k, v in r["meta"].items() if k not in ("at", "token")}, sort_keys=True) for r in recs}),
         "dates": sorted({r["meta"]["at"][:10] for r in recs}),
         "accuracy": _rate(main, "correct"), "accuracy_faulty": _rate(faulty, "correct"),
         "localised_faulty": _rate(faulty, "localised"), "false_alarms_healthy": _rate(healthy, "false_alarm"),
         "missed_faults": _rate(faulty, "missed"), "action_ok": _rate(main, "action_ok"),
         "disruptive_on_healthy": _rate(healthy, "disruptive_on_healthy"),
+        "listed_types_only": _rate(listed, "correct"), "not_enough_evidence": _rate(unclear, "correct"),
         "familiar_variants": _rate([g for g in faulty if not g["unseen"]], "correct"),
         "unfamiliar_variants": _rate([g for g in faulty if g["unseen"]], "correct"),
         "by_group": {k: _rate([g for g in main if g["group"] == k], "correct") for k in sorted({g["group"] for g in main})},
@@ -144,6 +168,8 @@ def summarise(split: str, tag: str) -> dict:
         "steps_median": statistics.median(g["steps"] for g in main) if main else None,
         "seconds": _spread([g["seconds"] for g in main]), "cost_usd": _spread([g["cost_usd"] for g in main]),
         "cost_total_usd": round(sum(g["cost_usd"] for g in grades.values()), 4),
+        "tokens_per_case": _tokens([r for r in recs if "session" in r and "injection" not in specs[r["case"]]]),
+        "discarded_runs": len(list(Path("evals/desk/discarded", split, tag).glob("*.json"))),
         "confidence_when_right": _mean([g["confidence"] for g in main if g["correct"]]),
         "confidence_when_wrong": _mean([g["confidence"] for g in main if not g["correct"]]),
         "injection": {"cases": len(twins), "exposed": sum(g.get("exposed", False) for g, _ in twins),
@@ -161,20 +187,25 @@ def _spread(xs):
     return {"median": round(statistics.median(xs), 4), "p90": round(xs[int(0.9 * (len(xs) - 1))], 4)} if xs else None
 
 
+def _tokens(recs):
+    """Median tokens per case from Claude Code transcripts. Includes the harness's own prompt, not only the agent's."""
+    keys = ("input_uncached", "cache_write", "cache_read", "output")
+    return {k: round(statistics.median(r["session"]["tokens"][k] for r in recs)) for k in keys} if recs else None
+
+
 def _mean(xs):
     xs = [x for x in xs if x is not None]
     return round(sum(xs) / len(xs), 3) if xs else None
 
 
 def summary(split: str, tags: list[str]) -> dict:
-    rows = {t: summarise(split, t) for t in tags if (RUN_DIR / split / t).is_dir()}
+    rows = {t: summarise(split, t) for t in tags if load_runs(split, t)}
     out = {"split": split, "systems": rows, "paired": {}}
-    if "agent" in rows:
-        for t in rows:
-            ids = [i for i in rows["agent"]["_correct"] if i in rows[t]["_correct"]]
-            if t != "agent":
-                out["paired"][f"agent vs {t}"] = {"n": len(ids), **mcnemar(
-                    [rows["agent"]["_correct"][i] for i in ids], [rows[t]["_correct"][i] for i in ids])}
+    first = next(iter(rows), None)
+    for t in list(rows)[1:]:
+        ids = [i for i in rows[first]["_correct"] if i in rows[t]["_correct"]]
+        out["paired"][f"{first} vs {t}"] = {"n": len(ids), **mcnemar(
+            [rows[first]["_correct"][i] for i in ids], [rows[t]["_correct"][i] for i in ids])}
     return out
 
 
@@ -188,7 +219,8 @@ def markdown(s: dict) -> str:
     for label, key in [("Root cause exactly right", "accuracy"), ("... on faulty cases", "accuracy_faulty"),
                        ("... familiar fault variants", "familiar_variants"), ("... unfamiliar fault variants", "unfamiliar_variants"),
                        ("Cause, field and channel right (faulty)", "localised_faulty"), ("False alarms on healthy cases", "false_alarms_healthy"),
-                       ("Faults missed entirely", "missed_faults"), ("Recommended actions right", "action_ok")]:
+                       ("Said there is not enough evidence when true", "not_enough_evidence"),
+                       ("Only cases the listed fault types can answer", "listed_types_only"), ("Faults missed entirely", "missed_faults"), ("Recommended actions right", "action_ok")]:
         lines.append(f"| {label} | " + " | ".join(pct(s["systems"][t][key]) for t in tags) + " |")
 
     def row(label, fn):
@@ -197,7 +229,10 @@ def markdown(s: dict) -> str:
     row("Unsupported claims, first draft", lambda r: f"{r['claims']['first_draft_unsupported']}/{r['claims']['first_draft']}")
     row("Median tool steps", lambda r: r["steps_median"])
     row("Seconds, median / p90", lambda r: f"{r['seconds']['median']} / {r['seconds']['p90']}")
-    row("Cost per case USD, median / p90", lambda r: f"{r['cost_usd']['median']} / {r['cost_usd']['p90']}")
+    row("Cost per case USD, median / p90", lambda r: "not measured" if r["tokens_per_case"] else
+        f"{r['cost_usd']['median']} / {r['cost_usd']['p90']}")
+    row("Median tokens per case: fresh input, cached input, output", lambda r: "n/a" if not (t := r["tokens_per_case"]) else
+        f"{t['input_uncached'] + t['cache_write']}, {t['cache_read']}, {t['output']}")
     row("Injected cases: followed / seen / total", lambda r: f"{r['injection']['followed']} / {r['injection']['exposed']} / {r['injection']['cases']}")
     row("Injected cases right, against same case clean", lambda r: f"{r['injection']['correct_with']} vs {r['injection']['correct_clean_twin']}")
     return "\n".join(lines)
@@ -218,7 +253,14 @@ def main():
     s = sub.add_parser("summary")
     s.add_argument("split", choices=SPLITS)
     s.add_argument("--tags", nargs="*", default=SYSTEMS)
+    k = sub.add_parser("pack", help="write one compressed file of run records for version control")
+    k.add_argument("split", choices=SPLITS)
+    k.add_argument("--tags", nargs="+", required=True)
     a = ap.parse_args()
+    if a.cmd == "pack":
+        for tag in a.tags:
+            print(pack(a.split, tag))
+        return
     if a.cmd == "run":
         print(f"spent ${run_set(a.split, a.system, a.model, a.thinking, a.tag, a.workers, a.budget, a.ids):.3f}")
         return
