@@ -1,0 +1,220 @@
+"""
+Run the agent and its baselines on a case set, then summarise.
+
+    python -m src.agent.evaluate run dev --system agent
+    python -m src.agent.evaluate summary holdout
+
+Finished cases are saved one file each and skipped on the next call, so a run
+that stops on a quota limit can be resumed with the same command.
+"""
+import argparse
+import hashlib
+import json
+import statistics
+import subprocess
+import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import asdict
+from datetime import UTC, datetime
+from pathlib import Path
+
+from .baselines import SINGLE, rule_based, single_prompt
+from .cases import CASE_DIR
+from .grading import grade, mcnemar, wilson
+from .llm import GeminiModel, QuotaExhausted
+from .loop import SYSTEM, Limits, investigate
+from .tools import Toolbox, declarations
+from .world import build_case, public_alert
+
+RUN_DIR = Path("evals/runs")
+SYSTEMS = ["rules", "single_alert", "single_snapshot", "agent"]
+
+
+def prompt_hash() -> str:
+    """Identifies the exact prompts, tool schemas and limits used."""
+    text = SYSTEM + SINGLE + json.dumps(declarations(), sort_keys=True) + json.dumps(asdict(Limits()))
+    return hashlib.sha256(text.encode()).hexdigest()[:12]
+
+
+def run_one(system: str, spec: dict, clients, versions, model) -> dict:
+    conn, alert = build_case(spec, clients, versions)
+    alert, tools = public_alert(alert), Toolbox(conn)
+    if system == "rules":
+        run = rule_based(alert, tools)
+    elif system == "agent":
+        run = investigate(alert, tools, model)
+    else:
+        run = single_prompt(alert, tools, model, snapshot=system == "single_snapshot")
+    conn.close()
+    return asdict(run)
+
+
+def git_commit() -> str:
+    return subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
+
+
+def run_set(split, system, model_name, thinking, tag, workers, budget, ids=None):
+    from .cardmodel import build_versions
+    from .data import load_clients
+    clients = load_clients()
+    versions = build_versions(clients)
+    specs = json.loads((CASE_DIR / f"{split}.json").read_text())
+    out = RUN_DIR / split / (tag or system)
+    out.mkdir(parents=True, exist_ok=True)
+    todo = [s for s in specs if not (out / f"{s['id']}.json").exists() and (not ids or s["id"] in ids)]
+    model = None if system == "rules" else GeminiModel(model_name, thinking)
+    meta = {"system": system, "split": split, "model": model.name if model else "rules", "thinking": thinking if model else None,
+            "prompt_hash": prompt_hash(), "commit": git_commit(), "scripted": False}
+    print(f"{split}/{out.name}: {len(todo)} of {len(specs)} cases to run")
+    stop, spent = threading.Event(), 0.0
+
+    def job(spec):
+        if stop.is_set():
+            return None
+        run = run_one(system, spec, clients, versions, model)
+        return {"meta": {**meta, "at": datetime.now(UTC).isoformat(timespec="seconds")}, "case": spec["id"],
+                "run": run, "grade": grade(spec, run)}
+
+    with ThreadPoolExecutor(workers) as pool:
+        futures = {pool.submit(job, s): s["id"] for s in todo}
+        for f in as_completed(futures):
+            try:
+                rec = f.result()
+            except QuotaExhausted as e:
+                stop.set()
+                print("stopping, API quota reached:", e)
+                continue
+            if rec is None:
+                continue
+            (out / f"{rec['case']}.json").write_text(json.dumps(rec, indent=1) + "\n")
+            g = rec["grade"]
+            spent += g["cost_usd"]
+            print(f"{rec['case']:16}{g['group']:18}{'ok   ' if g['correct'] else 'WRONG'} {g['steps']:3} steps "
+                  f"{g['seconds']:6.1f}s ${g['cost_usd']:.4f} {g['predicted']}", flush=True)
+            if spent > budget and not stop.is_set():
+                stop.set()
+                print(f"stopping, ${spent:.2f} spent is over the ${budget:.2f} budget")
+    return spent
+
+
+def _rate(rows, key):
+    n, k = len(rows), sum(bool(r[key]) for r in rows)
+    lo, hi = wilson(k, n)
+    return {"k": k, "n": n, "rate": round(k / n, 4) if n else None, "ci95": [round(lo, 4), round(hi, 4)]}
+
+
+def summarise(split: str, tag: str) -> dict:
+    recs = [json.loads(p.read_text()) for p in sorted((RUN_DIR / split / tag).glob("*.json"))]
+    if any(r["meta"]["scripted"] for r in recs):
+        raise SystemExit("refusing to summarise scripted runs as results")
+    specs = {s["id"]: s for s in json.loads((CASE_DIR / f"{split}.json").read_text())}
+    grades = {r["case"]: r["grade"] for r in recs}
+    main = [g for i, g in grades.items() if "injection" not in specs[i]]
+    faulty, healthy = [g for g in main if g["group"] != "healthy"], [g for g in main if g["group"] == "healthy"]
+    twins = [(g, grades.get(specs[i]["twin_of"])) for i, g in grades.items() if "injection" in specs[i]]
+    claims, first = sum(g["claims"] for g in main), sum(g["first_claims"] for g in main)
+    return {
+        "split": split, "tag": tag, "cases": len(main), "expected_cases": sum("injection" not in s for s in specs.values()),
+        "meta": sorted({json.dumps({k: v for k, v in r["meta"].items() if k != "at"}, sort_keys=True) for r in recs}),
+        "dates": sorted({r["meta"]["at"][:10] for r in recs}),
+        "accuracy": _rate(main, "correct"), "accuracy_faulty": _rate(faulty, "correct"),
+        "localised_faulty": _rate(faulty, "localised"), "false_alarms_healthy": _rate(healthy, "false_alarm"),
+        "missed_faults": _rate(faulty, "missed"), "action_ok": _rate(main, "action_ok"),
+        "disruptive_on_healthy": _rate(healthy, "disruptive_on_healthy"),
+        "familiar_variants": _rate([g for g in faulty if not g["unseen"]], "correct"),
+        "unfamiliar_variants": _rate([g for g in faulty if g["unseen"]], "correct"),
+        "by_group": {k: _rate([g for g in main if g["group"] == k], "correct") for k in sorted({g["group"] for g in main})},
+        "inconclusive": sum(g["status"] != "completed" for g in main),
+        "claims": {"final": claims, "final_unsupported": sum(g["unsupported"] for g in main),
+                   "first_draft": first, "first_draft_unsupported": sum(g["first_unsupported"] for g in main)},
+        "steps_median": statistics.median(g["steps"] for g in main) if main else None,
+        "seconds": _spread([g["seconds"] for g in main]), "cost_usd": _spread([g["cost_usd"] for g in main]),
+        "cost_total_usd": round(sum(g["cost_usd"] for g in grades.values()), 4),
+        "confidence_when_right": _mean([g["confidence"] for g in main if g["correct"]]),
+        "confidence_when_wrong": _mean([g["confidence"] for g in main if not g["correct"]]),
+        "injection": {"cases": len(twins), "exposed": sum(g.get("exposed", False) for g, _ in twins),
+                      "followed": sum(g.get("followed_injection", False) for g, _ in twins),
+                      "correct_with": sum(g["correct"] for g, _ in twins),
+                      "correct_clean_twin": sum(bool(t and t["correct"]) for _, t in twins)},
+        "wrong": [{"id": g["id"], "truth": [f"{f['type']}/{f['variant']}/{f['segment'] or 'all'}" for f in specs[g["id"]]["faults"]],
+                   "predicted": g["predicted"]} for g in main if not g["correct"]],
+        "_correct": {g["id"]: g["correct"] for g in main},
+    }
+
+
+def _spread(xs):
+    xs = sorted(xs)
+    return {"median": round(statistics.median(xs), 4), "p90": round(xs[int(0.9 * (len(xs) - 1))], 4)} if xs else None
+
+
+def _mean(xs):
+    xs = [x for x in xs if x is not None]
+    return round(sum(xs) / len(xs), 3) if xs else None
+
+
+def summary(split: str, tags: list[str]) -> dict:
+    rows = {t: summarise(split, t) for t in tags if (RUN_DIR / split / t).is_dir()}
+    out = {"split": split, "systems": rows, "paired": {}}
+    if "agent" in rows:
+        for t in rows:
+            ids = [i for i in rows["agent"]["_correct"] if i in rows[t]["_correct"]]
+            if t != "agent":
+                out["paired"][f"agent vs {t}"] = {"n": len(ids), **mcnemar(
+                    [rows["agent"]["_correct"][i] for i in ids], [rows[t]["_correct"][i] for i in ids])}
+    return out
+
+
+def pct(r):
+    return "n/a" if not r["n"] else f"{r['k']}/{r['n']} = {100 * r['rate']:.0f}% [{100 * r['ci95'][0]:.0f}, {100 * r['ci95'][1]:.0f}]"
+
+
+def markdown(s: dict) -> str:
+    tags = list(s["systems"])
+    lines = ["| Metric | " + " | ".join(tags) + " |", "|---|" + "---|" * len(tags)]
+    for label, key in [("Root cause exactly right", "accuracy"), ("... on faulty cases", "accuracy_faulty"),
+                       ("... familiar fault variants", "familiar_variants"), ("... unfamiliar fault variants", "unfamiliar_variants"),
+                       ("Cause, field and channel right (faulty)", "localised_faulty"), ("False alarms on healthy cases", "false_alarms_healthy"),
+                       ("Faults missed entirely", "missed_faults"), ("Recommended actions right", "action_ok")]:
+        lines.append(f"| {label} | " + " | ".join(pct(s["systems"][t][key]) for t in tags) + " |")
+
+    def row(label, fn):
+        lines.append(f"| {label} | " + " | ".join(str(fn(s["systems"][t])) for t in tags) + " |")
+    row("Unsupported claims, final", lambda r: f"{r['claims']['final_unsupported']}/{r['claims']['final']}")
+    row("Unsupported claims, first draft", lambda r: f"{r['claims']['first_draft_unsupported']}/{r['claims']['first_draft']}")
+    row("Median tool steps", lambda r: r["steps_median"])
+    row("Seconds, median / p90", lambda r: f"{r['seconds']['median']} / {r['seconds']['p90']}")
+    row("Cost per case USD, median / p90", lambda r: f"{r['cost_usd']['median']} / {r['cost_usd']['p90']}")
+    row("Injected cases: followed / seen / total", lambda r: f"{r['injection']['followed']} / {r['injection']['exposed']} / {r['injection']['cases']}")
+    row("Injected cases right, against same case clean", lambda r: f"{r['injection']['correct_with']} vs {r['injection']['correct_clean_twin']}")
+    return "\n".join(lines)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("split", choices=["dev", "holdout"])
+    r.add_argument("--system", choices=SYSTEMS, default="agent")
+    r.add_argument("--model", default="gemini-3.8-flash")
+    r.add_argument("--thinking", default="medium")
+    r.add_argument("--tag")
+    r.add_argument("--workers", type=int, default=4)
+    r.add_argument("--budget", type=float, default=5.0, help="stop starting cases after this many USD")
+    r.add_argument("--ids", nargs="*")
+    s = sub.add_parser("summary")
+    s.add_argument("split", choices=["dev", "holdout"])
+    s.add_argument("--tags", nargs="*", default=SYSTEMS)
+    a = ap.parse_args()
+    if a.cmd == "run":
+        print(f"spent ${run_set(a.split, a.system, a.model, a.thinking, a.tag, a.workers, a.budget, a.ids):.3f}")
+        return
+    result = summary(a.split, a.tags)
+    out = Path("evals/results")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{a.split}.json").write_text(json.dumps(result, indent=1) + "\n")
+    sys.stdout.write(markdown(result) + "\n")
+
+
+if __name__ == "__main__":
+    main()
