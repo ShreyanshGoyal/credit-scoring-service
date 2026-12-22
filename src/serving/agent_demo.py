@@ -9,13 +9,14 @@ import os
 import re
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from src.agent.gate import ApprovalGate, GateError
 
 HERE = Path(__file__).parent
+MAX_BODY = 8000
 router = APIRouter()
 
 
@@ -77,8 +78,14 @@ def get_run(run_id: str):
 
 
 @router.post("/agent/runs/{run_id}/decisions")
-def decide(run_id: str, body: Decisions):
+async def decide(run_id: str, request: Request):
     """Apply a person's decisions to a recorded report. Actions are simulated and nothing is stored."""
+    # Parsed here because the default error reply echoes the input, and fails on values JSON cannot write, such as 1e999.
+    raw = await request.body()
+    try:
+        body = Decisions.model_validate_json(raw if len(raw) <= MAX_BODY else b"")
+    except ValidationError as e:
+        raise HTTPException(422, "; ".join(f"{'.'.join(map(str, x['loc']))}: {x['type']}" for x in e.errors()[:3])) from e
     rec = _load(run_id)
     if not rec["run"]["report"]:
         raise HTTPException(409, "this run has no report")

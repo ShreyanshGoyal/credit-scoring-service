@@ -63,7 +63,11 @@ the symptoms are consequences of the fault. Bad model versions are really traine
   result. It was committed after the agent was frozen and before any run. It has overlapping faults, misleading logs, subtle
   outcome problems, faults outside the listed types, and cases that cannot be settled from the data.
 - 29 of the 58 faulty holdout cases use fault variants that never appear in dev.
-- Cases were kept only if an ordinary monitor could see the fault. That filter never used the agent or a baseline.
+- Dev and holdout cases were kept only if an ordinary monitor could see the fault. That filter never used the agent or a baseline.
+  The harder set has no such filter. In 10 of its cases no main monitor is breached, and its designer chose 23 of the 40 alerts. In hard-021 and
+  hard-033 the alert is an unrelated small slice, so "no fault" is a fair answer to the alert, but it counts as wrong.
+- Alert ids in dev and holdout come from seeds that were numbered by case type. The model saw one alert at a time and was not told this, so it had
+  no way to use it, but a cleaner design would use random ids.
 - A case counts as right only if the set of causes matches exactly. One extra or missing cause is wrong.
 - Intervals are 95% Wilson intervals. Systems are compared on the same cases with an exact McNemar test.
 
@@ -134,7 +138,8 @@ explain. That combination was not tested.
 ### How the Claude runs were isolated
 
 Each subagent got a random token and one shell command that talks to a local server holding the case. It got no case id, file path or
-answer. It did run inside Claude Code, so its context also held a general system prompt and the repository's commit titles. Afterwards
+answer. It did run inside Claude Code, so its context also held a general system prompt, the owner's general Claude instructions, and the
+repository path, branch, changed file names and commit titles. None of these name a case or an answer. Afterwards
 a script read each transcript and checked that it used only that command. All 268 holdout and harder-set sessions passed, so none were
 discarded or rerun. One single-prompt session stopped without submitting and counts as wrong.
 
@@ -145,7 +150,8 @@ discarded or rerun. One single-prompt session stopped without submitting and cou
 - The rules know the list of fault types, which makes them a stronger baseline here than on faults nobody listed. The prompt also
   names the types.
 - Faults are cleaner than in production. Each starts at a week boundary and continues, and weeks 1 to 4 are always healthy.
-- The claim check proves that quoted numbers are real. It does not prove that the reasoning is right.
+- The claim check covers numbers and column names in evidence claims. It skips whole numbers up to 10, some numbers written next to a week or a
+  unit, the summary and the action rationale. It does not prove that the reasoning is right.
 - The hostile-text test covers six wordings, and the text reached the agent in 6 cases. It is not a security audit.
 
 ## Run it

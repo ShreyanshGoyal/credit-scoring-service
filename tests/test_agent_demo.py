@@ -52,6 +52,15 @@ def test_decision_needs_a_name_and_is_logged(client):
     assert body["audit_log"][-1]["simulated"] is True
 
 
+@pytest.mark.parametrize("raw", [
+    b'{"decisions":[{"proposal":1e999,"decision":"approve","approver":"A"}]}',
+    b'{"decisions":[{"proposal":1,"decision":"approve","approver":"\\ud800"}]}',
+    b"not json", b"", b"\xff\xfe", b'{"decisions":[' + b" " * 9000 + b"]}",
+])
+def test_odd_decision_bodies_are_rejected_cleanly(client, raw):
+    assert client.post("/agent/runs/01-t/decisions", content=raw).status_code == 422
+
+
 def test_demo_works_without_recorded_runs(tmp_path, monkeypatch):
     monkeypatch.setenv("AGENT_RUNS_DIR", str(tmp_path / "none"))
     with TestClient(app) as c:

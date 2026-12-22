@@ -169,8 +169,8 @@ WARNING:src.serving.monitor:DRIFT ALERT: Feature age PSI is 6.2387 (> 0.2)
 ## Incident agent
 
 An LLM agent that investigates why a credit model is misbehaving. It gets an alert, tests explanations with seven read-only tools
-(SQL, drift, data quality, performance, golden rows, model history), and writes a short report. Code checks that every number it
-quotes is in the tool output it cites. It cannot act: a person approves each recommendation, and actions are simulated and logged.
+(SQL, drift, data quality, performance, golden rows, model history), and writes a short report. Code checks the numbers
+in each evidence claim against the tool output it cites. It cannot act: a person approves each recommendation, and actions are simulated and logged.
 
 It works on a separate model trained on the public UCI credit-card default data. Tests use planted faults with known answers.
 
