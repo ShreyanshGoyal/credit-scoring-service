@@ -160,3 +160,11 @@ python -m src.agent.evaluate summary hard --tags agent_haiku single_haiku rules
 ```
 
 Every holdout and harder-set run, with each tool call and result, is in [evals/recorded](../evals/recorded).
+
+## Pre-registered test: rules first, agent second
+
+Written and committed before the test cases existed. The hand-over rule is in [combined.py](../src/agent/combined.py). The rules' answer
+stands when it explains the alert that fired, otherwise the agent's answer is used. One attempt, on a new set of 60 cases written by a separate
+subagent: 24 known single faults, 12 with two faults, 9 unlisted faults, 6 with not enough evidence, 9 healthy. The overall score
+depends on that mix, so results are also given by type. Main comparison: combined against rules, exact McNemar on all 60. Second:
+combined against the agent alone. The agent, rules, grading and hand-over rule do not change after this commit.

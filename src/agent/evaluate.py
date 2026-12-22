@@ -30,7 +30,7 @@ from .world import build_case, public_alert
 
 RUN_DIR = Path("evals/runs")                 # working folder, one file per case, not in version control
 PACKED = Path("evals/recorded")
-SPLITS = ["dev", "holdout", "hard"]
+SPLITS = ["dev", "holdout", "hard", "fresh"]
 SYSTEMS = ["agent", "single_snapshot", "single_alert", "rules"]      # the first tag of a summary is compared with the rest
 
 
@@ -45,6 +45,9 @@ def case_builder(split: str):
     if split == "hard":
         from .hard import build_hard_case
         return build_hard_case
+    if split == "fresh":
+        from .fresh import build_fresh_case
+        return build_fresh_case
     return build_case
 
 
@@ -111,6 +114,31 @@ def run_set(split, system, model_name, thinking, tag, workers, budget, ids=None)
                 stop.set()
                 print(f"stopping, ${spent:.2f} spent is over the ${budget:.2f} budget")
     return spent
+
+
+def combine(split: str, agent_tag: str, tag: str = "combined") -> dict:
+    """Rules first, agent when the hand-over rule asks for it. Reuses saved answers, so no model is called."""
+    from .cardmodel import build_versions
+    from .combined import hand_over
+    from .data import load_clients
+    clients = load_clients()
+    versions = build_versions(clients)
+    rules, agent = ({r["case"]: r for r in load_runs(split, t)} for t in ("rules", agent_tag))
+    out, reasons = RUN_DIR / split / tag, {}
+    out.mkdir(parents=True, exist_ok=True)
+    for spec in load_specs(split):
+        i = spec["id"]
+        conn, alert = case_builder(split)(spec, clients, versions)
+        why = hand_over(public_alert(alert), rules[i]["run"]["report"], conn)
+        conn.close()
+        if why and i not in agent:
+            raise SystemExit(f"{i} needs the agent's saved answer from {agent_tag}")
+        rec = json.loads(json.dumps(agent[i] if why else rules[i]))
+        rec["meta"] |= {"system": "combined", "agent_tag": agent_tag, "handed_over": why, "commit": git_commit()}
+        rec["meta"].pop("token", None)
+        (out / f"{i}.json").write_text(json.dumps(rec, indent=1) + "\n")
+        reasons[i] = why
+    return reasons
 
 
 def _rate(rows, key):
@@ -256,7 +284,14 @@ def main():
     k = sub.add_parser("pack", help="write one compressed file of run records for version control")
     k.add_argument("split", choices=SPLITS)
     k.add_argument("--tags", nargs="+", required=True)
+    c = sub.add_parser("combine", help="rules first, agent on hand-over, from saved runs")
+    c.add_argument("split", choices=SPLITS)
+    c.add_argument("--agent-tag", default="agent_haiku")
     a = ap.parse_args()
+    if a.cmd == "combine":
+        reasons = combine(a.split, a.agent_tag)
+        print(f"agent called on {sum(map(bool, reasons.values()))} of {len(reasons)}")
+        return
     if a.cmd == "pack":
         for tag in a.tags:
             print(pack(a.split, tag))
