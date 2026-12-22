@@ -1,7 +1,7 @@
 import hashlib
 import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import joblib
 import lightgbm as lgb
@@ -99,7 +99,7 @@ def train_model(data_path: str, artifacts_dir: str, seed: int = 42):
         
     # Save Metadata
     metadata = {
-        'timestamp': datetime.now(timezone.utc).isoformat(),
+        'timestamp': datetime.now(UTC).isoformat(),
         'model_version': '1.0.0',
         'metrics': {
             'auc': auc,
