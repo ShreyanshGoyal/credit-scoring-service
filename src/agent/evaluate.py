@@ -287,9 +287,10 @@ def main():
     c = sub.add_parser("combine", help="rules first, agent on hand-over, from saved runs")
     c.add_argument("split", choices=SPLITS)
     c.add_argument("--agent-tag", default="agent_haiku")
+    c.add_argument("--tag", default="combined")
     a = ap.parse_args()
     if a.cmd == "combine":
-        reasons = combine(a.split, a.agent_tag)
+        reasons = combine(a.split, a.agent_tag, a.tag)
         print(f"agent called on {sum(map(bool, reasons.values()))} of {len(reasons)}")
         return
     if a.cmd == "pack":

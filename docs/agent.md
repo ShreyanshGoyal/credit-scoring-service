@@ -172,5 +172,12 @@ Every holdout and harder-set run, with each tool call and result, is in [evals/r
 Written and committed before the test cases existed. The hand-over rule is in [combined.py](../src/agent/combined.py). The rules' answer
 stands when it explains the alert that fired, otherwise the agent's answer is used. One attempt, on a new set of 60 cases written by a separate
 subagent: 24 known single faults, 12 with two faults, 9 unlisted faults, 6 with not enough evidence, 9 healthy. The overall score
-depends on that mix, so results are also given by type. Main comparison: combined against rules, exact McNemar on all 60. Second:
-combined against the agent alone. The agent, rules, grading and hand-over rule do not change after this commit.
+depends on that mix, so results are also given by type. The agent, rules, grading and hand-over rule do not change after this commit.
+
+**Amended before any run on this set.** The first version had one model (Haiku) and compared the combined system with the rules. The Opus
+arms were added after Opus 5.6 got 20 of 20 on a random sample of the first holdout, and before anyone but its designer had read the new set.
+
+- Arms: rules; agent on Haiku 5.5; agent on Opus 5.6; rules then Haiku; rules then Opus; single prompt on Opus.
+- **One main comparison: rules then Opus against rules alone**, exact two-sided McNemar on all 60 cases, 5% level.
+- Everything else is secondary and gets no claim of significance on its own.
+- Each arm runs once per case. No case is regraded, dropped or rerun because of its answer.
