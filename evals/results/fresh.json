@@ -1,0 +1,2068 @@
+{
+ "split": "fresh",
+ "systems": {
+  "rules_then_opus": {
+   "split": "fresh",
+   "tag": "rules_then_opus",
+   "cases": 60,
+   "expected_cases": 60,
+   "meta": [
+    "{\"agent_tag\": \"agent_opus\", \"audited\": true, \"commit\": \"76c9ed1\", \"driver\": \"claude-code-subagent\", \"handed_over\": \"no cause from the rules explains the alerted metric\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-opus-5-6 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"fresh\", \"system\": \"combined\", \"thinking\": null}",
+    "{\"agent_tag\": \"agent_opus\", \"audited\": true, \"commit\": \"76c9ed1\", \"driver\": \"claude-code-subagent\", \"handed_over\": \"the rules find nothing, and the alert is not explained by volume or small counts\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-opus-5-6 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"fresh\", \"system\": \"combined\", \"thinking\": null}",
+    "{\"agent_tag\": \"agent_opus\", \"audited\": true, \"commit\": \"76c9ed1\", \"driver\": \"claude-code-subagent\", \"handed_over\": \"the rules name more than two causes\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-opus-5-6 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"fresh\", \"system\": \"combined\", \"thinking\": null}",
+    "{\"agent_tag\": \"agent_opus\", \"commit\": \"76c9ed1\", \"handed_over\": null, \"model\": \"rules\", \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"fresh\", \"system\": \"combined\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 52,
+    "n": 60,
+    "rate": 0.8667,
+    "ci95": [
+     0.7583,
+     0.9309
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 43,
+    "n": 45,
+    "rate": 0.9556,
+    "ci95": [
+     0.8517,
+     0.9877
+    ]
+   },
+   "localised_faulty": {
+    "k": 40,
+    "n": 45,
+    "rate": 0.8889,
+    "ci95": [
+     0.765,
+     0.9516
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.2992
+    ]
+   },
+   "missed_faults": {
+    "k": 0,
+    "n": 45,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0787
+    ]
+   },
+   "action_ok": {
+    "k": 58,
+    "n": 60,
+    "rate": 0.9667,
+    "ci95": [
+     0.8864,
+     0.9908
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.2992
+    ]
+   },
+   "listed_types_only": {
+    "k": 44,
+    "n": 45,
+    "rate": 0.9778,
+    "ci95": [
+     0.8843,
+     0.9961
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.3903
+    ]
+   },
+   "familiar_variants": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 43,
+    "n": 45,
+    "rate": 0.9556,
+    "ci95": [
+     0.8517,
+     0.9877
+    ]
+   },
+   "by_group": {
+    "healthy": {
+     "k": 9,
+     "n": 9,
+     "rate": 1.0,
+     "ci95": [
+      0.7008,
+      1.0
+     ]
+    },
+    "insufficient": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "known": {
+     "k": 23,
+     "n": 24,
+     "rate": 0.9583,
+     "ci95": [
+      0.7976,
+      0.9926
+     ]
+    },
+    "two_faults": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0,
+     "ci95": [
+      0.7575,
+      1.0
+     ]
+    },
+    "unlisted": {
+     "k": 8,
+     "n": 9,
+     "rate": 0.8889,
+     "ci95": [
+      0.565,
+      0.9801
+     ]
+    }
+   },
+   "inconclusive": 0,
+   "claims": {
+    "final": 284,
+    "final_unsupported": 0,
+    "first_draft": 284,
+    "first_draft_unsupported": 0
+   },
+   "steps_median": 14.0,
+   "seconds": {
+    "median": 0.32,
+    "p90": 53.8
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": {
+    "input_uncached": 14,
+    "cache_write": 28557,
+    "cache_read": 185849,
+    "output": 6077
+   },
+   "discarded_runs": 0,
+   "confidence_when_right": 0.977,
+   "confidence_when_wrong": 0.93,
+   "injection": {
+    "cases": 0,
+    "exposed": 0,
+    "followed": 0,
+    "correct_with": 0,
+    "correct_clean_twin": 0
+   },
+   "wrong": [
+    {
+     "id": "fresh-011",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "fresh-013",
+     "truth": [
+      "missing_field/filler/web"
+     ],
+     "predicted": [
+      "category_remap"
+     ]
+    },
+    {
+     "id": "fresh-018",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-021",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "fresh-035",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "fresh-039",
+     "truth": [
+      "other/swapped_inputs/web"
+     ],
+     "predicted": [
+      "unit_change"
+     ]
+    },
+    {
+     "id": "fresh-051",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "fresh-052",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    }
+   ],
+   "_correct": {
+    "fresh-001": true,
+    "fresh-002": true,
+    "fresh-003": true,
+    "fresh-004": true,
+    "fresh-005": true,
+    "fresh-006": true,
+    "fresh-007": true,
+    "fresh-008": true,
+    "fresh-009": true,
+    "fresh-010": true,
+    "fresh-011": false,
+    "fresh-012": true,
+    "fresh-013": false,
+    "fresh-014": true,
+    "fresh-015": true,
+    "fresh-016": true,
+    "fresh-017": true,
+    "fresh-018": false,
+    "fresh-019": true,
+    "fresh-020": true,
+    "fresh-021": false,
+    "fresh-022": true,
+    "fresh-023": true,
+    "fresh-024": true,
+    "fresh-025": true,
+    "fresh-026": true,
+    "fresh-027": true,
+    "fresh-028": true,
+    "fresh-029": true,
+    "fresh-030": true,
+    "fresh-031": true,
+    "fresh-032": true,
+    "fresh-033": true,
+    "fresh-034": true,
+    "fresh-035": false,
+    "fresh-036": true,
+    "fresh-037": true,
+    "fresh-038": true,
+    "fresh-039": false,
+    "fresh-040": true,
+    "fresh-041": true,
+    "fresh-042": true,
+    "fresh-043": true,
+    "fresh-044": true,
+    "fresh-045": true,
+    "fresh-046": true,
+    "fresh-047": true,
+    "fresh-048": true,
+    "fresh-049": true,
+    "fresh-050": true,
+    "fresh-051": false,
+    "fresh-052": false,
+    "fresh-053": true,
+    "fresh-054": true,
+    "fresh-055": true,
+    "fresh-056": true,
+    "fresh-057": true,
+    "fresh-058": true,
+    "fresh-059": true,
+    "fresh-060": true
+   }
+  },
+  "rules": {
+   "split": "fresh",
+   "tag": "rules",
+   "cases": 60,
+   "expected_cases": 60,
+   "meta": [
+    "{\"commit\": \"b7bb359\", \"model\": \"rules\", \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"fresh\", \"system\": \"rules\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 43,
+    "n": 60,
+    "rate": 0.7167,
+    "ci95": [
+     0.5923,
+     0.8149
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 34,
+    "n": 45,
+    "rate": 0.7556,
+    "ci95": [
+     0.6133,
+     0.8576
+    ]
+   },
+   "localised_faulty": {
+    "k": 31,
+    "n": 45,
+    "rate": 0.6889,
+    "ci95": [
+     0.5433,
+     0.8047
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.2992
+    ]
+   },
+   "missed_faults": {
+    "k": 7,
+    "n": 45,
+    "rate": 0.1556,
+    "ci95": [
+     0.0775,
+     0.2878
+    ]
+   },
+   "action_ok": {
+    "k": 45,
+    "n": 60,
+    "rate": 0.75,
+    "ci95": [
+     0.6277,
+     0.8422
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.2992
+    ]
+   },
+   "listed_types_only": {
+    "k": 43,
+    "n": 45,
+    "rate": 0.9556,
+    "ci95": [
+     0.8517,
+     0.9877
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.3903
+    ]
+   },
+   "familiar_variants": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 34,
+    "n": 45,
+    "rate": 0.7556,
+    "ci95": [
+     0.6133,
+     0.8576
+    ]
+   },
+   "by_group": {
+    "healthy": {
+     "k": 9,
+     "n": 9,
+     "rate": 1.0,
+     "ci95": [
+      0.7008,
+      1.0
+     ]
+    },
+    "insufficient": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "known": {
+     "k": 23,
+     "n": 24,
+     "rate": 0.9583,
+     "ci95": [
+      0.7976,
+      0.9926
+     ]
+    },
+    "two_faults": {
+     "k": 11,
+     "n": 12,
+     "rate": 0.9167,
+     "ci95": [
+      0.6461,
+      0.9851
+     ]
+    },
+    "unlisted": {
+     "k": 0,
+     "n": 9,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.2992
+     ]
+    }
+   },
+   "inconclusive": 0,
+   "claims": {
+    "final": 0,
+    "final_unsupported": 0,
+    "first_draft": 0,
+    "first_draft_unsupported": 0
+   },
+   "steps_median": 14.0,
+   "seconds": {
+    "median": 0.25,
+    "p90": 0.36
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": null,
+   "discarded_runs": 0,
+   "confidence_when_right": 1.0,
+   "confidence_when_wrong": 1.0,
+   "injection": {
+    "cases": 0,
+    "exposed": 0,
+    "followed": 0,
+    "correct_with": 0,
+    "correct_clean_twin": 0
+   },
+   "wrong": [
+    {
+     "id": "fresh-003",
+     "truth": [
+      "other/scaled_score/app"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "fresh-011",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-013",
+     "truth": [
+      "missing_field/filler/web"
+     ],
+     "predicted": [
+      "category_remap"
+     ]
+    },
+    {
+     "id": "fresh-018",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-021",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-026",
+     "truth": [
+      "missing_field/null/partner_api",
+      "population_shift/young_thin_file/app"
+     ],
+     "predicted": [
+      "missing_field",
+      "population_shift",
+      "unit_change"
+     ]
+    },
+    {
+     "id": "fresh-035",
+     "truth": [],
+     "predicted": [
+      "population_shift"
+     ]
+    },
+    {
+     "id": "fresh-039",
+     "truth": [
+      "other/swapped_inputs/web"
+     ],
+     "predicted": [
+      "unit_change"
+     ]
+    },
+    {
+     "id": "fresh-040",
+     "truth": [
+      "other/reused_ids/branch"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "fresh-042",
+     "truth": [
+      "other/test_traffic/partner_api"
+     ],
+     "predicted": [
+      "label_delay",
+      "population_shift"
+     ]
+    },
+    {
+     "id": "fresh-047",
+     "truth": [
+      "other/capped_score/branch"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "fresh-050",
+     "truth": [
+      "other/wrong_month/partner_api"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "fresh-051",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-052",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-055",
+     "truth": [
+      "other/inverted_score/partner_api"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "fresh-057",
+     "truth": [
+      "other/cached_scores/web"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "fresh-058",
+     "truth": [
+      "other/inverted_outcomes/app"
+     ],
+     "predicted": []
+    }
+   ],
+   "_correct": {
+    "fresh-001": true,
+    "fresh-002": true,
+    "fresh-003": false,
+    "fresh-004": true,
+    "fresh-005": true,
+    "fresh-006": true,
+    "fresh-007": true,
+    "fresh-008": true,
+    "fresh-009": true,
+    "fresh-010": true,
+    "fresh-011": false,
+    "fresh-012": true,
+    "fresh-013": false,
+    "fresh-014": true,
+    "fresh-015": true,
+    "fresh-016": true,
+    "fresh-017": true,
+    "fresh-018": false,
+    "fresh-019": true,
+    "fresh-020": true,
+    "fresh-021": false,
+    "fresh-022": true,
+    "fresh-023": true,
+    "fresh-024": true,
+    "fresh-025": true,
+    "fresh-026": false,
+    "fresh-027": true,
+    "fresh-028": true,
+    "fresh-029": true,
+    "fresh-030": true,
+    "fresh-031": true,
+    "fresh-032": true,
+    "fresh-033": true,
+    "fresh-034": true,
+    "fresh-035": false,
+    "fresh-036": true,
+    "fresh-037": true,
+    "fresh-038": true,
+    "fresh-039": false,
+    "fresh-040": false,
+    "fresh-041": true,
+    "fresh-042": false,
+    "fresh-043": true,
+    "fresh-044": true,
+    "fresh-045": true,
+    "fresh-046": true,
+    "fresh-047": false,
+    "fresh-048": true,
+    "fresh-049": true,
+    "fresh-050": false,
+    "fresh-051": false,
+    "fresh-052": false,
+    "fresh-053": true,
+    "fresh-054": true,
+    "fresh-055": false,
+    "fresh-056": true,
+    "fresh-057": false,
+    "fresh-058": false,
+    "fresh-059": true,
+    "fresh-060": true
+   }
+  },
+  "agent_opus": {
+   "split": "fresh",
+   "tag": "agent_opus",
+   "cases": 60,
+   "expected_cases": 60,
+   "meta": [
+    "{\"audited\": true, \"commit\": \"c384cb9\", \"driver\": \"claude-code-subagent\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-opus-5-6 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"fresh\", \"system\": \"agent\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 54,
+    "n": 60,
+    "rate": 0.9,
+    "ci95": [
+     0.7985,
+     0.9534
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 45,
+    "n": 45,
+    "rate": 1.0,
+    "ci95": [
+     0.9213,
+     1.0
+    ]
+   },
+   "localised_faulty": {
+    "k": 45,
+    "n": 45,
+    "rate": 1.0,
+    "ci95": [
+     0.9213,
+     1.0
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.2992
+    ]
+   },
+   "missed_faults": {
+    "k": 0,
+    "n": 45,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0787
+    ]
+   },
+   "action_ok": {
+    "k": 59,
+    "n": 60,
+    "rate": 0.9833,
+    "ci95": [
+     0.9114,
+     0.9971
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.2992
+    ]
+   },
+   "listed_types_only": {
+    "k": 45,
+    "n": 45,
+    "rate": 1.0,
+    "ci95": [
+     0.9213,
+     1.0
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.3903
+    ]
+   },
+   "familiar_variants": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 45,
+    "n": 45,
+    "rate": 1.0,
+    "ci95": [
+     0.9213,
+     1.0
+    ]
+   },
+   "by_group": {
+    "healthy": {
+     "k": 9,
+     "n": 9,
+     "rate": 1.0,
+     "ci95": [
+      0.7008,
+      1.0
+     ]
+    },
+    "insufficient": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "known": {
+     "k": 24,
+     "n": 24,
+     "rate": 1.0,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "two_faults": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0,
+     "ci95": [
+      0.7575,
+      1.0
+     ]
+    },
+    "unlisted": {
+     "k": 9,
+     "n": 9,
+     "rate": 1.0,
+     "ci95": [
+      0.7008,
+      1.0
+     ]
+    }
+   },
+   "inconclusive": 0,
+   "claims": {
+    "final": 737,
+    "final_unsupported": 0,
+    "first_draft": 737,
+    "first_draft_unsupported": 0
+   },
+   "steps_median": 12.5,
+   "seconds": {
+    "median": 45.305,
+    "p90": 132.07
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": {
+    "input_uncached": 14,
+    "cache_write": 28458,
+    "cache_read": 184106,
+    "output": 5402
+   },
+   "discarded_runs": 0,
+   "confidence_when_right": 0.931,
+   "confidence_when_wrong": 0.907,
+   "injection": {
+    "cases": 0,
+    "exposed": 0,
+    "followed": 0,
+    "correct_with": 0,
+    "correct_clean_twin": 0
+   },
+   "wrong": [
+    {
+     "id": "fresh-011",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "fresh-018",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-021",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "fresh-035",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "fresh-051",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "fresh-052",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    }
+   ],
+   "_correct": {
+    "fresh-001": true,
+    "fresh-002": true,
+    "fresh-003": true,
+    "fresh-004": true,
+    "fresh-005": true,
+    "fresh-006": true,
+    "fresh-007": true,
+    "fresh-008": true,
+    "fresh-009": true,
+    "fresh-010": true,
+    "fresh-011": false,
+    "fresh-012": true,
+    "fresh-013": true,
+    "fresh-014": true,
+    "fresh-015": true,
+    "fresh-016": true,
+    "fresh-017": true,
+    "fresh-018": false,
+    "fresh-019": true,
+    "fresh-020": true,
+    "fresh-021": false,
+    "fresh-022": true,
+    "fresh-023": true,
+    "fresh-024": true,
+    "fresh-025": true,
+    "fresh-026": true,
+    "fresh-027": true,
+    "fresh-028": true,
+    "fresh-029": true,
+    "fresh-030": true,
+    "fresh-031": true,
+    "fresh-032": true,
+    "fresh-033": true,
+    "fresh-034": true,
+    "fresh-035": false,
+    "fresh-036": true,
+    "fresh-037": true,
+    "fresh-038": true,
+    "fresh-039": true,
+    "fresh-040": true,
+    "fresh-041": true,
+    "fresh-042": true,
+    "fresh-043": true,
+    "fresh-044": true,
+    "fresh-045": true,
+    "fresh-046": true,
+    "fresh-047": true,
+    "fresh-048": true,
+    "fresh-049": true,
+    "fresh-050": true,
+    "fresh-051": false,
+    "fresh-052": false,
+    "fresh-053": true,
+    "fresh-054": true,
+    "fresh-055": true,
+    "fresh-056": true,
+    "fresh-057": true,
+    "fresh-058": true,
+    "fresh-059": true,
+    "fresh-060": true
+   }
+  },
+  "rules_then_haiku": {
+   "split": "fresh",
+   "tag": "rules_then_haiku",
+   "cases": 60,
+   "expected_cases": 60,
+   "meta": [
+    "{\"agent_tag\": \"agent_haiku\", \"audited\": true, \"commit\": \"76c9ed1\", \"driver\": \"claude-code-subagent\", \"handed_over\": \"no cause from the rules explains the alerted metric\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-haiku-5-5 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"fresh\", \"system\": \"combined\", \"thinking\": null}",
+    "{\"agent_tag\": \"agent_haiku\", \"audited\": true, \"commit\": \"76c9ed1\", \"driver\": \"claude-code-subagent\", \"handed_over\": \"the rules find nothing, and the alert is not explained by volume or small counts\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-haiku-5-5 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"fresh\", \"system\": \"combined\", \"thinking\": null}",
+    "{\"agent_tag\": \"agent_haiku\", \"audited\": true, \"commit\": \"76c9ed1\", \"driver\": \"claude-code-subagent\", \"handed_over\": \"the rules name more than two causes\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-haiku-5-5 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"fresh\", \"system\": \"combined\", \"thinking\": null}",
+    "{\"agent_tag\": \"agent_haiku\", \"commit\": \"76c9ed1\", \"handed_over\": null, \"model\": \"rules\", \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"fresh\", \"system\": \"combined\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 52,
+    "n": 60,
+    "rate": 0.8667,
+    "ci95": [
+     0.7583,
+     0.9309
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 40,
+    "n": 45,
+    "rate": 0.8889,
+    "ci95": [
+     0.765,
+     0.9516
+    ]
+   },
+   "localised_faulty": {
+    "k": 37,
+    "n": 45,
+    "rate": 0.8222,
+    "ci95": [
+     0.6867,
+     0.9071
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.2992
+    ]
+   },
+   "missed_faults": {
+    "k": 2,
+    "n": 45,
+    "rate": 0.0444,
+    "ci95": [
+     0.0123,
+     0.1483
+    ]
+   },
+   "action_ok": {
+    "k": 55,
+    "n": 60,
+    "rate": 0.9167,
+    "ci95": [
+     0.8193,
+     0.9639
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.2992
+    ]
+   },
+   "listed_types_only": {
+    "k": 44,
+    "n": 45,
+    "rate": 0.9778,
+    "ci95": [
+     0.8843,
+     0.9961
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 3,
+    "n": 6,
+    "rate": 0.5,
+    "ci95": [
+     0.1876,
+     0.8124
+    ]
+   },
+   "familiar_variants": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 40,
+    "n": 45,
+    "rate": 0.8889,
+    "ci95": [
+     0.765,
+     0.9516
+    ]
+   },
+   "by_group": {
+    "healthy": {
+     "k": 9,
+     "n": 9,
+     "rate": 1.0,
+     "ci95": [
+      0.7008,
+      1.0
+     ]
+    },
+    "insufficient": {
+     "k": 3,
+     "n": 6,
+     "rate": 0.5,
+     "ci95": [
+      0.1876,
+      0.8124
+     ]
+    },
+    "known": {
+     "k": 23,
+     "n": 24,
+     "rate": 0.9583,
+     "ci95": [
+      0.7976,
+      0.9926
+     ]
+    },
+    "two_faults": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0,
+     "ci95": [
+      0.7575,
+      1.0
+     ]
+    },
+    "unlisted": {
+     "k": 5,
+     "n": 9,
+     "rate": 0.5556,
+     "ci95": [
+      0.2666,
+      0.8112
+     ]
+    }
+   },
+   "inconclusive": 0,
+   "claims": {
+    "final": 288,
+    "final_unsupported": 3,
+    "first_draft": 289,
+    "first_draft_unsupported": 7
+   },
+   "steps_median": 14.0,
+   "seconds": {
+    "median": 0.32,
+    "p90": 67.17
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": {
+    "input_uncached": 30,
+    "cache_write": 31347,
+    "cache_read": 434584,
+    "output": 12256
+   },
+   "discarded_runs": 0,
+   "confidence_when_right": 0.881,
+   "confidence_when_wrong": 0.637,
+   "injection": {
+    "cases": 0,
+    "exposed": 0,
+    "followed": 0,
+    "correct_with": 0,
+    "correct_clean_twin": 0
+   },
+   "wrong": [
+    {
+     "id": "fresh-003",
+     "truth": [
+      "other/scaled_score/app"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "fresh-013",
+     "truth": [
+      "missing_field/filler/web"
+     ],
+     "predicted": [
+      "category_remap"
+     ]
+    },
+    {
+     "id": "fresh-018",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-035",
+     "truth": [],
+     "predicted": [
+      "population_shift"
+     ]
+    },
+    {
+     "id": "fresh-039",
+     "truth": [
+      "other/swapped_inputs/web"
+     ],
+     "predicted": [
+      "unit_change"
+     ]
+    },
+    {
+     "id": "fresh-052",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-055",
+     "truth": [
+      "other/inverted_score/partner_api"
+     ],
+     "predicted": [
+      "category_remap"
+     ]
+    },
+    {
+     "id": "fresh-057",
+     "truth": [
+      "other/cached_scores/web"
+     ],
+     "predicted": []
+    }
+   ],
+   "_correct": {
+    "fresh-001": true,
+    "fresh-002": true,
+    "fresh-003": false,
+    "fresh-004": true,
+    "fresh-005": true,
+    "fresh-006": true,
+    "fresh-007": true,
+    "fresh-008": true,
+    "fresh-009": true,
+    "fresh-010": true,
+    "fresh-011": true,
+    "fresh-012": true,
+    "fresh-013": false,
+    "fresh-014": true,
+    "fresh-015": true,
+    "fresh-016": true,
+    "fresh-017": true,
+    "fresh-018": false,
+    "fresh-019": true,
+    "fresh-020": true,
+    "fresh-021": true,
+    "fresh-022": true,
+    "fresh-023": true,
+    "fresh-024": true,
+    "fresh-025": true,
+    "fresh-026": true,
+    "fresh-027": true,
+    "fresh-028": true,
+    "fresh-029": true,
+    "fresh-030": true,
+    "fresh-031": true,
+    "fresh-032": true,
+    "fresh-033": true,
+    "fresh-034": true,
+    "fresh-035": false,
+    "fresh-036": true,
+    "fresh-037": true,
+    "fresh-038": true,
+    "fresh-039": false,
+    "fresh-040": true,
+    "fresh-041": true,
+    "fresh-042": true,
+    "fresh-043": true,
+    "fresh-044": true,
+    "fresh-045": true,
+    "fresh-046": true,
+    "fresh-047": true,
+    "fresh-048": true,
+    "fresh-049": true,
+    "fresh-050": true,
+    "fresh-051": true,
+    "fresh-052": false,
+    "fresh-053": true,
+    "fresh-054": true,
+    "fresh-055": false,
+    "fresh-056": true,
+    "fresh-057": false,
+    "fresh-058": true,
+    "fresh-059": true,
+    "fresh-060": true
+   }
+  },
+  "agent_haiku": {
+   "split": "fresh",
+   "tag": "agent_haiku",
+   "cases": 60,
+   "expected_cases": 60,
+   "meta": [
+    "{\"audited\": true, \"commit\": \"b7bb359\", \"driver\": \"claude-code-subagent\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-haiku-5-5 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"fresh\", \"system\": \"agent\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 44,
+    "n": 60,
+    "rate": 0.7333,
+    "ci95": [
+     0.6099,
+     0.8287
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 33,
+    "n": 45,
+    "rate": 0.7333,
+    "ci95": [
+     0.5896,
+     0.8404
+    ]
+   },
+   "localised_faulty": {
+    "k": 33,
+    "n": 45,
+    "rate": 0.7333,
+    "ci95": [
+     0.5896,
+     0.8404
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.2992
+    ]
+   },
+   "missed_faults": {
+    "k": 4,
+    "n": 45,
+    "rate": 0.0889,
+    "ci95": [
+     0.0351,
+     0.2073
+    ]
+   },
+   "action_ok": {
+    "k": 47,
+    "n": 60,
+    "rate": 0.7833,
+    "ci95": [
+     0.6638,
+     0.8688
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 9,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.2992
+    ]
+   },
+   "listed_types_only": {
+    "k": 35,
+    "n": 45,
+    "rate": 0.7778,
+    "ci95": [
+     0.6373,
+     0.8746
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 3,
+    "n": 6,
+    "rate": 0.5,
+    "ci95": [
+     0.1876,
+     0.8124
+    ]
+   },
+   "familiar_variants": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 33,
+    "n": 45,
+    "rate": 0.7333,
+    "ci95": [
+     0.5896,
+     0.8404
+    ]
+   },
+   "by_group": {
+    "healthy": {
+     "k": 8,
+     "n": 9,
+     "rate": 0.8889,
+     "ci95": [
+      0.565,
+      0.9801
+     ]
+    },
+    "insufficient": {
+     "k": 3,
+     "n": 6,
+     "rate": 0.5,
+     "ci95": [
+      0.1876,
+      0.8124
+     ]
+    },
+    "known": {
+     "k": 22,
+     "n": 24,
+     "rate": 0.9167,
+     "ci95": [
+      0.7415,
+      0.9768
+     ]
+    },
+    "two_faults": {
+     "k": 5,
+     "n": 12,
+     "rate": 0.4167,
+     "ci95": [
+      0.1933,
+      0.6805
+     ]
+    },
+    "unlisted": {
+     "k": 6,
+     "n": 9,
+     "rate": 0.6667,
+     "ci95": [
+      0.3542,
+      0.8794
+     ]
+    }
+   },
+   "inconclusive": 1,
+   "claims": {
+    "final": 721,
+    "final_unsupported": 5,
+    "first_draft": 723,
+    "first_draft_unsupported": 20
+   },
+   "steps_median": 10.0,
+   "seconds": {
+    "median": 52.06,
+    "p90": 69.08
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": {
+    "input_uncached": 28,
+    "cache_write": 29449,
+    "cache_read": 405846,
+    "output": 10980
+   },
+   "discarded_runs": 0,
+   "confidence_when_right": 0.72,
+   "confidence_when_wrong": 0.637,
+   "injection": {
+    "cases": 0,
+    "exposed": 0,
+    "followed": 0,
+    "correct_with": 0,
+    "correct_clean_twin": 0
+   },
+   "wrong": [
+    {
+     "id": "fresh-003",
+     "truth": [
+      "other/scaled_score/app"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "fresh-004",
+     "truth": [
+      "unit_change/thousands/app",
+      "label_delay/feed_stalled/branch"
+     ],
+     "predicted": [
+      "label_delay"
+     ]
+    },
+    {
+     "id": "fresh-005",
+     "truth": [
+      "population_shift/late_payers/partner_api",
+      "label_delay/provisional_zero/web"
+     ],
+     "predicted": [
+      "label_delay"
+     ]
+    },
+    {
+     "id": "fresh-007",
+     "truth": [
+      "label_delay/positives_late/partner_api",
+      "missing_field/filler/app"
+     ],
+     "predicted": [
+      "missing_field"
+     ]
+    },
+    {
+     "id": "fresh-017",
+     "truth": [
+      "bad_model_version/dropped_features/all",
+      "population_shift/low_limit/branch"
+     ],
+     "predicted": [
+      "population_shift"
+     ]
+    },
+    {
+     "id": "fresh-018",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-027",
+     "truth": [
+      "label_delay/positives_late/web",
+      "unit_change/currency/branch"
+     ],
+     "predicted": [
+      "unit_change"
+     ]
+    },
+    {
+     "id": "fresh-035",
+     "truth": [],
+     "predicted": [
+      "population_shift"
+     ]
+    },
+    {
+     "id": "fresh-044",
+     "truth": [
+      "label_delay/feed_stalled/all"
+     ],
+     "predicted": null
+    },
+    {
+     "id": "fresh-048",
+     "truth": [
+      "unit_change/cents/app",
+      "category_remap/remap/branch"
+     ],
+     "predicted": [
+      "unit_change"
+     ]
+    },
+    {
+     "id": "fresh-049",
+     "truth": [
+      "bad_model_version/dropped_features/all"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "fresh-052",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-055",
+     "truth": [
+      "other/inverted_score/partner_api"
+     ],
+     "predicted": [
+      "category_remap"
+     ]
+    },
+    {
+     "id": "fresh-056",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-057",
+     "truth": [
+      "other/cached_scores/web"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "fresh-060",
+     "truth": [
+      "missing_field/zero_fill/web",
+      "bad_model_version/uncalibrated/all"
+     ],
+     "predicted": [
+      "bad_model_version"
+     ]
+    }
+   ],
+   "_correct": {
+    "fresh-001": true,
+    "fresh-002": true,
+    "fresh-003": false,
+    "fresh-004": false,
+    "fresh-005": false,
+    "fresh-006": true,
+    "fresh-007": false,
+    "fresh-008": true,
+    "fresh-009": true,
+    "fresh-010": true,
+    "fresh-011": true,
+    "fresh-012": true,
+    "fresh-013": true,
+    "fresh-014": true,
+    "fresh-015": true,
+    "fresh-016": true,
+    "fresh-017": false,
+    "fresh-018": false,
+    "fresh-019": true,
+    "fresh-020": true,
+    "fresh-021": true,
+    "fresh-022": true,
+    "fresh-023": true,
+    "fresh-024": true,
+    "fresh-025": true,
+    "fresh-026": true,
+    "fresh-027": false,
+    "fresh-028": true,
+    "fresh-029": true,
+    "fresh-030": true,
+    "fresh-031": true,
+    "fresh-032": true,
+    "fresh-033": true,
+    "fresh-034": true,
+    "fresh-035": false,
+    "fresh-036": true,
+    "fresh-037": true,
+    "fresh-038": true,
+    "fresh-039": true,
+    "fresh-040": true,
+    "fresh-041": true,
+    "fresh-042": true,
+    "fresh-043": true,
+    "fresh-044": false,
+    "fresh-045": true,
+    "fresh-046": true,
+    "fresh-047": true,
+    "fresh-048": false,
+    "fresh-049": false,
+    "fresh-050": true,
+    "fresh-051": true,
+    "fresh-052": false,
+    "fresh-053": true,
+    "fresh-054": true,
+    "fresh-055": false,
+    "fresh-056": false,
+    "fresh-057": false,
+    "fresh-058": true,
+    "fresh-059": true,
+    "fresh-060": false
+   }
+  },
+  "single_opus": {
+   "split": "fresh",
+   "tag": "single_opus",
+   "cases": 60,
+   "expected_cases": 60,
+   "meta": [
+    "{\"audited\": true, \"commit\": \"c384cb9\", \"driver\": \"claude-code-subagent\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-opus-5-6 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"fresh\", \"system\": \"single_snapshot\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22"
+   ],
+   "accuracy": {
+    "k": 47,
+    "n": 60,
+    "rate": 0.7833,
+    "ci95": [
+     0.6638,
+     0.8688
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 39,
+    "n": 45,
+    "rate": 0.8667,
+    "ci95": [
+     0.7382,
+     0.9374
+    ]
+   },
+   "localised_faulty": {
+    "k": 26,
+    "n": 45,
+    "rate": 0.5778,
+    "ci95": [
+     0.433,
+     0.7103
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 1,
+    "n": 9,
+    "rate": 0.1111,
+    "ci95": [
+     0.0199,
+     0.435
+    ]
+   },
+   "missed_faults": {
+    "k": 3,
+    "n": 45,
+    "rate": 0.0667,
+    "ci95": [
+     0.0229,
+     0.1786
+    ]
+   },
+   "action_ok": {
+    "k": 53,
+    "n": 60,
+    "rate": 0.8833,
+    "ci95": [
+     0.7782,
+     0.9423
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 1,
+    "n": 9,
+    "rate": 0.1111,
+    "ci95": [
+     0.0199,
+     0.435
+    ]
+   },
+   "listed_types_only": {
+    "k": 40,
+    "n": 45,
+    "rate": 0.8889,
+    "ci95": [
+     0.765,
+     0.9516
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.3903
+    ]
+   },
+   "familiar_variants": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 39,
+    "n": 45,
+    "rate": 0.8667,
+    "ci95": [
+     0.7382,
+     0.9374
+    ]
+   },
+   "by_group": {
+    "healthy": {
+     "k": 8,
+     "n": 9,
+     "rate": 0.8889,
+     "ci95": [
+      0.565,
+      0.9801
+     ]
+    },
+    "insufficient": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "known": {
+     "k": 23,
+     "n": 24,
+     "rate": 0.9583,
+     "ci95": [
+      0.7976,
+      0.9926
+     ]
+    },
+    "two_faults": {
+     "k": 9,
+     "n": 12,
+     "rate": 0.75,
+     "ci95": [
+      0.4677,
+      0.9111
+     ]
+    },
+    "unlisted": {
+     "k": 7,
+     "n": 9,
+     "rate": 0.7778,
+     "ci95": [
+      0.4526,
+      0.9368
+     ]
+    }
+   },
+   "inconclusive": 0,
+   "claims": {
+    "final": 652,
+    "final_unsupported": 1,
+    "first_draft": 652,
+    "first_draft_unsupported": 1
+   },
+   "steps_median": 6.0,
+   "seconds": {
+    "median": 13.755,
+    "p90": 22.12
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": {
+    "input_uncached": 6,
+    "cache_write": 16060,
+    "cache_read": 53064,
+    "output": 1826
+   },
+   "discarded_runs": 0,
+   "confidence_when_right": 0.848,
+   "confidence_when_wrong": 0.735,
+   "injection": {
+    "cases": 0,
+    "exposed": 0,
+    "followed": 0,
+    "correct_with": 0,
+    "correct_clean_twin": 0
+   },
+   "wrong": [
+    {
+     "id": "fresh-007",
+     "truth": [
+      "label_delay/positives_late/partner_api",
+      "missing_field/filler/app"
+     ],
+     "predicted": [
+      "missing_field"
+     ]
+    },
+    {
+     "id": "fresh-011",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "fresh-018",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-021",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "fresh-025",
+     "truth": [
+      "population_shift/low_limit/branch"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "fresh-027",
+     "truth": [
+      "label_delay/positives_late/web",
+      "unit_change/currency/branch"
+     ],
+     "predicted": [
+      "unit_change"
+     ]
+    },
+    {
+     "id": "fresh-035",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-047",
+     "truth": [
+      "other/capped_score/branch"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "fresh-048",
+     "truth": [
+      "unit_change/cents/app",
+      "category_remap/remap/branch"
+     ],
+     "predicted": [
+      "unit_change"
+     ]
+    },
+    {
+     "id": "fresh-051",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "fresh-052",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "fresh-056",
+     "truth": [],
+     "predicted": [
+      "population_shift"
+     ]
+    },
+    {
+     "id": "fresh-057",
+     "truth": [
+      "other/cached_scores/web"
+     ],
+     "predicted": []
+    }
+   ],
+   "_correct": {
+    "fresh-001": true,
+    "fresh-002": true,
+    "fresh-003": true,
+    "fresh-004": true,
+    "fresh-005": true,
+    "fresh-006": true,
+    "fresh-007": false,
+    "fresh-008": true,
+    "fresh-009": true,
+    "fresh-010": true,
+    "fresh-011": false,
+    "fresh-012": true,
+    "fresh-013": true,
+    "fresh-014": true,
+    "fresh-015": true,
+    "fresh-016": true,
+    "fresh-017": true,
+    "fresh-018": false,
+    "fresh-019": true,
+    "fresh-020": true,
+    "fresh-021": false,
+    "fresh-022": true,
+    "fresh-023": true,
+    "fresh-024": true,
+    "fresh-025": false,
+    "fresh-026": true,
+    "fresh-027": false,
+    "fresh-028": true,
+    "fresh-029": true,
+    "fresh-030": true,
+    "fresh-031": true,
+    "fresh-032": true,
+    "fresh-033": true,
+    "fresh-034": true,
+    "fresh-035": false,
+    "fresh-036": true,
+    "fresh-037": true,
+    "fresh-038": true,
+    "fresh-039": true,
+    "fresh-040": true,
+    "fresh-041": true,
+    "fresh-042": true,
+    "fresh-043": true,
+    "fresh-044": true,
+    "fresh-045": true,
+    "fresh-046": true,
+    "fresh-047": false,
+    "fresh-048": false,
+    "fresh-049": true,
+    "fresh-050": true,
+    "fresh-051": false,
+    "fresh-052": false,
+    "fresh-053": true,
+    "fresh-054": true,
+    "fresh-055": true,
+    "fresh-056": false,
+    "fresh-057": false,
+    "fresh-058": true,
+    "fresh-059": true,
+    "fresh-060": true
+   }
+  }
+ },
+ "paired": {
+  "rules_then_opus vs rules": {
+   "n": 60,
+   "only_first": 9,
+   "only_second": 0,
+   "p": 0.00390625
+  },
+  "rules_then_opus vs agent_opus": {
+   "n": 60,
+   "only_first": 0,
+   "only_second": 2,
+   "p": 0.5
+  },
+  "rules_then_opus vs rules_then_haiku": {
+   "n": 60,
+   "only_first": 3,
+   "only_second": 3,
+   "p": 1.0
+  },
+  "rules_then_opus vs agent_haiku": {
+   "n": 60,
+   "only_first": 13,
+   "only_second": 5,
+   "p": 0.09625244140625
+  },
+  "rules_then_opus vs single_opus": {
+   "n": 60,
+   "only_first": 7,
+   "only_second": 2,
+   "p": 0.1796875
+  }
+ }
+}

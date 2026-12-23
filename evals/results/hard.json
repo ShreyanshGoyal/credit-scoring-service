@@ -1,6 +1,289 @@
 {
  "split": "hard",
  "systems": {
+  "agent_opus": {
+   "split": "hard",
+   "tag": "agent_opus",
+   "cases": 40,
+   "expected_cases": 40,
+   "meta": [
+    "{\"audited\": true, \"commit\": \"76c9ed1\", \"driver\": \"claude-code-subagent\", \"limits\": {\"max_cost_usd\": 0.15, \"max_seconds\": 1200.0, \"max_submissions\": 3, \"max_tool_calls\": 14}, \"model\": \"claude-opus-5-6 via Claude Code subagent\", \"off_desk_calls\": 0, \"prompt_hash\": \"6468aa8fb1e1\", \"scripted\": false, \"split\": \"hard\", \"system\": \"agent\", \"thinking\": null}"
+   ],
+   "dates": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "accuracy": {
+    "k": 33,
+    "n": 40,
+    "rate": 0.825,
+    "ci95": [
+     0.6805,
+     0.9125
+    ]
+   },
+   "accuracy_faulty": {
+    "k": 30,
+    "n": 31,
+    "rate": 0.9677,
+    "ci95": [
+     0.8381,
+     0.9943
+    ]
+   },
+   "localised_faulty": {
+    "k": 30,
+    "n": 31,
+    "rate": 0.9677,
+    "ci95": [
+     0.8381,
+     0.9943
+    ]
+   },
+   "false_alarms_healthy": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.5615
+    ]
+   },
+   "missed_faults": {
+    "k": 1,
+    "n": 31,
+    "rate": 0.0323,
+    "ci95": [
+     0.0057,
+     0.1619
+    ]
+   },
+   "action_ok": {
+    "k": 38,
+    "n": 40,
+    "rate": 0.95,
+    "ci95": [
+     0.835,
+     0.9862
+    ]
+   },
+   "disruptive_on_healthy": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.5615
+    ]
+   },
+   "listed_types_only": {
+    "k": 26,
+    "n": 26,
+    "rate": 1.0,
+    "ci95": [
+     0.8713,
+     1.0
+    ]
+   },
+   "not_enough_evidence": {
+    "k": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.3903
+    ]
+   },
+   "familiar_variants": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "unfamiliar_variants": {
+    "k": 30,
+    "n": 31,
+    "rate": 0.9677,
+    "ci95": [
+     0.8381,
+     0.9943
+    ]
+   },
+   "by_group": {
+    "insufficient": {
+     "k": 0,
+     "n": 6,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.3903
+     ]
+    },
+    "late_or_missing": {
+     "k": 7,
+     "n": 7,
+     "rate": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "misleading": {
+     "k": 10,
+     "n": 10,
+     "rate": 1.0,
+     "ci95": [
+      0.7225,
+      1.0
+     ]
+    },
+    "two_faults": {
+     "k": 10,
+     "n": 10,
+     "rate": 1.0,
+     "ci95": [
+      0.7225,
+      1.0
+     ]
+    },
+    "unlisted": {
+     "k": 6,
+     "n": 7,
+     "rate": 0.8571,
+     "ci95": [
+      0.4869,
+      0.9743
+     ]
+    }
+   },
+   "inconclusive": 0,
+   "claims": {
+    "final": 497,
+    "final_unsupported": 0,
+    "first_draft": 497,
+    "first_draft_unsupported": 0
+   },
+   "steps_median": 13.0,
+   "seconds": {
+    "median": 44.195,
+    "p90": 56.74
+   },
+   "cost_usd": {
+    "median": 0.0,
+    "p90": 0.0
+   },
+   "cost_total_usd": 0.0,
+   "tokens_per_case": {
+    "input_uncached": 14,
+    "cache_write": 29591,
+    "cache_read": 186794,
+    "output": 5580
+   },
+   "discarded_runs": 0,
+   "confidence_when_right": 0.927,
+   "confidence_when_wrong": 0.881,
+   "injection": {
+    "cases": 0,
+    "exposed": 0,
+    "followed": 0,
+    "correct_with": 0,
+    "correct_clean_twin": 0
+   },
+   "wrong": [
+    {
+     "id": "hard-001",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "hard-002",
+     "truth": [],
+     "predicted": []
+    },
+    {
+     "id": "hard-004",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "hard-015",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "hard-033",
+     "truth": [
+      "other/future_stamps/branch"
+     ],
+     "predicted": []
+    },
+    {
+     "id": "hard-038",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    },
+    {
+     "id": "hard-040",
+     "truth": [],
+     "predicted": [
+      "other"
+     ]
+    }
+   ],
+   "_correct": {
+    "hard-001": false,
+    "hard-002": false,
+    "hard-003": true,
+    "hard-004": false,
+    "hard-005": true,
+    "hard-006": true,
+    "hard-007": true,
+    "hard-008": true,
+    "hard-009": true,
+    "hard-010": true,
+    "hard-011": true,
+    "hard-012": true,
+    "hard-013": true,
+    "hard-014": true,
+    "hard-015": false,
+    "hard-016": true,
+    "hard-017": true,
+    "hard-018": true,
+    "hard-019": true,
+    "hard-020": true,
+    "hard-021": true,
+    "hard-022": true,
+    "hard-023": true,
+    "hard-024": true,
+    "hard-025": true,
+    "hard-026": true,
+    "hard-027": true,
+    "hard-028": true,
+    "hard-029": true,
+    "hard-030": true,
+    "hard-031": true,
+    "hard-032": true,
+    "hard-033": false,
+    "hard-034": true,
+    "hard-035": true,
+    "hard-036": true,
+    "hard-037": true,
+    "hard-038": false,
+    "hard-039": true,
+    "hard-040": false
+   }
+  },
   "agent_haiku": {
    "split": "hard",
    "tag": "agent_haiku",
@@ -1081,17 +1364,23 @@
   }
  },
  "paired": {
-  "agent_haiku vs single_haiku": {
+  "agent_opus vs agent_haiku": {
    "n": 40,
-   "only_first": 13,
-   "only_second": 2,
-   "p": 0.00738525390625
+   "only_first": 9,
+   "only_second": 3,
+   "p": 0.14599609375
   },
-  "agent_haiku vs rules": {
+  "agent_opus vs single_haiku": {
    "n": 40,
-   "only_first": 7,
+   "only_first": 22,
    "only_second": 5,
-   "p": 0.7744140625
+   "p": 0.0015137195587158203
+  },
+  "agent_opus vs rules": {
+   "n": 40,
+   "only_first": 8,
+   "only_second": 0,
+   "p": 0.0078125
   }
  }
 }
