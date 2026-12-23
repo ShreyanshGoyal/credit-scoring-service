@@ -20,7 +20,7 @@ from .world import BASELINE_WEEKS, CHANNELS, CURRENT_WEEKS, WEEKS, psi_series
 NUMERIC = [*AMOUNTS, "utilisation"]
 KNOWN_LABELS = {"education": {"graduate_school", "university", "high_school", "other"}}
 REPAY_LABELS = {"no_use", "paid_in_full", "revolving", "late_1", "late_2", "late_3plus"}
-MAX_ROWS, MAX_CHARS, SQL_SECONDS = 50, 6000, 3.0
+MAX_ROWS, MAX_CHARS, SQL_SECONDS, MAX_VALUE_BYTES = 50, 6000, 3.0, 1_000_000
 SQL_FUNCTIONS = {"count", "sum", "avg", "min", "max", "round", "abs", "coalesce", "ifnull", "nullif", "length",
                  "lower", "upper", "substr", "date", "julianday", "strftime", "total", "like", "iif", "group_concat",
                  "row_number", "rank", "ntile", "lag", "lead", "median", "percentile", "printf", "instr", "trim"}
@@ -73,6 +73,15 @@ def _r(x, n=4):
     return None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), n)
 
 
+def _cell(v):
+    """One SQL value as something JSON can hold."""
+    if isinstance(v, float):
+        return _r(v, 6) if np.isfinite(v) else str(v)
+    if isinstance(v, bytes):
+        return f"blob of {len(v)} bytes"
+    return v[:300] if isinstance(v, str) else v
+
+
 class Toolbox:
     """Tools bound to one case database."""
 
@@ -111,6 +120,8 @@ class Toolbox:
             if op == sqlite3.SQLITE_FUNCTION and (arg2 or "").lower() in SQL_FUNCTIONS:
                 return sqlite3.SQLITE_OK
             return sqlite3.SQLITE_DENY
+        # printf and group_concat can build one huge value inside a single step, which the time limit does not interrupt.
+        usual = self.conn.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, MAX_VALUE_BYTES)
         self.conn.set_authorizer(authorise)
         self.conn.set_progress_handler(lambda: 1 if time.monotonic() > deadline else 0, 10000)
         try:
@@ -121,8 +132,8 @@ class Toolbox:
         finally:
             self.conn.set_authorizer(None)
             self.conn.set_progress_handler(None, 0)
-        clean = [[_r(v, 6) if isinstance(v, float) else (v[:300] if isinstance(v, str) else v) for v in row]
-                 for row in rows[:MAX_ROWS]]
+            self.conn.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, usual)
+        clean = [[_cell(v) for v in row] for row in rows[:MAX_ROWS]]
         return {"columns": [d[0] for d in cur.description], "rows": clean, "truncated": len(rows) > MAX_ROWS}
 
     def _windows(self, weeks, channel=None):

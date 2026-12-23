@@ -1,3 +1,5 @@
+import json
+
 import pytest
 from agent_fixtures import UNIT, case, spec
 
@@ -32,6 +34,16 @@ def test_sql_is_capped_in_rows_and_time(tools):
     assert tools.call("run_sql", {**H, "query": "select count(*) from outcomes"})["rows"][0][0] > 0
 
 
+@pytest.mark.parametrize("query,shown", [
+    ("select x'00ff'", "blob of 2 bytes"), ("select cast('abc' as blob)", "blob of 3 bytes"), ("select 9e999", "inf"),
+    ("select length(printf('%.*c', 300000000, 'x'))", None), ("select printf('%300000000d', 1)", None),    # too long, so NULL
+])
+def test_odd_sql_values_are_safe_to_show(tools, query, shown):
+    result = tools.call("run_sql", {**H, "query": query})
+    assert result["rows"] == [[shown]]
+    json.dumps(result, allow_nan=False)
+
+
 @pytest.mark.parametrize("name,args", [
     ("performance", {**H, "group_by": "sex"}), ("drift_by_segment", {**H, "feature": "score; drop"}),
     ("drift_by_feature", {**H, "current_weeks": [9]}), ("drift_by_feature", {**H, "extra": 1}),
@@ -61,6 +73,8 @@ TRACE = [{"step": 1, "tool": "x", "args": {}, "result": {"feature": "credit_limi
 @pytest.mark.parametrize("claim,step,ok", [
     ("PSI of credit_limit is 7.84", 1, True), ("PSI is 7.8382 on 1,984 rows", 1, True), ("the rate is 23.1%", 1, True),
     ("weeks 7-8 differ in repay_status_m1", 1, False), ("PSI is 9.1", 1, False), ("the rate is 24%", 1, False),
+    ("In week 8, 999 accounts were null", 1, False), ("it rose in week 7 to 45%", 1, False), ("rows 98765 changed", 1, False),
+    ("In week 8, 1,984 accounts, 23.1% late", 1, True), ("weeks 5, 6 and 7 differ from step 12", 1, True),
     ("version 1.1.0 from 2026-10-12 in week 6", 1, True), ("anything", 2, False), ("anything", 3, False),
 ])
 def test_claim_checker(claim, step, ok):

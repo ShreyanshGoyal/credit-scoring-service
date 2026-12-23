@@ -71,7 +71,7 @@ class IncidentReport(Strict):
 _NUMBER = re.compile(r"(?<![\w.])[-+]?\d[\d,]*(?:\.\d+)?(?:e[-+]?\d+)?(?![\w]|\.\d)")
 _SKIP = re.compile(r"\b\d+\.\d+\.\d+\b"                                            # versions
                    r"|\b\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?"         # dates
-                   r"|\b(?:weeks?|steps?|rows?|m)\s*\d+(?:\s*(?:-|to|and|,|through|–)\s*\d+)*", re.IGNORECASE)
+                   r"|\bsteps?\s*\d{1,2}\b(?:\s*(?:-|to|and|,|through|–)\s*\d{1,2}(?![\w%]|[.,]\d|\s*%))*", re.IGNORECASE)
 
 
 def numbers_in(value) -> list[float]:
@@ -103,8 +103,8 @@ def check_claim(claim: str, step: int, trace: list[dict]) -> str | None:
     Return why a claim is unsupported, or None. A claim is supported when the
     step it cites exists and succeeded, every number in it appears in that step
     (allowing rounding and percent form), and every column it names does too.
-    Whole numbers up to 10 are not checked. This tests that the quoted facts are
-    real, not that the reasoning built on them is right.
+    Whole numbers up to 10, which covers week numbers, and multiples such as 100x
+    are not checked. This tests that the quoted facts are real, not that the reasoning built on them is right.
     """
     hit = next((t for t in trace if t["step"] == step), None)
     if hit is None:
