@@ -174,16 +174,20 @@ in each evidence claim against the tool output it cites. It cannot act: a person
 
 It works on a separate model trained on the public UCI credit-card default data. Tests use planted faults with known answers.
 
-| Root cause exactly right, 95% interval | Agent | Single prompt, no tools | Hand-written rules |
-|---|---|---|---|
-| Holdout, 82 cases | 79% [69, 87] | 51% [41, 62] | **93%** [85, 97] |
-| Harder set, 40 cases | **68%** [52, 80] | 40% [26, 55] | 62% [47, 76] |
+The best design tested runs hand-written rules first and calls the agent only when they cannot explain the alert:
 
-The rules win when the fault is one they know. On the harder set the agent and the rules cannot be told apart, but only the agent and
-the single prompt could answer the 14 cases with an unlisted fault or no provable cause (6 right each).
+| Exactly right, 95% interval | Hand-written rules | Rules, then agent | Agent alone | Single prompt, no tools |
+|---|---|---|---|---|
+| Pre-registered test, 60 cases, Claude Opus 5.6 | 72% [59, 81] | **87%** [76, 93] | 90% [80, 95] | 78% [66, 87] |
+| First holdout, 82 cases, Claude Haiku 5.5 | **93%** [85, 97] | not pre-registered | 79% [69, 87] | 51% [41, 62] |
 
-These runs used Claude Haiku 5.5 through Claude Code, not this deployed service. The `/agent` page replays saved runs, including wrong
-ones, and never calls a model. Claude also helped write the faults, so this is not an independent test.
+- In the pre-registered test the combination gained 9 cases and lost none (p = 0.004). 8 of the 9 are fault types the rules have no name for, and
+  those were 9 of the 60 cases by design.
+- The smaller model lost to the rules on the first holdout.
+- Opus got 0 of 6 cases where the right answer was "not enough evidence". It gave a firm answer instead.
+
+The faults are simulated, and Claude helped write them, so this is not an independent test. The models ran through Claude Code, not this
+deployed service. The `/agent` page replays saved runs, including wrong ones, and never calls a model.
 [Method, failures and limits](docs/agent.md).
 
 ## Design Decisions

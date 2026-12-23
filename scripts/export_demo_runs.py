@@ -1,7 +1,7 @@
 """
 Copy chosen real runs into the demo.
 
-    python scripts/export_demo_runs.py agent_haiku holdout-013:"Scores moved everywhere" hard-032:"Model ranking dropped" ...
+    python scripts/export_demo_runs.py agent_haiku/holdout-013:"Scores moved everywhere" agent_opus/fresh-058:"Defaults jumped" ...
 """
 import json
 import sys
@@ -16,12 +16,13 @@ def describe(fault):
     return f"{fault['type'].replace('_', ' ')} ({fault['variant'].replace('_', ' ')}){fields}, {where}, from week {fault['start_week']}"
 
 
-def export(tag, picks, out=OUT, allow_scripted=False):
+def export(picks, out=OUT, allow_scripted=False):
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.json"):
         old.unlink()
     for n, pick in enumerate(picks, 1):
-        case, _, title = pick.partition(":")
+        source, _, title = pick.partition(":")
+        tag, case = source.split("/")
         split = case.split("-")[0]
         spec = next(s for s in json.loads(Path(f"evals/cases/{split}.json").read_text()) if s["id"] == case)
         rec = json.loads(Path(f"evals/runs/{split}/{tag}/{case}.json").read_text())
@@ -38,4 +39,4 @@ def export(tag, picks, out=OUT, allow_scripted=False):
 
 
 if __name__ == "__main__":
-    export(sys.argv[1], sys.argv[2:])
+    export(sys.argv[1:])

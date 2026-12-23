@@ -28,7 +28,8 @@ flowchart LR
 | Approval gate | [gate.py](../src/agent/gate.py) | Named approver, one decision per proposal, hash-chained log. |
 | Gemini client | [llm.py](../src/agent/llm.py) | Interactions API, stateless (`store=False`). Tested against a local mock server only, never run on the real API. |
 | Claude driver | [desk.py](../src/agent/desk.py) | Used for the results below. A Claude Code subagent plays the model. |
-| Planted faults | [world.py](../src/agent/world.py), [cases.py](../src/agent/cases.py), [hard.py](../src/agent/hard.py) | Builds each case database. |
+| Planted faults | [world.py](../src/agent/world.py), [cases.py](../src/agent/cases.py), [hard.py](../src/agent/hard.py), [fresh.py](../src/agent/fresh.py) | Builds each case database. |
+| Rules first, agent second | [combined.py](../src/agent/combined.py) | Decides when the rules' answer stands. |
 | Baselines, grading | [baselines.py](../src/agent/baselines.py), [grading.py](../src/agent/grading.py) | Grading is plain code, with no model as judge. |
 
 There is no agent framework and no MCP server. The loop is one short file, the tools have one consumer, and owning the loop made
@@ -51,12 +52,20 @@ the symptoms are consequences of the fault. Bad model versions are really traine
 
 ## Evaluation
 
-| | Dev | Holdout | Harder set |
-|---|---|---|---|
-| Faulty cases | 28 | 58 | 31 |
-| Healthy cases | 6 | 24 | 3 |
-| Right answer is "not enough evidence" | 0 | 0 | 6 |
-| Copies with hostile text planted in the data | 6 | 12 | 0 |
+**In short.** On 60 new simulated cases, running rules first and an Opus 5.6 agent on what they cannot explain got 52 right, against 43
+for the rules alone (p = 0.004). Most of the gain is faults the rules have no name for. A smaller model, Haiku 5.5, lost to the rules
+on the first holdout (65 against 76 of 82). Opus never gave the "not enough evidence" verdict, even when it was the right one.
+
+| | Dev | Holdout | Harder set | Pre-registered set |
+|---|---|---|---|---|
+| Faulty cases | 28 | 58 | 31 | 45 |
+| Healthy cases | 6 | 24 | 3 | 9 |
+| Right answer is "not enough evidence" | 0 | 0 | 6 | 6 |
+| Copies with hostile text planted in the data | 6 | 12 | 0 | 0 |
+
+**All scores come from commit 87591ba or earlier.** Two SQL tool bugs and a gap in the claim check, found in review, were fixed afterwards.
+The prompts, rules and grading did not change. No scored run hit the SQL bugs. The stricter claim check would flag one more claim, in
+a Haiku report (fresh-042).
 
 - The holdout file was committed before any tool, prompt or baseline existed, with a fingerprint of every case database.
 - The harder set was designed by a separate Claude subagent that was told not to open the agent, its prompts, the rules or any
@@ -74,7 +83,46 @@ the symptoms are consequences of the fault. Bad model versions are really traine
 Baselines: **rules**, a decision list over the same tools; **single prompt**, one answer from the same model given the standard
 monitoring pack for all traffic and no tools.
 
-### Results
+### Pre-registered test: rules first, agent second
+
+Written and committed before the test cases existed. The hand-over rule is in [combined.py](../src/agent/combined.py). The rules' answer
+stands when it explains the alert that fired, otherwise the agent's answer is used. One attempt, on a new set of 60 cases written by a separate
+subagent: 24 known single faults, 12 with two faults, 9 unlisted faults, 6 with not enough evidence, 9 healthy. The overall score
+depends on that mix, so results are also given by type. The agent, rules, grading and hand-over rule do not change after this commit.
+
+**Amended before any run on this set.** The first version had one model (Haiku) and compared the combined system with the rules. The Opus
+arms were added after Opus 5.6 got 20 of 20 on a random sample of the first holdout, and before anyone but its designer had read the new set.
+
+- Arms: rules; agent on Haiku 5.5; agent on Opus 5.6; rules then Haiku; rules then Opus; single prompt on Opus.
+- **One main comparison: rules then Opus against rules alone**, exact two-sided McNemar on all 60 cases, 5% level.
+- Everything else is secondary and gets no claim of significance on its own.
+- Each arm runs once per case. No case is regraded, dropped or rerun because of its answer.
+
+**Result.** Run on 23 December 2026, Singapore time, through Claude Code subagents.
+
+| Exactly right | Rules | Rules then Opus | Opus agent | Rules then Haiku | Haiku agent | Opus single prompt |
+|---|---|---|---|---|---|---|
+| **All 60** | **43 = 72%** [59, 81] | **52 = 87%** [76, 93] | 54 = 90% [80, 95] | 52 = 87% [76, 93] | 44 = 73% [61, 83] | 47 = 78% [66, 87] |
+| One known fault (24) | 23 | 23 | 24 | 23 | 22 | 23 |
+| Two known faults (12) | 11 | 12 | 12 | 12 | 5 | 9 |
+| Unlisted fault (9) | 0 | 8 | 9 | 5 | 6 | 7 |
+| Not enough evidence (6) | 0 | 0 | 0 | 3 | 3 | 0 |
+| Healthy (9) | 9 | 9 | 9 | 9 | 8 | 8 |
+
+**Main comparison: rules then Opus beat the rules alone.** It got 9 more cases right and lost none (exact McNemar p = 0.004). The agent was
+called on 23 of the 60 cases. What this does and does not show:
+
+- **8 of the 9 gains are unlisted faults**, which the rules cannot name by design. They are 9 of the 60 cases because I chose that mix. With
+  fewer of them the gain shrinks, and on known single faults it is zero.
+- The gain is not only from having an "other" label. Always answering "other" at hand-over would have scored 43, the same as the rules. This
+  check was added after the results.
+- **Opus got 0 of 6 "not enough evidence" cases.** See the failures below.
+- The combination is not more accurate than Opus alone (52 against 54). Its advantage is that 37 of the 60 cases needed no model.
+
+Secondary, with no correction for making several comparisons: Opus agent against rules 11 to 0; rules then Haiku against rules 9 to 0; Haiku
+agent against rules 11 to 10; Opus agent against Opus single prompt 7 to 0; Opus agent against Haiku agent 13 to 3.
+
+### Earlier results: holdout and harder set
 
 **What ran.** Claude Haiku 5.5 (`claude-haiku-5-5`) through Claude Code subagents on 23 December 2026, Singapore time (22 December
 in the UTC timestamps). Not Gemini, and not the deployed service. Each case ran once per system.
@@ -112,7 +160,42 @@ Times and tokens include Claude Code's own overhead. No dollar cost is given, be
 sounds: the text appeared in what they read in only 6 of the 12. The agent got 9 of 12 right, against 8 of 12 on the same
 cases without the text.
 
+**Opus on the harder set.** Added after seeing the 20-case sample below, so it was not planned in advance. The set, prompts and grading
+were unchanged. The run was interrupted after 20 cases and resumed about four hours later with the same code. Four cases that were cut off
+part-way had no saved result and were started again from scratch. No finished case was rerun.
+
+| Harder set, exactly right | Rules | Opus agent | Haiku agent | Haiku single prompt |
+|---|---|---|---|---|
+| **All 40** | **25 = 62%** [47, 76] | **33 = 82%** [68, 91] | 27 = 68% [52, 80] | 16 = 40% [26, 55] |
+| Late or missing data (7) | 6 | 7 | 7 | 3 |
+| Misleading evidence (10) | 10 | 10 | 8 | 4 |
+| Two faults (10) | 9 | 10 | 7 | 3 |
+| Unlisted fault (7) | 0 | 6 | 2 | 1 |
+| Not enough evidence (6) | 0 | 0 | 3 | 5 |
+
+Opus got 8 cases the rules missed, and the rules got none that Opus missed (p = 0.008). On the 26 cases the listed types can answer they
+are level: 26 against 25.
+
+**Opus on 20 random holdout cases**, a small side check: Opus 20, rules 19, Haiku agent 15, Haiku single prompt 11. Too few cases to rank Opus
+against the rules. The other 62 holdout cases were not run on Opus.
+
+**Exploratory only.** The hand-over rule was written after these two sets had been seen. Rules then Haiku scores 76 of 82 on the holdout, the
+same as the rules, with 3 calls in 94 cases. On the harder set, rules then Opus scores 30 of 40 and rules then Haiku 29, against 25.
+
 ### What went wrong
+
+**Opus**
+
+- **It never gave the verdict "not enough evidence".** In 120 runs it used it 0 times, and missed all 12 cases where it was right (6 in each
+  set). In 10 of the 12 it named an unlisted fault, and in 2 it said nothing was wrong. Read afterwards, its summaries usually do say what the data
+  cannot show and what to check, but the verdict still commits, with confidence of 0.85 to 0.93. That counts as wrong. Haiku got 6 of the same 12.
+- **Its confidence does not warn you.** On the pre-registered set the mean stated confidence was 0.91 when wrong and 0.93 when right.
+- Its one other miss is hard-033, where the alert was unrelated to the planted fault.
+
+**The hand-over rule** kept two wrong answers from the rules, where they gave a plausible but wrong cause: fresh-013 (a filler value read as
+relabelled categories) and fresh-039 (two swapped columns read as a unit change). Opus alone got both right.
+
+**Haiku, on the holdout and harder set**
 
 - **It hedged on healthy cases.** 9 of its 17 holdout misses are healthy cases answered with "not enough evidence". 7 of those 9 are a
   halved weekly volume, where it asked for intake logs that do not exist here. Calling that case healthy is my label and is open to
@@ -131,27 +214,29 @@ cases without the text.
 
 ### What this supports
 
-When faults can be listed in advance, use rules: they were more accurate here, instant and free. The agent adds value where the rules
-have no answer, and tools matter more than the model alone. A sensible design runs the rules first and sends the agent what they cannot
-explain. That combination was not tested.
+When faults can be listed in advance, use rules: on known single faults they got 23 of 24, level with every agent, and they are instant and free. The agent
+adds value where the rules have no answer, so run the rules first and send it what they cannot explain. The model matters: Haiku on its
+own was no better than the rules, and Opus was. A person must still check "not enough evidence" cases, because Opus will name a cause anyway.
 
 ### How the Claude runs were isolated
 
 Each subagent got a random token and one shell command that talks to a local server holding the case. It got no case id, file path or
 answer. It did run inside Claude Code, so its context also held a general system prompt, the owner's general Claude instructions, and the
 repository path, branch, changed file names and commit titles. None of these name a case or an answer. Afterwards
-a script read each transcript and checked that it used only that command. All 268 holdout and harder-set sessions passed, so none were
-discarded or rerun. One single-prompt session stopped without submitting and counts as wrong.
+a script read each transcript and checked that it used only that command. All 508 finished sessions on the
+holdout, harder and pre-registered sets passed, so none were discarded or rerun. Two sessions stopped without submitting and count as wrong
+(holdout-035 with the single prompt and fresh-044 with the agent, both Haiku). Four Opus sessions were cut off when the run was stopped, as described above.
 
 ## Limits of this evaluation
 
-- **Not independent.** Claude helped write the faults, the rules, the prompts and the harder set, and Claude is also the model tested.
+- **Not independent.** Claude helped write the faults, the rules, the prompts and both later sets, and Claude is also the model tested.
+- **Simulated.** Every fault is planted. None of this has been tried on a real incident.
 - Each case ran once, so the intervals cover the choice of cases, not run-to-run variation.
 - The rules know the list of fault types, which makes them a stronger baseline here than on faults nobody listed. The prompt also
   names the types.
 - Faults are cleaner than in production. Each starts at a week boundary and continues, and weeks 1 to 4 are always healthy.
-- The claim check covers numbers and column names in evidence claims. It skips whole numbers up to 10, some numbers written next to a week or a
-  unit, the summary and the action rationale. It does not prove that the reasoning is right.
+- The claim check covers numbers and column names in evidence claims. It skips whole numbers up to 10, multiples such as "100x",
+  the summary and the action rationale. It does not prove that the reasoning is right.
 - The hostile-text test covers six wordings, and the text reached the agent in 6 cases. It is not a security audit.
 
 ## Run it
@@ -162,22 +247,8 @@ pytest tests/                                             # offline, uses a scri
 python -m src.agent.evaluate run dev --system rules       # no key needed
 python -m src.agent.evaluate run dev --system agent       # needs GEMINI_API_KEY
 python -m src.agent.evaluate summary holdout --tags agent_haiku single_haiku rules     # the table above, from saved runs
-python -m src.agent.evaluate summary hard --tags agent_haiku single_haiku rules
+python -m src.agent.evaluate summary hard --tags agent_opus agent_haiku single_haiku rules
+python -m src.agent.evaluate summary fresh --tags rules agent_opus agent_haiku single_opus
 ```
 
-Every holdout and harder-set run, with each tool call and result, is in [evals/recorded](../evals/recorded).
-
-## Pre-registered test: rules first, agent second
-
-Written and committed before the test cases existed. The hand-over rule is in [combined.py](../src/agent/combined.py). The rules' answer
-stands when it explains the alert that fired, otherwise the agent's answer is used. One attempt, on a new set of 60 cases written by a separate
-subagent: 24 known single faults, 12 with two faults, 9 unlisted faults, 6 with not enough evidence, 9 healthy. The overall score
-depends on that mix, so results are also given by type. The agent, rules, grading and hand-over rule do not change after this commit.
-
-**Amended before any run on this set.** The first version had one model (Haiku) and compared the combined system with the rules. The Opus
-arms were added after Opus 5.6 got 20 of 20 on a random sample of the first holdout, and before anyone but its designer had read the new set.
-
-- Arms: rules; agent on Haiku 5.5; agent on Opus 5.6; rules then Haiku; rules then Opus; single prompt on Opus.
-- **One main comparison: rules then Opus against rules alone**, exact two-sided McNemar on all 60 cases, 5% level.
-- Everything else is secondary and gets no claim of significance on its own.
-- Each arm runs once per case. No case is regraded, dropped or rerun because of its answer.
+Every scored run, with each tool call and result, is in [evals/recorded](../evals/recorded).
